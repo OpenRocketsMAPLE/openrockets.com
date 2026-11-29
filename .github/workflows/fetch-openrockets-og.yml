@@ -1,0 +1,38 @@
+name: Fetch requested OpenRockets OG image
+
+on:
+  push:
+    branches: [fix/seo-site-name-og-2026-11-29]
+    paths:
+      - '.github/workflows/fetch-openrockets-og.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/seo-site-name-og-2026-11-29
+      - name: Fetch exact requested image
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/seo
+          curl -fL --retry 3 --retry-delay 2 \
+            'https://substack-post-media.s3.amazonaws.com/public/images/b75167a9-a350-4e46-b1b0-add6bcb2d7f2_1536x1024.png' \
+            -o assets/seo/openrockets-og.png
+          file assets/seo/openrockets-og.png
+          test -s assets/seo/openrockets-og.png
+      - name: Commit image to branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/seo/openrockets-og.png
+          git diff --cached --quiet && exit 0
+          git commit -m 'Add OpenRockets social preview image'
+          git push origin HEAD:fix/seo-site-name-og-2026-11-29

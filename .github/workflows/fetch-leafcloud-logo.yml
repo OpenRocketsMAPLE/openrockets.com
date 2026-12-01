@@ -1,0 +1,36 @@
+name: Refresh LeafCloud logo
+
+on:
+  push:
+    branches: [update/leafcloud-country-sponsor-2026-12-01]
+    paths:
+      - '.github/workflows/fetch-leafcloud-logo.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: update/leafcloud-country-sponsor-2026-12-01
+      - name: Fetch requested LeafCloud logo
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/home
+          curl -fL --retry 4 --retry-delay 2             'https://digitalmarketing-conference.com/europe/wp-content/uploads/2023/11/leafcloud-logo-snug-512.png'             -o assets/home/leafcloud-logo.png
+          test -s assets/home/leafcloud-logo.png
+          file assets/home/leafcloud-logo.png
+      - name: Commit logo
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/home/leafcloud-logo.png
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh LeafCloud sponsor logo'
+          git push origin HEAD:update/leafcloud-country-sponsor-2026-12-01

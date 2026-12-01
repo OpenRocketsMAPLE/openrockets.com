@@ -47,7 +47,7 @@
     {
       format: 'Native Banner',
       url: 'https://bauval.org/21/5f2d73b7042d74ec77649b69243878fa',
-      nativeId: 'team-container-5f2d73b7042d74ec77649b69243878fa'
+      nativeId: 'container-5f2d73b7042d74ec77649b69243878fa'
     },
     {
       format: '160x600',

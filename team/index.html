@@ -297,7 +297,20 @@
       <!-- ========================================== -->
       <main id="main-content" style="padding-top: 4.75rem;">
         <div class="team-page">
-          <img class="team-banner-img" src="../v/bannerteam.png" alt="Team Banner" style="width: 100%; height: auto; margin-top: 32px; margin-bottom: 64px; display: block; border-radius: 8px;">
+          <style id="team-adsterra-layout">
+            .team-banner-ad-stage{position:relative;width:100%}
+            .team-adsterra-primary{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:4;width:min(760px,calc(100% - 32px));display:flex;justify-content:center;pointer-events:auto}
+            .team-adsterra-bottom{width:100%;max-width:980px;margin:0 auto;padding:0 16px;box-sizing:border-box}
+            .team-adsterra-bottom-slot{width:100%;display:flex;justify-content:center}
+            [data-team-adsterra-slot]{visibility:hidden;max-height:0;overflow:hidden;margin:0 auto;text-align:center;transition:none}
+            [data-team-adsterra-slot][data-adsterra-filled]{visibility:visible;max-height:none;overflow:visible;margin:24px auto}
+            [data-team-adsterra-slot] [data-adsterra-label]{margin:0 0 4px;color:#485467;font-size:12px}
+            @media(max-width:747px){.team-adsterra-primary{top:18%;width:min(352px,calc(100% - 24px))}}
+          </style>
+          <div class="team-banner-ad-stage">
+            <img class="team-banner-img" src="../v/bannerteam.png" alt="Team Banner" style="width: 100%; height: auto; margin-top: 32px; margin-bottom: 64px; display: block; border-radius: 8px;">
+            <aside id="team-adsterra-primary" class="team-adsterra-primary" data-team-adsterra-slot aria-label="Advertisement"></aside>
+          </div>
 
           <!-- Advisors -->
           <div class="team-category">
@@ -1034,35 +1047,80 @@
         </div>
       </main>
 
-  <aside id="page-advertisement" class="or-ad-wrapper" data-openrockets-ad aria-label="Advertisement" hidden></aside>
 
     </div>
 </div>
 
   <!-- ═══════════════════════════════════════════ -->
-  <!--                   FOOTER                   -->
+  <!--                 PARTNERS                   -->
   <!-- ═══════════════════════════════════════════ -->
-   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center;">
-       
-     <span style="width: 100%; padding:1rem  1rem 0  1rem;font-size: 102%; display: flex; justify-content: center; align-items: center;">Partners</span>
-        <div class="md:col-span-2 space-y-5" style="width: 100%; flex-wrap: wrap;  display: flex; justify-content: center; align-items: center;">
-
-         
-           <img alt="OpenRockets Foundation" style=" margin: 1rem; height: 5rem; filter:grayscale(1)    ;" class="object-contain footer-logo" src="../assets/external/logos-world.net/NameCheap-Logo__95e05cae365cb983bc.png" style="filter: invert(1);">
-            <img alt="OpenRockets Foundation" style=" margin: 1rem; height: 5rem; filter:grayscale(1)    ;" class="object-contain footer-logo" src="../assets/external/upload.wikimedia.org/960px-Netlify_logo__2_.svg__324c998e8b59e072b0.png" style="filter: invert(1);">
- <img alt="OpenRockets Foundation" style=" margin: 1rem; height: 3rem; filter: grayscale(1) invert(1);" class="object-contain footer-logo" src="../assets/external/infinitediscounts.com/2020-12-migadu-logo-1024x296__67531640d3fac18626.png" style="filter: invert(1);">
-        <img alt="OpenRockets Foundation" style=" margin: 1rem; height: 3rem; filter: grayscale(1) invert(1);" class="object-contain footer-logo" src="../v/openrockets.png" style="filter: invert(0);">
-        <img data-leafcloud-sponsor hidden aria-hidden="true" alt="LeafCloud" style="margin: 1rem; height: 4rem; filter: grayscale(1);" class="object-contain footer-logo" src="../assets/home/leafcloud-logo.png">
-
-        <img alt="OpenRockets Foundation" style=" margin: 1rem; height: 5rem; filter:grayscale(1)    ;" class="object-contain footer-logo" src="../assets/external/www.un.org/cropped-SDG-Wheel_Transparent_WEB-300x300__616638ff48a40c262d.png" style="filter: invert(1);">
-
-        <img alt="OpenRockets Foundation" style=" margin: 1rem; height: 5rem; filter:grayscale(1)    ;" class="object-contain footer-logo" src="../assets/external/assets.hackclub.com/flag-orpheus-left__219f9d1f0c253db662.png" style="filter: invert(1);">
- <img alt="OpenRockets Foundation" style=" margin: 1rem; height: 5rem; filter:grayscale(1)    ;" class="object-contain footer-logo" src="../assets/external/d216901qxcl0k5.cloudfront.net/covergencetech__dfc191c9d6752293fd.jpg" style="filter: invert(1);">
-
-    </div></div>
+  <style id="partner-thanks-style">
+    #partner-thanks{padding:2.5rem 1rem;background:#fff;color:#000}
+    #partner-thanks .partner-thanks-wrap{width:min(860px,100%);margin:0 auto}
+    #partner-thanks h2{margin:0 0 1.25rem;text-align:center;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:600;cursor:pointer;user-select:none}
+    #partner-thanks .partner-thanks-hidden[hidden]{display:none!important}
+    #partner-thanks.is-expanded .partner-thanks-hidden{display:table-row!important}
+    #partner-thanks table{width:100%;border:1px solid #000;border-collapse:collapse;text-align:left}
+    #partner-thanks th,#partner-thanks td{border:1px solid #000;padding:1rem}
+    #partner-thanks th{width:210px;text-align:center;vertical-align:middle}
+    #partner-thanks th img{display:block;width:min(170px,100%);height:76px;margin:auto;object-fit:contain}
+    #partner-thanks p{margin:0;line-height:1.55}
+    @media(max-width:600px){#partner-thanks{padding:2rem .75rem}#partner-thanks th,#partner-thanks td{padding:.7rem}#partner-thanks th{width:112px}#partner-thanks th img{height:58px}}
+  </style>
+  <section id="partner-thanks" aria-labelledby="partner-thanks-heading">
+    <div class="partner-thanks-wrap">
+      <h2 id="partner-thanks-heading" role="button" tabindex="0" aria-expanded="false">Partners</h2>
+      <table aria-label="OpenRockets partners and their support">
+        <tbody>
+          <tr class="partner-thanks-hidden" hidden>
+            <th scope="row"><img src="../assets/external/logos-world.net/NameCheap-Logo__95e05cae365cb983bc.png" alt="Namecheap"></th>
+            <td><p>We thank Namecheap for giving OpenRockets 40% off domain purchases after a request from our team.</p></td>
+          </tr>
+          <tr>
+            <th scope="row"><img src="../assets/external/infinitediscounts.com/2020-12-migadu-logo-1024x296__67531640d3fac18626.png" alt="Migadu"></th>
+            <td><p>Migadu provides free SMTP email on its Pro plan to support the OpenRockets OpenSource and MAPLE missions. We are grateful to the Migadu team for this support.</p></td>
+          </tr>
+          <tr>
+            <th scope="row"><img src="../assets/external/assets.hackclub.com/flag-orpheus-left__219f9d1f0c253db662.png" alt="Hack Club"></th>
+            <td><p>Hack Club, through the Hack Foundation, provided the fiscal sponsorship and early support that helped us build OpenRockets. The Hack Foundation is a U.S. 501(c)(3) nonprofit.</p></td>
+          </tr>
+          <tr data-leafcloud-sponsor hidden aria-hidden="true">
+            <th scope="row"><img src="../assets/home/leafcloud-logo.png" alt="LeafCloud"></th>
+            <td><p>LeafCloud provides free cloud computing resources that support OpenRockets Groups and Forums, OpenSource, MAPLE services, and the MAPLE card processing backend. We are grateful for their support.</p></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-  </div>
+  </section>
+
+  <script id="partner-thanks-reveal-script">
+  (() => {
+    const section = document.getElementById('partner-thanks');
+    const heading = document.getElementById('partner-thanks-heading');
+    if (!section || !heading) return;
+
+    let clicks = 0;
+    const reveal = () => {
+      clicks += 1;
+      if (clicks < 4) return;
+      section.classList.add('is-expanded');
+      heading.setAttribute('aria-expanded', 'true');
+      section.querySelectorAll('.partner-thanks-hidden').forEach((row) => row.hidden = false);
+    };
+
+    heading.addEventListener('click', reveal);
+    heading.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        reveal();
+      }
+    });
+  })();
+  </script>
+
+  <section id="team-adsterra-bottom" class="team-adsterra-bottom" aria-label="Advertisements">
+    <div id="team-adsterra-bottom-slots"></div>
+  </section>
 
   <footer class="or-footer" style="background-color: white;" >
     <div class="or-container" style="background: white;">
@@ -1415,7 +1473,7 @@
     });
   });
 </script>
-  <script src="../scripts/openrockets-ads.js?v=6" defer></script>
+  <script src="../scripts/team-adsterra.js?v=1" defer></script>
 <script src="../scripts/geo-sponsors.js" defer></script>
 </body>
 

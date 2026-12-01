@@ -46,6 +46,8 @@
     },
     {
       format: 'Native Banner',
+      width: 700,
+      height: 250,
       url: 'https://bauval.org/21/5f2d73b7042d74ec77649b69243878fa',
       nativeId: 'container-5f2d73b7042d74ec77649b69243878fa'
     },
@@ -66,75 +68,92 @@
     return consent?.userAccepted === true && consent.acceptedLevels?.targeting === true;
   }
 
-  function createSlot(unit, extraClass = '') {
-    const slot = document.createElement('aside');
-    slot.dataset.teamAdsterraSlot = '';
-    slot.dataset.adsterraPlacement = unit.format;
-    slot.className = extraClass;
-    slot.setAttribute('aria-label', 'Advertisement');
-
-    const label = document.createElement('p');
-    label.dataset.adsterraLabel = '';
-    label.textContent = 'Advertisement';
-
-    const content = document.createElement('div');
-    content.style.cssText = 'margin:auto;max-width:100%;';
-    if (unit.width) content.style.width = unit.width + 'px';
-
-    slot.append(label, content);
-    return { slot, label, content };
+  function makeSrcdoc(unit, token) {
+    const body = unit.nativeId
+      ? '<div id="' + unit.nativeId + '"></div>'
+      : '<script>' + unit.config + '<\/script>';
+    const monitor = `
+<script>
+(() => {
+  const token = ${JSON.stringify(token)};
+  let sent = false;
+  const notify = (status) => {
+    if (sent) return;
+    sent = true;
+    parent.postMessage({ source: 'openrockets-team-adsterra', token, status }, '*');
+  };
+  const hasCreative = () => Boolean(document.querySelector('iframe, img, a[href]'));
+  const observer = new MutationObserver(() => {
+    if (hasCreative()) {
+      observer.disconnect();
+      notify('filled');
+    }
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(() => {
+    observer.disconnect();
+    notify(hasCreative() ? 'filled' : 'empty');
+  }, 8000);
+})();
+<\/script>`;
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}body{text-align:center}</style>' +
+      '</head><body>' + body +
+      '<script data-cfasync="false" src="' + unit.url + '"><\/script>' +
+      monitor + '</body></html>';
   }
 
-  function hasCreative(content) {
-    return Boolean(content.querySelector('iframe, img, a[href]'));
-  }
-
-  function mount(unit, holder) {
-    const { slot, content } = holder;
-
+  function mount(unit, slot) {
     return new Promise((resolve) => {
-      let settled = false;
+      const token = Math.random().toString(36).slice(2) + Date.now().toString(36);
+
+      const label = document.createElement('p');
+      label.dataset.adsterraLabel = '';
+      label.textContent = 'Advertisement';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'team-adsterra-frame-wrap';
+
+      const frame = document.createElement('iframe');
+      frame.dataset.teamAdsterraFrame = '';
+      frame.title = 'Advertisement from Adsterra';
+      frame.width = String(unit.width);
+      frame.height = String(unit.height);
+      frame.loading = slot === primary ? 'eager' : 'lazy';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+      frame.style.width = Math.min(unit.width, window.innerWidth - 32) + 'px';
+      frame.style.height = unit.height + 'px';
+      wrap.append(frame);
+      slot.replaceChildren(label, wrap);
+
+      let done = false;
       const finish = (filled) => {
-        if (settled) return;
-        settled = true;
-        observer.disconnect();
+        if (done) return;
+        done = true;
         clearTimeout(timeout);
+        window.removeEventListener('message', onMessage);
         if (filled) {
           slot.dataset.adsterraFilled = '';
         } else {
+          slot.removeAttribute('data-adsterra-filled');
           slot.replaceChildren();
+          if (slot !== primary) slot.remove();
         }
         resolve();
       };
 
-      const observer = new MutationObserver(() => {
-        if (hasCreative(content)) finish(true);
-      });
-      observer.observe(content, { childList: true, subtree: true });
+      const onMessage = (event) => {
+        if (event.source !== frame.contentWindow) return;
+        const data = event.data;
+        if (!data || data.source !== 'openrockets-team-adsterra' || data.token !== token) return;
+        finish(data.status === 'filled');
+      };
 
-      if (unit.nativeId) {
-        const target = document.createElement('div');
-        target.id = unit.nativeId;
-        content.append(target);
-      } else {
-        const config = document.createElement('script');
-        config.textContent = unit.config;
-        content.append(config);
-      }
-
-      const loader = document.createElement('script');
-      loader.setAttribute('data-cfasync', 'false');
-      loader.async = Boolean(unit.nativeId);
-      loader.src = unit.url;
-      loader.addEventListener('error', () => finish(false), { once: true });
-      loader.addEventListener('load', () => {
-        setTimeout(() => {
-          if (hasCreative(content)) finish(true);
-        }, 300);
-      }, { once: true });
-      content.append(loader);
-
-      const timeout = setTimeout(() => finish(hasCreative(content)), 8000);
+      window.addEventListener('message', onMessage);
+      const timeout = setTimeout(() => finish(false), 10000);
+      frame.srcdoc = makeSrcdoc(unit, token);
     });
   }
 
@@ -146,39 +165,36 @@
       ? displayUnits.mobile
       : displayUnits.desktop;
 
-    const primaryHolder = createSlot(primaryUnit);
-    primary.replaceChildren(...primaryHolder.slot.childNodes);
     primary.dataset.adsterraPlacement = primaryUnit.format;
-    queue = queue.then(() => mount(primaryUnit, {
-      slot: primary,
-      label: primary.querySelector('[data-adsterra-label]'),
-      content: primary.lastElementChild
-    }));
+    queue = queue.then(() => mount(primaryUnit, primary));
 
     const bottomObserver = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       bottomObserver.disconnect();
 
       for (const unit of deferredUnits) {
-        const holder = createSlot(unit, 'team-adsterra-bottom-slot');
-        bottom.append(holder.slot);
-        queue = queue.then(() => mount(unit, holder));
+        const slot = document.createElement('aside');
+        slot.dataset.teamAdsterraSlot = '';
+        slot.dataset.adsterraPlacement = unit.format;
+        slot.className = 'team-adsterra-bottom-slot';
+        slot.setAttribute('aria-label', 'Advertisement');
+        bottom.append(slot);
+        queue = queue.then(() => mount(unit, slot));
       }
     }, { rootMargin: '500px 0px' });
 
     bottomObserver.observe(bottom);
   }
 
-  function clearIfConsentRemoved() {
+  function consentChanged() {
     if (targetingAllowed()) {
       start();
       return;
     }
-    if (!started) return;
-    location.reload();
+    if (started) location.reload();
   }
 
-  document.addEventListener('cc_userConsentSaved', clearIfConsentRemoved);
+  document.addEventListener('cc_userConsentSaved', consentChanged);
 
   let attempts = 0;
   const timer = setInterval(() => {

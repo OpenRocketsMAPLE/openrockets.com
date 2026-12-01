@@ -159,8 +159,45 @@
       }
     }
   </style>
+
+  <style id="management-profile-cookie-suppression">
+    #termsfeed-com---nb,
+    #termsfeed-com---pc,
+    #open_preferences_center,
+    [id^="termsfeed-com---"],
+    [class*="termsfeed-com---"],
+    .cc-nb-main-container,
+    .cc-pc-container,
+    [id*="cookie-consent"],
+    [class*="cookie-consent"] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
 </head>
 <body>
+
+  <script id="management-profile-cookie-cleanup">
+    (() => {
+      const selectors = [
+        '#termsfeed-com---nb',
+        '#termsfeed-com---pc',
+        '#open_preferences_center',
+        '[id^="termsfeed-com---"]',
+        '[class*="termsfeed-com---"]',
+        '.cc-nb-main-container',
+        '.cc-pc-container',
+        '[id*="cookie-consent"]',
+        '[class*="cookie-consent"]'
+      ];
+      const purge = () => {
+        document.querySelectorAll(selectors.join(',')).forEach((node) => node.remove());
+      };
+      purge();
+      new MutationObserver(purge).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
   <main id="card" class="card"></main>
   <script>
     const favicon = '../i/assets/static/openthread_logo_bash-trans-removebg-preview (1).png';
@@ -183,11 +220,11 @@
         about: 'Neksha is the Chief Technology Officer at OpenRockets Incorporated.',
         image: '../assets/external/i.imgur.com/f047ab4e826dfd56eb7a.png'
       },
-      'anabel-caballero': {
-        name: 'Anabel Caballero',
-        title: 'Management Division',
-        about: 'Anabel is a member of the OpenRockets management team.',
-        image: null
+      'yashwanth-narayen': {
+        name: 'Yashwanth Narayen',
+        title: 'Chief Operating Officer',
+        about: 'Yashwanth Narayen is the Chief Operating Officer of OpenRockets.',
+        image: '/assets/team/yashwanth-narayen.jpg'
       },
       'yuxuan-lin': {
         name: 'Yuxuan Lin',

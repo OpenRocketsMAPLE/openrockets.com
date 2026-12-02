@@ -300,11 +300,19 @@
         max-height: 72px !important;
         object-fit: contain !important;
       }
-      #as-seen-on-section .linux-foundation-feature-logo {
-        width: min(92vw, 440px) !important;
-        max-width: min(92vw, 440px) !important;
+      #as-seen-on-section .linux-foundation-feature-link {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        overflow: hidden;
+      }
+      #as-seen-on-section .as-seen-on-box img.linux-foundation-feature-logo {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
         height: auto !important;
         max-height: none !important;
+        object-fit: contain !important;
       }
     }
   </style>
@@ -1317,7 +1325,7 @@
   }
 </style>
 
-  <link rel="stylesheet" href="./styles/openrockets-ads.css?v=7">
+  <link rel="stylesheet" href="./styles/openrockets-ads.css?v=8">
 </head>
 
 <body style="padding-top: 0rem;">
@@ -2009,7 +2017,7 @@
                 <span class="hero-section__eyebrow-label" data-homepage-about-card style="background: #fffbf4; padding: .5rem 1rem; border-radius: 2rem; transform: rotate(1deg); text-decoration-style: unset; font-size: 1.1rem; display: inline-block; display: flex; ">
                   <img src="assets/external/img.icons8.com/info__11b93b272574cb0ad8.png" alt="" style="filter: grayscale(1); width: 1.2rem; height: 1.2rem; vertical-align: middle; margin-right: 4px; margin-bottom: 2px;">
                   <button class="or-homepage-about-dismiss" data-homepage-about-dismiss type="button" aria-label="Close OpenRockets introduction"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.146 2.146a.5.5 0 0 1 .708 0L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854a.5.5 0 0 1 0-.708z"/></svg></button>
-                  Established in 2022, OpenRockets is the world's only organization dedicated to minors' intellectual property. We develop and maintain internet infrastructure, security, licensing, archival, and publishing services for college and pre-college nonprofits worldwide — all the things backstage while they thrive.
+                  Established in 2022, OpenRockets is the world's only organization dedicated to minors' intellectual property. We develop and maintain internet infrastructure, security, licensing, archival, and publishing services for college and pre-college nonprofits worldwide. We handle all the things backstage while they thrive.
                 </span>
               </div>
               <script id="or-homepage-about-dismiss-script">
@@ -2651,7 +2659,7 @@
   </div>
 
   <div class="as-seen-on-box" style="background-color: #ffffff; padding: 40px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 32px; box-sizing: border-box;">
-    <a href="https://insights.linuxfoundation.org/organization/openrockets" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">
+    <a class="linux-foundation-feature-link" href="https://insights.linuxfoundation.org/organization/openrockets" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">
       <img class="linux-foundation-feature-logo" src="assets/external/i.imgur.com/bzNtedW__161f17bbbfd3019c1b.png" alt="Linux Foundation Insights" style="width: 200px; max-width: 100%; height: auto; display: block;">
     </a>
     <img src="assets/external/i.imgur.com/19bWNMU__62d0431f7d9f9d107f.png" style="width: 250px; max-width: 100%; height: auto; display: block;">

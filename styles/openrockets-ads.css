@@ -214,6 +214,27 @@
   .or-vignette-scroll .or-ad-image {
     max-height: 65vh;
   }
+
+  /* Portrait nonprofit creatives and Scientific Teenager promos should fill mobile width. */
+  .or-ad-wrapper[data-openrockets-ad] {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .or-ad-wrapper[data-openrockets-ad] .or-ad-container,
+  .or-ad-wrapper[data-openrockets-ad] .or-ad-link,
+  .or-ad-wrapper[data-openrockets-ad] .or-ad-image,
+  .or-ad-wrapper[data-openrockets-ad] .or-promo-frame {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .or-ad-wrapper[data-openrockets-ad] .or-ad-image {
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1325,7 +1325,7 @@
   }
 </style>
 
-  <link rel="stylesheet" href="./styles/openrockets-ads.css?v=8">
+  <link rel="stylesheet" href="./styles/openrockets-ads.css?v=9">
 </head>
 
 <body style="padding-top: 0rem;">
@@ -1959,9 +1959,11 @@
       <!-- ========================================== -->
       <style id="or-mobile-primary-hero-order">
         @media (max-width: 768px) {
-          #main-content > .hero-section-container:first-child .hero-section__title,
-          #main-content > .hero-section-container:first-child .hero-section__actions {
-            grid-row: auto !important;
+          html.or-homepage-about-hidden #main-content > .hero-section-container:first-child .hero-section__title {
+            grid-row: 1 !important;
+          }
+          html.or-homepage-about-hidden #main-content > .hero-section-container:first-child .hero-section__actions {
+            grid-row: 2 !important;
           }
         }
       </style>
@@ -2031,7 +2033,10 @@
               <script id="or-homepage-about-dismiss-script">
                 document.addEventListener('DOMContentLoaded',()=>{
                   const wrappers=()=>[...document.querySelectorAll('.hero-section__eyebrow,#or-mobile-hero-info')];
-                  const hideAll=()=>wrappers().forEach(el=>el.style.setProperty('display','none','important'));
+                  const hideAll=()=>{
+                    document.documentElement.classList.add('or-homepage-about-hidden');
+                    wrappers().forEach(el=>el.style.setProperty('display','none','important'));
+                  };
                   try{if(sessionStorage.getItem('or-homepage-about-dismissed')==='1'){hideAll();return}}catch{}
                   for(const button of document.querySelectorAll('[data-homepage-about-dismiss]')){
                     button.addEventListener('click',()=>{
@@ -2944,14 +2949,22 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
     .or-donates-link{
       display:inline-flex;
       align-items:center;
-      gap:.4rem;
+      justify-content:center;
+      gap:.45rem;
+      min-height:40px;
       margin-top:1rem;
+      padding:.55rem .9rem;
+      border:0;
+      border-radius:10px;
+      background:#000!important;
+      color:#fff!important;
+      box-shadow:none;
       cursor:pointer;
-      color:#01a6ff!important;
-      font-weight:600;
-      font-size:clamp(1rem,2vw,1.35rem);
-      text-decoration:none;
+      font:600 .9rem/1.15 "Segoe UI",Arial,sans-serif;
+      text-decoration:none!important;
     }
+    .or-donates-link:hover,.or-donates-link:focus-visible{background:#202020!important;color:#fff!important;text-decoration:none!important}
+    .or-donates-link svg{width:16px;height:16px;flex:none}
     .or-donates-art-stage{
       position:absolute;
       z-index:0;
@@ -2982,20 +2995,31 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
     }
     @media(max-width:760px){
       .or-donates-shell{
-        min-height:26rem;
+        min-height:29rem;
+        overflow:visible;
+      }
+      .or-donates-copy{z-index:4}
+      .or-donates-art-stage{
+        z-index:1;
+        overflow:visible;
       }
       .or-donates-art{
-        width:min(86vw,440px);
-        margin:7rem 0 0 14%;
+        width:min(112vw,560px);
+        max-width:none;
+        margin:6rem -8vw 0 8%;
         transform:rotate(18deg);
+        opacity:.62;
+        mix-blend-mode:multiply;
+        -webkit-mask-image:radial-gradient(ellipse at center,#000 0 58%,rgba(0,0,0,.92) 72%,transparent 100%);
+        mask-image:radial-gradient(ellipse at center,#000 0 58%,rgba(0,0,0,.92) 72%,transparent 100%);
         filter:
-          drop-shadow(18px 28px 0 rgba(124,58,237,.40))
-          drop-shadow(42px 62px 0 rgba(236,72,153,.40))
-          drop-shadow(68px 98px 0 rgba(255,107,28,.40))
-          drop-shadow(-20px 34px 0 rgba(124,58,237,.40))
-          drop-shadow(-46px 72px 0 rgba(236,72,153,.40))
-          drop-shadow(-74px 112px 0 rgba(255,107,28,.40))
-          drop-shadow(0 145px 54px rgba(82,32,120,.20));
+          drop-shadow(18px 28px 0 rgba(124,58,237,.34))
+          drop-shadow(42px 62px 0 rgba(236,72,153,.34))
+          drop-shadow(68px 98px 0 rgba(255,107,28,.34))
+          drop-shadow(-20px 34px 0 rgba(124,58,237,.34))
+          drop-shadow(-46px 72px 0 rgba(236,72,153,.34))
+          drop-shadow(-74px 112px 0 rgba(255,107,28,.34))
+          drop-shadow(0 145px 54px rgba(82,32,120,.16));
       }
     }
   </style>
@@ -3006,7 +3030,7 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
           OpenRockets Donates. Together, We Change Lives. You're Part of It.
         </h2>
         <a class="or-donates-link" href="https://opencollective.com/openrocketsinc#category-ABOUT" target="_blank" rel="noopener noreferrer">
-          OpenCollective Donations
+          Donate via OpenCollective
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-arrow-up-right-circle" viewBox="0 0 16 16" aria-hidden="true">
             <path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.854 10.803a.5.5 0 1 1-.708-.707L9.243 6H6.475a.5.5 0 1 1 0-1h3.975a.5.5 0 0 1 .5.5v3.975a.5.5 0 1 1-1 0V6.707z"/>
           </svg>
@@ -3123,9 +3147,9 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
         <div class="partner-feature-media scientific-teenager-media">
           <img src="assets/home/scientific-teenager-homepage.png" alt="The Scientific Teenager homepage" class="partner-feature-image scientific-teenager-logo" loading="lazy" decoding="async" style="display:block; width:100% !important; max-width:100% !important; height:auto !important; object-fit:contain !important; object-position:center !important; margin:0 auto; filter:none !important; border-radius:0 !important;">
         </div>
-        <div class="partner-description">A preprint repository for almost anything licensed under OpenRockets open source licenses, including Beaver, Kangaroo, and Hummingbird. The repository hosts hundreds of artifacts, including photographs, scientific preprints, new findings, 3D objects, and software codes. Acting as a core part of OpenRockets Press, it ensures that all forms of scientific and creative digital work are accessible to the community.</div>
+        <div class="partner-description">The Scientific Teenager is a student magazine dedicated to independent writers and maintained by a distributed team of students. Its publication network spans multiple Discord communities and reaches an audience of more than 3,200 students across those server channels. Every draft is archived under the latest OpenRockets Beaver open-source software license, helping student writers preserve and share their work.</div>
         <a href="https://scienteen.com/" class="partner-link" target="_blank" rel="noopener">
-          The Scientific Teenager <i class="bi bi-box-arrow-up-right"></i>
+          Read The Scientific Teenager <i class="bi bi-box-arrow-up-right"></i>
         </a>
       </div>
 
@@ -3332,19 +3356,29 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
     max-width: 700px;
   }
   .partner-link {
-    color: #01a6ff;
-    font-weight: 500;
-    text-decoration: none;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    font-size: 1.1rem;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0.55rem 0.9rem;
+    border: 0;
+    border-radius: 10px;
+    background: #000 !important;
+    color: #fff !important;
+    box-shadow: none;
+    font: 600 0.9rem/1.15 "Segoe UI", Arial, sans-serif;
+    text-decoration: none !important;
   }
   .partner-link i {
-    margin-left: 0.5rem;
-    font-size: 0.9em;
+    margin-left: 0;
+    font-size: 0.85em;
   }
-  .partner-link:hover {
-    text-decoration: underline;
+  .partner-link:hover,
+  .partner-link:focus-visible {
+    background: #202020 !important;
+    color: #fff !important;
+    text-decoration: none !important;
   }
   
   @media (max-width: 768px) {

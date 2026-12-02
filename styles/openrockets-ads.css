@@ -217,8 +217,8 @@
 
   /* Portrait nonprofit creatives and Scientific Teenager promos should fill mobile width. */
   .or-ad-wrapper[data-openrockets-ad] {
-    width: 100%;
-    max-width: none;
+    width: 70%;
+    max-width: 70%;
     padding-inline: 0;
   }
 

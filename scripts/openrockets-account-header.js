@@ -1,5 +1,5 @@
 (() => {
-  const API = 'https://openrockets.com/api/auth/me';
+  const API = 'https://openrockets.com/api/auth/header-session';
   const AUTH_START = 'https://openrockets.com/auth/start';
   const ACCOUNT = 'https://myaccount.openrockets.com/';
   const COMMUNITIES = 'https://openrockets.com/our-communities/';
@@ -11,7 +11,7 @@
       const href = window.top.location.href;
       return new URL(href).href;
     } catch {
-      return new URL(location.href).href;
+      try { const ref = new URL(document.referrer); if (ref.protocol === 'https:' && ['openrockets.com','www.openrockets.com','maple.openrockets.com','opensource.openrockets.com'].includes(ref.hostname)) return ref.href; } catch {} return new URL(location.href).href;
     }
   }
 
@@ -39,6 +39,7 @@
     link.href = signInUrl();
     link.target = '_top';
     link.rel = 'nofollow';
+    link.addEventListener('click', () => { if (link.dataset.signedIn !== 'true') link.href = signInUrl(); });
     link.setAttribute('aria-label', 'Sign in to OpenRockets');
 
     const label = document.createElement('span');
@@ -53,6 +54,7 @@
     avatar.height = 34;
     avatar.decoding = 'async';
     avatar.referrerPolicy = 'no-referrer';
+    avatar.addEventListener('error', () => { if (avatar.src !== FALLBACK_AVATAR) avatar.src = FALLBACK_AVATAR; });
 
     link.append(label, avatar);
     shell.append(link);
@@ -103,6 +105,7 @@
     const avatar = control.querySelector('.or-account-avatar');
     if (label) label.textContent = 'Sign in';
     if (avatar) avatar.src = FALLBACK_AVATAR;
+    control.dataset.signedIn = 'false';
     control.href = signInUrl();
     control.setAttribute('aria-label', 'Sign in to OpenRockets');
   }
@@ -112,12 +115,13 @@
     const avatar = control.querySelector('.or-account-avatar');
     const first = String(user.first_name || user.display_name || user.username || 'there').trim().split(/\s+/)[0].slice(0, 32);
     if (label) label.textContent = 'Hi ' + first + '!';
-    if (avatar) avatar.src = user.has_account_avatar ? 'https://openrockets.com/group-avatar/me' : FALLBACK_AVATAR;
+    if (avatar) avatar.src = user.has_account_avatar && user.avatar_url ? user.avatar_url : FALLBACK_AVATAR;
+    control.dataset.signedIn = 'true';
     control.href = ACCOUNT;
     control.setAttribute('aria-label', 'Open your OpenRockets account');
   }
 
-  async function hydrate() {
+  async function hydrate(generation) {
     const control = document.querySelector('[data-or-account-header]');
     if (!control) return false;
     try {
@@ -128,11 +132,9 @@
         cache: 'no-store',
         headers: { Accept: 'application/json' }
       });
-      if (!response.ok) {
-        renderSignedOut(control);
-        return false;
-      }
+      if (!response.ok) return false;
       const payload = await response.json();
+      if (generation !== authRefreshGeneration) return false;
       const user = payload && payload.user;
       if (!user) {
         renderSignedOut(control);
@@ -150,7 +152,7 @@
     const generation = ++authRefreshGeneration;
     [0, 250, 1000].forEach(delay => {
       setTimeout(() => {
-        if (generation === authRefreshGeneration) hydrate();
+        if (generation === authRefreshGeneration) hydrate(generation);
       }, delay);
     });
   }

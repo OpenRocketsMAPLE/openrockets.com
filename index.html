@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <title>OpenRockets | There's no better time to do better things.</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="OpenRockets is an infrastructure service provider for nonprofits worldwide, run by exceptional minors and teenagers.">
+  <meta name="description" content="OpenRockets is an infrastructure service provider for college and pre-college nonprofits worldwide.">
 
   
 
@@ -16,7 +16,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OpenRockets | There's no better time to do better things.">
-  <meta property="og:description" content="OpenRockets is an infrastructure service provider for nonprofits worldwide, run by exceptional minors and teenagers.">
+  <meta property="og:description" content="OpenRockets is an infrastructure service provider for college and pre-college nonprofits worldwide.">
   <meta property="og:url" content="https://openrockets.com/">
   <meta property="og:image" content="https://openrockets.com/assets/seo/openrockets-og.png">
   <meta property="og:image:secure_url" content="https://openrockets.com/assets/seo/openrockets-og.png">
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="OpenRockets">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OpenRockets | There's no better time to do better things.">
-  <meta name="twitter:description" content="OpenRockets is an infrastructure service provider for nonprofits worldwide, run by exceptional minors and teenagers.">
+  <meta name="twitter:description" content="OpenRockets is an infrastructure service provider for college and pre-college nonprofits worldwide.">
   <meta name="twitter:image" content="https://openrockets.com/assets/seo/openrockets-og.png">
   <script type="application/ld+json" id="openrockets-site-schema">
   {
@@ -38,7 +38,7 @@
         "url": "https://openrockets.com/",
         "name": "OpenRockets",
         "alternateName": ["openrockets.com"],
-        "description": "OpenRockets is an infrastructure service provider for nonprofits worldwide, run by exceptional minors and teenagers.",
+        "description": "OpenRockets is an infrastructure service provider for college and pre-college nonprofits worldwide.",
         "inLanguage": "en-US"
       },
       {
@@ -46,7 +46,7 @@
         "@id": "https://openrockets.com/#organization",
         "url": "https://openrockets.com/",
         "name": "OpenRockets",
-        "description": "OpenRockets is an infrastructure service provider for nonprofits worldwide, run by exceptional minors and teenagers."
+        "description": "OpenRockets is an infrastructure service provider for college and pre-college nonprofits worldwide."
       }
     ]
   }
@@ -1954,13 +1954,83 @@
           <div class="section-container hero-section__layout" >
             <div class="hero-section__layout-grid">
               
-              <div class="hero-section__eyebrow" aria-hidden="true" style="gap: 0; display: flex; justify-content: center; align-items:center;">
+              <style id="or-homepage-about-style">
+                [data-homepage-about-card]{
+                  position:relative;
+                  padding-right:3.1rem!important;
+                  font-family:"Google Sans Flex","Outfit","Google Sans","Product Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+                }
+                .or-homepage-about-dismiss{
+                  position:absolute;
+                  top:-12px;
+                  right:-12px;
+                  z-index:4;
+                  display:grid;
+                  place-items:center;
+                  width:34px;
+                  height:34px;
+                  padding:0;
+                  border:1px solid rgba(0,0,0,.16);
+                  border-radius:50%;
+                  background:#fffbf4;
+                  color:#111;
+                  box-shadow:0 5px 18px rgba(0,0,0,.16);
+                  cursor:pointer;
+                }
+                .or-homepage-about-dismiss:hover{transform:scale(1.06)}
+                .or-homepage-about-dismiss:focus-visible{outline:3px solid #54a9ff;outline-offset:3px}
+                .or-homepage-about-dismiss svg{display:block;width:15px;height:15px;fill:currentColor}
+                [data-homepage-about-card].or-homepage-about-closing{animation:or-homepage-about-pop .34s cubic-bezier(.2,.8,.2,1) both}
+                .or-homepage-whiplash{
+                  position:fixed;
+                  inset:0;
+                  z-index:2147483646;
+                  pointer-events:none;
+                  background:#fff;
+                  animation:or-homepage-whiplash .52s ease-out both;
+                }
+                @keyframes or-homepage-about-pop{
+                  0%{opacity:1;transform:rotate(1deg) scale(1)}
+                  38%{opacity:.72;transform:rotate(.35deg) scale(1.035)}
+                  100%{opacity:0;transform:rotate(-.5deg) scale(.93)}
+                }
+                @keyframes or-homepage-whiplash{
+                  0%{opacity:0}
+                  22%{opacity:.9}
+                  100%{opacity:0}
+                }
+                @media(prefers-reduced-motion:reduce){
+                  [data-homepage-about-card].or-homepage-about-closing{animation:none!important;opacity:0}
+                  .or-homepage-whiplash{animation:none!important;display:none!important}
+                }
+              </style>
+              <div class="hero-section__eyebrow" style="gap: 0; display: flex; justify-content: center; align-items:center;">
                 <img src="v/360_F_40977214_NBYU8tWplasSd5MltHeZUwa0A3KhJtGW.png" style="width:  10rem; margin-right: .6rem;  " alt="">
-                <span class="hero-section__eyebrow-label" style="background: #fffbf4; padding: .5rem 1rem; border-radius: 2rem; transform: rotate(1deg); text-decoration-style: unset; font-family: Georgia, 'Times New Roman', Times, serif; font-size: 1.1rem; display: inline-block; display: flex; ">
+                <span class="hero-section__eyebrow-label" data-homepage-about-card style="background: #fffbf4; padding: .5rem 1rem; border-radius: 2rem; transform: rotate(1deg); text-decoration-style: unset; font-size: 1.1rem; display: inline-block; display: flex; ">
                   <img src="assets/external/img.icons8.com/info__11b93b272574cb0ad8.png" alt="" style="filter: grayscale(1); width: 1.2rem; height: 1.2rem; vertical-align: middle; margin-right: 4px; margin-bottom: 2px;">
-                  OpenRockets is the premier, zero-cost infrastructure service provider for nonprofits started by the leaders under the age of 20. We are a network spanning the Americas, Europa, Asia-Pacific, Oceania, and beyond. We partner with nonprofits with the potential to change the world, providing them the highest quality security, partnerships, networks, and platforms, and all the things backstage while they thrive.
+                  <button class="or-homepage-about-dismiss" data-homepage-about-dismiss type="button" aria-label="Close OpenRockets introduction"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.146 2.146a.5.5 0 0 1 .708 0L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854a.5.5 0 0 1 0-.708z"/></svg></button>
+                  Established in 2022, OpenRockets is the world's only organization dedicated to minors' intellectual property. We develop and maintain internet infrastructure, security, licensing, archival, and publishing services for college and pre-college nonprofits worldwide — all the things backstage while they thrive.
                 </span>
               </div>
+              <script id="or-homepage-about-dismiss-script">
+                document.addEventListener('DOMContentLoaded',()=>{
+                  const wrappers=()=>[...document.querySelectorAll('.hero-section__eyebrow,#or-mobile-hero-info')];
+                  const hideAll=()=>wrappers().forEach(el=>el.style.setProperty('display','none','important'));
+                  try{if(sessionStorage.getItem('or-homepage-about-dismissed')==='1'){hideAll();return}}catch{}
+                  for(const button of document.querySelectorAll('[data-homepage-about-dismiss]')){
+                    button.addEventListener('click',()=>{
+                      try{sessionStorage.setItem('or-homepage-about-dismissed','1')}catch{}
+                      const flash=document.createElement('div');
+                      flash.className='or-homepage-whiplash';
+                      flash.setAttribute('aria-hidden','true');
+                      document.body.append(flash);
+                      for(const card of document.querySelectorAll('[data-homepage-about-card]'))card.classList.add('or-homepage-about-closing');
+                      setTimeout(hideAll,340);
+                      setTimeout(()=>flash.remove(),560);
+                    },{once:true});
+                  }
+                });
+              </script>
 
               <!-- Main Hero Heading (Masked clipping effect) -->
               <h1 style="margin-top: .5rem;" class="hds-heading hero-section__title hero-section__title--background hds-heading--xl" style="visibility: visible;"  aria-hidden="false">
@@ -1977,14 +2047,6 @@
                     const highlightEl = document.getElementById('tw-highlight');
                     const afterEl = document.getElementById('tw-after');
                     if (!wrapper) return;
-
-                    if (!document.getElementById('playfair-font')) {
-                        const link = document.createElement('link');
-                        link.id = 'playfair-font';
-                        link.rel = 'stylesheet';
-                        link.href = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap';
-                        document.head.appendChild(link);
-                    }
 
                     const phrases = [
                         { color: "#77510b", bgColor: "rgba(226, 171, 31, 0.32)" },
@@ -2014,51 +2076,25 @@
                     function qSetColor(index) { queue.push({ cmd: 'SET_COLOR', index }); }
 
                     function buildSequence() {
-                        // First: intellectual property protection for young creators.
+                        // World's only organization dedicated to minors' intellectual property.
                         qSetColor(0);
+                        qPaste("is the world's only organization ", 1000);
+                        qType("dedicated to minors' intellectual property.");
+                        qWait(5000);
+                        qDeleteAll();
+
+                        // Infrastructure for college and pre-college nonprofits.
+                        qSetColor(1);
+                        qPaste("is an infrastructure service provider for ", 1000);
+                        qType("college and pre-college nonprofits worldwide.");
+                        qWait(5000);
+                        qDeleteAll();
+
+                        // Teen-run intellectual property protection.
+                        qSetColor(2);
                         qPaste("is the only teen-run ", 1000);
                         qTypeTokens(["<br>", ...Array.from("intellectual property protection organization on Earth.")], 12);
                         qWait(5000);
-                        qDeleteAll();
-
-                        // Phrase 1: infrastructure services for nonprofits.
-                        qSetColor(1);
-                        qPaste("is an infrastructure service provider for nonprofits ", 1000);
-                        qType("run by exceptional minors and teenagers worldwide.");
-                        qWait(5000);
-                        qDeleteAll();
-
-                        // Phrase 2
-                        qSetColor(2);
-                        qType("is the Google for Gen");
-                        const p2Tokens = [
-                            `<br>`,
-                            ` `,
-                            `<span style="font-family: 'Playfair Display', serif;">X</span>`,
-                            ` `,
-                            `<span style="background-color: #ff6600; color: white; padding: 0 0.15em; font-family: sans-serif; font-weight: bold;">Y</span>`,
-                            ` `,
-                            `<span style="-webkit-text-stroke: 1px #8b008b; color: transparent; font-weight: bold;">Z</span>`,
-                            ` `,
-                            `<span style="font-family: 'Times New Roman', Times, serif;">α</span>`,
-                            ` `,
-                            `<span style="font-family: 'Courier New', Courier, monospace;">β</span>`,
-                            ` `,
-                            `a`, `n`, `d`, ` `, `m`, `o`, `r`, `e`, `.`
-                        ];
-                        qTypeTokens(p2Tokens, 12); // 400ms rhythm
-                        qWait(3000);
-                        qDeleteAll();
-
-                        // Phrase 3
-                        qSetColor(3);
-                        qType("is the hub for most talented teen hackers.");
-                        qWait(500);
-                        qMove("is the hub for most talented teen hackers".length);
-                        qPaste(" to help minors stay safe online", 1000);
-                        qWait(500);
-                        qMove("is the hub for most talented teen hackers to help minors stay safe online.".length);
-                        qWait(3000);
                         qDeleteAll();
                     }
                     
@@ -4532,7 +4568,7 @@ button.rounded-md,button.rounded-lg,button.rounded-full,a.rounded-md,a.rounded-l
         
         <div class="footer-col" style="text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
           <img src="i/assets/static/brand/271742354.png" alt="OpenRockets Logo" width="220" style="margin-bottom: 15px; display: block; filter: invert(1) brightness(100);" />
-          <p style="color: #ffffff; font-size: 14px; line-height: 1.6; text-align: left;">An infrastructure service provider for nonprofits run by exceptional minors and teenagers worldwide.</p>
+          <p style="color: #ffffff; font-size: 14px; line-height: 1.6; text-align: left;">An infrastructure service provider for college and pre-college nonprofits worldwide.</p>
           <p style="color: #ffffff; font-size: 14px; line-height: 1.6; margin-top: 10px; text-align: left;">Revitalize youth volunteering. Make a difference. Join the network of elites.</p>
         </div>
 

@@ -98,11 +98,28 @@
     }
   }
 
-  async function hydrate() {
-    const control = document.querySelector('[data-or-account-header]');
-    if (!control) return;
+  function renderSignedOut(control) {
     const label = control.querySelector('.or-account-label');
     const avatar = control.querySelector('.or-account-avatar');
+    if (label) label.textContent = 'Sign in';
+    if (avatar) avatar.src = FALLBACK_AVATAR;
+    control.href = signInUrl();
+    control.setAttribute('aria-label', 'Sign in to OpenRockets');
+  }
+
+  function renderSignedIn(control, user) {
+    const label = control.querySelector('.or-account-label');
+    const avatar = control.querySelector('.or-account-avatar');
+    const first = String(user.first_name || user.display_name || user.username || 'there').trim().split(/\s+/)[0].slice(0, 32);
+    if (label) label.textContent = 'Hi ' + first + '!';
+    if (avatar) avatar.src = user.has_account_avatar ? 'https://openrockets.com/group-avatar/me' : FALLBACK_AVATAR;
+    control.href = ACCOUNT;
+    control.setAttribute('aria-label', 'Open your OpenRockets account');
+  }
+
+  async function hydrate() {
+    const control = document.querySelector('[data-or-account-header]');
+    if (!control) return false;
     try {
       const response = await fetch(API, {
         method: 'GET',
@@ -111,25 +128,47 @@
         cache: 'no-store',
         headers: { Accept: 'application/json' }
       });
-      if (!response.ok) return;
+      if (!response.ok) {
+        renderSignedOut(control);
+        return false;
+      }
       const payload = await response.json();
       const user = payload && payload.user;
-      if (!user) return;
-      const first = String(user.first_name || user.display_name || user.username || 'there').trim().split(/\s+/)[0].slice(0, 32);
-      label.textContent = 'Hi ' + first + '!';
-      control.href = ACCOUNT;
-      control.setAttribute('aria-label', 'Open your OpenRockets account');
-      if (user.has_account_avatar) {
-        avatar.src = 'https://openrockets.com/group-avatar/me';
+      if (!user) {
+        renderSignedOut(control);
+        return false;
       }
-    } catch {}
+      renderSignedIn(control, user);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  let authRefreshGeneration = 0;
+  function refreshAuthState() {
+    const generation = ++authRefreshGeneration;
+    [0, 250, 1000].forEach(delay => {
+      setTimeout(() => {
+        if (generation === authRefreshGeneration) hydrate();
+      }, delay);
+    });
   }
 
   function boot() {
     install();
-    hydrate();
+    refreshAuthState();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
+
+  addEventListener('pageshow', () => {
+    install();
+    refreshAuthState();
+  });
+  addEventListener('focus', refreshAuthState);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refreshAuthState();
+  });
 })();

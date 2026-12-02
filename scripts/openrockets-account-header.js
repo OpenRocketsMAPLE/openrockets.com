@@ -9,13 +9,9 @@
   function topUrl() {
     try {
       const href = window.top.location.href;
-      const url = new URL(href);
-      url.hash = '';
-      return url.href;
+      return new URL(href).href;
     } catch {
-      const url = new URL(location.href);
-      url.hash = '';
-      return url.href;
+      return new URL(location.href).href;
     }
   }
 

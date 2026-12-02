@@ -809,10 +809,21 @@
   .maple-home-proof-card strong { display: block; margin-top: 8px; font-size: 1rem; font-weight: 600; }
   .maple-home-legacy { margin: 20px 0 0; font-size: .84rem; line-height: 1.5; }
   @media (max-width: 820px) {
-    .maple-home-grid { grid-template-columns: 1fr; padding: 22px 16px; }
-    .maple-home-title { max-width: 18ch; }
-    #maple-home-license-spotlight .press-license-artwork{justify-content:center;}
-    #maple-home-license-spotlight .press-license-artwork img{width:min(112%,440px);transform:none;}
+    html,body,#__next{max-width:100%;overflow-x:hidden;}
+    #maple-home-license-spotlight{overflow:hidden;}
+    .maple-home-grid{grid-template-columns:1fr;padding:22px 16px;min-width:0;}
+    .maple-home-title{max-width:18ch;}
+    #maple-home-license-spotlight .press-license-artwork{
+      justify-content:center;
+      width:100%;
+      max-width:100%;
+      overflow:hidden;
+    }
+    #maple-home-license-spotlight .press-license-artwork img{
+      width:100%;
+      max-width:100%;
+      transform:none;
+    }
   }
 </style>
 
@@ -1957,14 +1968,12 @@
       <!-- ========================================== -->
       <!--                HERO SECTION                -->
       <!-- ========================================== -->
-      <style id="or-mobile-primary-hero-order">
-        @media (max-width: 768px) {
-          html.or-homepage-about-hidden #main-content > .hero-section-container:first-child .hero-section__title {
-            grid-row: 1 !important;
-          }
-          html.or-homepage-about-hidden #main-content > .hero-section-container:first-child .hero-section__actions {
-            grid-row: 2 !important;
-          }
+      <style id="or-primary-hero-dismissed-order">
+        html.or-homepage-about-hidden #main-content > .hero-section-container:first-child .hero-section__title {
+          grid-row: 1 !important;
+        }
+        html.or-homepage-about-hidden #main-content > .hero-section-container:first-child .hero-section__actions {
+          grid-row: 2 !important;
         }
       </style>
       <main id="main-content" style="padding-top: 4.75rem;">
@@ -2994,32 +3003,31 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
         drop-shadow(0 190px 70px rgba(82,32,120,.22));
     }
     @media(max-width:760px){
+      #openrockets-donates,
+      #openrockets-donates .section-container,
       .or-donates-shell{
-        min-height:29rem;
-        overflow:visible;
+        overflow:hidden;
+      }
+      .or-donates-shell{
+        min-height:27rem;
       }
       .or-donates-copy{z-index:4}
       .or-donates-art-stage{
         z-index:1;
-        overflow:visible;
+        inset:5.4rem -4% auto 4%;
+        width:auto;
+        height:22rem;
+        overflow:hidden;
+        background:url("assets/external/i.imgur.com/D9Pvn2i__56f7fa0cdb7077d37f.png") center/contain no-repeat;
+        opacity:.48;
+        mix-blend-mode:multiply;
+        transform:rotate(8deg) scale(1.04);
+        transform-origin:center;
+        -webkit-mask-image:radial-gradient(ellipse 72% 62% at 50% 50%,#000 0 52%,rgba(0,0,0,.9) 70%,transparent 100%);
+        mask-image:radial-gradient(ellipse 72% 62% at 50% 50%,#000 0 52%,rgba(0,0,0,.9) 70%,transparent 100%);
       }
       .or-donates-art{
-        width:min(112vw,560px);
-        max-width:none;
-        margin:6rem -8vw 0 8%;
-        transform:rotate(18deg);
-        opacity:.62;
-        mix-blend-mode:multiply;
-        -webkit-mask-image:radial-gradient(ellipse at center,#000 0 58%,rgba(0,0,0,.92) 72%,transparent 100%);
-        mask-image:radial-gradient(ellipse at center,#000 0 58%,rgba(0,0,0,.92) 72%,transparent 100%);
-        filter:
-          drop-shadow(18px 28px 0 rgba(124,58,237,.34))
-          drop-shadow(42px 62px 0 rgba(236,72,153,.34))
-          drop-shadow(68px 98px 0 rgba(255,107,28,.34))
-          drop-shadow(-20px 34px 0 rgba(124,58,237,.34))
-          drop-shadow(-46px 72px 0 rgba(236,72,153,.34))
-          drop-shadow(-74px 112px 0 rgba(255,107,28,.34))
-          drop-shadow(0 145px 54px rgba(82,32,120,.16));
+        display:none;
       }
     }
   </style>

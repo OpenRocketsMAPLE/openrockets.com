@@ -1,0 +1,15 @@
+.or-account-shell{display:inline-flex;align-items:center;flex:0 0 auto}
+.or-account-capsule{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:4px 5px 4px 14px;border:1px solid rgba(17,24,39,.14);border-radius:999px;background:#fff;color:#17212b;text-decoration:none!important;font:600 14px/1.1 "Segoe UI",Arial,sans-serif;white-space:nowrap;box-shadow:none}
+.or-account-capsule:hover,.or-account-capsule:focus-visible{background:#f4f6f8;color:#111;text-decoration:none!important}
+.or-account-capsule:focus-visible{outline:3px solid #5aa8ff;outline-offset:2px}
+.or-account-avatar{display:block;width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover;object-position:center;background:#111;border:1px solid rgba(17,24,39,.16)}
+.or-discord-icon{display:block;width:18px;height:18px;flex:0 0 18px}
+.navigation .or-account-capsule{background:#000;color:#fff;border-color:#000}
+.navigation .or-account-capsule:hover,.navigation .or-account-capsule:focus-visible{background:#151515;color:#fff}
+.navigation .or-account-avatar{filter:invert(1)}
+.or-account-nav-item{display:flex;align-items:center}
+.or-header-chat-injected{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 12px;border-radius:10px;background:#111;color:#fff;text-decoration:none!important;font:600 13px/1.1 "Segoe UI",Arial,sans-serif;white-space:nowrap;order:90}
+.or-header-chat-injected:hover,.or-header-chat-injected:focus-visible{background:#2a2a2a;color:#fff;text-decoration:none!important}
+.merch-site-header .or-account-shell,#site-header .or-account-shell{order:91}
+@media(max-width:1180px) and (min-width:981px){.navigation .or-account-capsule{min-height:38px;padding:3px 4px 3px 10px;font-size:12px}.navigation .or-account-avatar{width:30px;height:30px;flex-basis:30px}}
+@media(max-width:980px){.merch-site-header .or-header-chat-injected,#site-header .or-header-chat-injected{display:none}.merch-site-header .or-account-label,#site-header .or-account-label{display:none}.merch-site-header .or-account-capsule,#site-header .or-account-capsule{min-height:36px;width:36px;padding:0;border:0;background:transparent}.merch-site-header .or-account-avatar,#site-header .or-account-avatar{width:32px;height:32px;flex-basis:32px}.navigation-menu.or-mobile-nav-open .or-account-nav-item{display:flex!important;width:100%}.navigation-menu.or-mobile-nav-open .or-account-capsule{width:100%;justify-content:space-between;min-height:42px;padding:4px 5px 4px 12px}}

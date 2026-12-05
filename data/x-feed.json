@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T08:19:47.012Z",
+  "fetchedAt": "2026-12-05T00:02:05.135Z",
   "source": "@maplelicense",
   "provider": "fxtwitter",
   "filter": "original-and-quote-posts-only",
@@ -32,7 +32,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 0,
-        "viewCount": 5,
+        "viewCount": 6,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -66,7 +66,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 0,
-        "viewCount": 22,
+        "viewCount": 23,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -353,8 +353,8 @@
             "isVerifiedProfile": true,
             "name": "TechCity",
             "biography": "Tech, explained for everyone. Phone tips, scam alerts, honest reviews.\nWatch: http://youtube.com/@techcityhq\nFree Sunday newsletter 👇",
-            "postsCount": 55749,
-            "followersCount": 15273,
+            "postsCount": 55754,
+            "followersCount": 15272,
             "followingCount": 3259
           },
           "media": [],
@@ -1470,7 +1470,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 0,
-        "viewCount": 49,
+        "viewCount": 50,
         "repost": null,
         "inReplyTo": null,
         "quoted": {
@@ -1515,7 +1515,7 @@
             "platform": "twitter",
             "replyCount": 0,
             "repostCount": 0,
-            "viewCount": 97,
+            "viewCount": 100,
             "repost": null,
             "inReplyTo": null,
             "quoted": null

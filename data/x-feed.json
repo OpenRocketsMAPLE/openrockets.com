@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T22:51:47.633Z",
+  "fetchedAt": "2026-12-06T03:42:31.372Z",
   "source": "@maplelicense",
   "provider": "fxtwitter",
   "filter": "original-and-quote-posts-only",
@@ -48,7 +48,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 1,
-        "viewCount": 51,
+        "viewCount": 53,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -82,7 +82,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 0,
-        "viewCount": 16,
+        "viewCount": 17,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -116,7 +116,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 0,
-        "viewCount": 32,
+        "viewCount": 35,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -617,7 +617,7 @@
             "platform": "twitter",
             "replyCount": 0,
             "repostCount": 1,
-            "viewCount": 131,
+            "viewCount": 133,
             "repost": null,
             "inReplyTo": null,
             "quoted": null
@@ -1829,7 +1829,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 1,
-        "viewCount": 131,
+        "viewCount": 133,
         "repost": null,
         "inReplyTo": null,
         "quoted": null

@@ -1337,9 +1337,12 @@
 </style>
 
   <link rel="stylesheet" href="./styles/openrockets-ads.css?v=9">
-  <link rel="stylesheet" href="/styles/openrockets-account-header.css?v=3">
-  <script defer src="/scripts/openrockets-account-header.js?v=5"></script>
-<link rel="stylesheet" href="assets/header/branded/actions.css">
+  
+  
+
+<link rel="stylesheet" href="https://openrockets.com/assets/header/navigation/actions.css">
+<link rel="stylesheet" href="https://openrockets.com/assets/header/navigation/site-header.css?v=1">
+<script defer src="https://openrockets.com/assets/header/navigation/site-header.js?v=1"></script>
 </head>
 
 <body style="padding-top: 0rem;">
@@ -1894,73 +1897,8 @@
       <!-- ========================================== -->
       <!--            HEADER / NAVIGATION             -->
       <!-- ========================================== -->
-      <header id="main-header" style="position: sticky; top: 0; left: 0; width: 100%; filter: invert(1); background-color: white; z-index: 10000; transition: transform 0.3s ease;" class="hds-color-mode navigation section section--white hds-mode--light">
-        <div class="section-container navigation__layout" style="display: flex; width: 100%; max-width: 100%; padding: 0 20px;">
-          <nav class="hds-navigation-menu navigation-menu navigation-menu--homepage" id="navigation-menu" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-            
-            <!-- OpenRockets Brand Logo -->
-            <div class="or-mobile-nav-brand" style="flex: 1; display: flex; align-items: center; justify-content: flex-start; padding-left: 15px;">
-              <img src="v/openrockets.png" alt="OpenRockets Logo" style="filter: invert(1); width: 104px; background-color: transparent;">
-            </div>
-            <button id="or-mobile-nav-toggle" class="or-mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="or-mobile-nav-panel" aria-label="Expand navigation">
-              <svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="m5 7.5 5 5 5-5"></path>
-              </svg>
-            </button>
-
-            <!-- Primary header actions -->
-            <div class="or-nav-actions-wrap">
-              <ul class="navigation-buttons or-header-actions">
-                <li class="hds-navigation-menu__item navigation-item">
-                  <a class="or-header-action or-group-action or-branded-action or-branded-action--groups" href="/groups"><img src="assets/header/branded/forum.png" width="24" height="24" alt=""><span>Join or Create Groups</span></a>
-                </li>
-                <li class="hds-navigation-menu__item navigation-item">
-                  <a class="or-header-action or-group-action or-branded-action or-branded-action--magazine" href="https://scienteen.com/"><img src="assets/header/branded/scientific-teenager.png" width="22" height="22" alt=""><span>The Scientific Teenager</span></a>
-                </li>
-                <li class="hds-navigation-menu__item navigation-item">
-                  <a class="or-header-action or-group-action or-branded-action or-branded-action--press" href="https://press.openrockets.com/"><img src="assets/header/branded/press.png" width="35" height="14" alt=""><span>OpenRockets Press</span></a>
-                </li>
-                <li class="hds-navigation-menu__item navigation-item"><a class="or-header-action or-group-action or-branded-action or-branded-action--scan" href="https://openrockets.com/go"><span class="or-scan-artwork" aria-hidden="true"><img src="assets/header/branded/nano-card.webp" width="30" height="22" alt=""></span><span>Scan</span></a></li>
-                <li class="hds-navigation-menu__item navigation-item">
-                  <a class="hds-button navigation-cta-button hds-button--secondary-on-quiet or-header-action" href="https://zeroprofit.org/">
-                    <i class="bi bi-building-add" aria-hidden="true"></i>
-                    <span>Register Your Nonprofit</span>
-                  </a>
-                </li>
-                
-                <li class="hds-navigation-menu__item navigation-item">
-                  <a class="hds-button navigation-cta-button navigation-item__contact-sales hds-button--primary or-header-action" href="our-communities/">
-                    <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
-                    <span>Chat with others</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </nav>
-        </div>
-      </header>
-      <script id="openrockets-mobile-nav-script">
-      (() => {
-        const nav = document.getElementById('navigation-menu');
-        const toggle = document.getElementById('or-mobile-nav-toggle');
-        if (!nav || !toggle) return;
-        const setOpen = (open) => {
-          nav.classList.toggle('or-mobile-nav-open', open);
-          toggle.setAttribute('aria-expanded', String(open));
-          toggle.setAttribute('aria-label', open ? 'Collapse navigation' : 'Expand navigation');
-        };
-        toggle.addEventListener('click', () => setOpen(!nav.classList.contains('or-mobile-nav-open')));
-        document.addEventListener('keydown', event => {
-          if (event.key === 'Escape' && nav.classList.contains('or-mobile-nav-open')) {
-            setOpen(false);
-            toggle.focus();
-          }
-        });
-        addEventListener('resize', () => {
-          if (innerWidth > 980) setOpen(false);
-        }, {passive:true});
-      })();
-      </script>
+      <header id="main-header" class="or-site-header" data-or-header-host><nav class="or-site-bar" aria-label="OpenRockets navigation"><a class="or-site-brand" href="https://openrockets.com/" aria-label="OpenRockets home"><img src="https://openrockets.com/v/openrockets.png" width="104" height="40" alt=""></a><span style="flex:1"></span><a class="or-site-account" href="https://openrockets.com/auth/start?return=https%3A%2F%2Fopenrockets.com%2F" target="_top" data-or-account-header><span class="or-account-label">Sign in</span><img class="or-account-avatar" src="https://openrockets.com/merch/public/images/openrockets-hackerman-skull-dark.png" width="34" height="34" alt=""></a></nav></header>
+      
       <!-- ========================================== -->
       <!--                HERO SECTION                -->
       <!-- ========================================== -->

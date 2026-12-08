@@ -1,0 +1,121 @@
+.or-branded-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #263746;
+  font: 500 16px/1.2 "Segoe UI", Arial, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.or-branded-action:hover {
+  background-color: #f0f4f8;
+  color: #263746;
+  text-decoration: none;
+}
+
+.or-branded-action:focus-visible {
+  outline: 3px solid #006aab;
+  outline-offset: 2px;
+}
+
+.or-branded-action img {
+  display: block;
+  flex: none;
+  object-fit: contain;
+}
+
+.or-scan-artwork {
+  display: flex;
+  flex: 0 0 46px;
+  align-items: center;
+  justify-content: flex-end;
+  height: 26px;
+  background: url("maple-favicon.jpg") left center / 24px 24px no-repeat;
+}
+
+#main-header #navigation-menu .or-header-actions .or-branded-action {
+  filter: var(--or-nav-button-filter, invert(1));
+}
+
+#main-header .navigation__layout {
+  box-sizing: border-box;
+}
+
+@media (min-width: 981px) {
+  #main-header #navigation-menu .or-mobile-nav-brand {
+    flex: 0 0 auto !important;
+  }
+
+  #main-header #navigation-menu .or-header-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 981px) and (max-width: 1320px) {
+  #main-header #navigation-menu .or-header-actions .or-branded-action {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+}
+
+.go-page {
+  --or-nav-button-filter: none;
+}
+
+[data-group-workspace] .top-inner,
+[data-group-workspace] .top-right,
+.or-groups-branded-actions {
+  flex-wrap: wrap;
+}
+
+.or-groups-branded-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.or-groups-branded-actions .or-branded-action {
+  padding-inline: 9px;
+  font-size: 14px;
+}
+
+@media (min-width: 1091px) and (max-width: 1500px) {
+  body[data-group-workspace] .or-master-chat {
+    width: 42px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  body[data-group-workspace] .or-master-chat span {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  #navigation-menu .or-header-actions .or-branded-action {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 540px) {
+  .or-groups-branded-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .or-groups-branded-actions .or-branded-action {
+    justify-content: flex-start;
+    white-space: normal;
+  }
+}

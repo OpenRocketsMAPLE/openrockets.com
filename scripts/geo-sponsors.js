@@ -1,8 +1,9 @@
 (() => {
-  const targets = Array.from(document.querySelectorAll('[data-leafcloud-sponsor]'))
-  if (!targets.length) return
+  const migadu = document.querySelectorAll('[data-migadu-sponsor]')
+  const leafCloud = document.querySelectorAll('[data-leafcloud-sponsor]')
+  if (!migadu.length && !leafCloud.length) return
 
-  const reveal = () => {
+  const reveal = (targets) => {
     for (const target of targets) {
       target.hidden = false
       target.removeAttribute('aria-hidden')
@@ -12,8 +13,10 @@
   fetch('/cdn-cgi/trace', { cache: 'no-store' })
     .then((response) => response.ok ? response.text() : '')
     .then((text) => {
-      const match = text.match(/^loc=([A-Z]{2})$/m)
-      if (match && (match[1] === 'DE' || match[1] === 'LK')) reveal()
+      const country = text.match(/^loc=([A-Z]{2})\r?$/m)?.[1]
+      if (!country || country === 'XX' || country === 'T1') return
+      if (country !== 'AU') reveal(leafCloud)
+      if (country === 'DE' || country === 'LK') reveal(migadu)
     })
     .catch(() => {})
 })()

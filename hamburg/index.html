@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can I Show You Something? | OpenRockets MAPLE</title>
+<meta name="description" content="Protecting young authors on intellectual property rights with Open Rockets Maple, the world's first open source software license for minors.">
+<link rel="canonical" href="https://hamburg.openrockets.com/">
+<link rel="icon" href="https://openrockets.com/i/assets/static/openthread_logo_bash-trans-removebg-preview%20(1).png">
+<link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/01e4fd07fe2a2b12.css">
+<link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/112bd7743768f461.css">
+<link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/43d635cdf484757e.css">
+<link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/05b42ab6014b2d13.css">
+<link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/e07e144a3b1db9ca.css">
+<link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/3046c2816c2ffd6e.css">
+<link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/b793c34868bb4156.css">
+<link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/d829866f0dc0cad9.css">
+<link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/7fe9607f2fcd2964.css">
+<link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/5e8a245fcb880dab.css">
+<link rel="stylesheet" href="https://openrockets.com/styles/overrides.css">
+<link rel="stylesheet" href="https://openrockets.com/assets/header/navigation/actions.css">
+<link rel="stylesheet" href="https://openrockets.com/assets/header/navigation/site-header.css?v=1">
+<script defer src="https://openrockets.com/assets/header/navigation/site-header.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Instrument+Serif&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<style>
+html,body{margin:0;min-height:100%;}body{padding-top:0;}
+.hamburg-hero,.hamburg-hero *{box-sizing:border-box}
+.hamburg-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height: min(850px, 90svh);padding:clamp(54px,8vw,106px) 20px;color:white;text-align:center;background:radial-gradient(ellipse at 94% 6%,#fff4ce 0%,#ec8c32 23%,transparent 57%),linear-gradient(135deg,#a7330a,#cc4d0c 60%,#f2a232);font-family:"Google Sans Flex",system-ui,sans-serif}
+.hamburg-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.hamburg-backdrop canvas{position:absolute;inset:-16%;width:132%;height:132%;object-fit:cover;filter:blur(76px) saturate(1.5);transform:scale(1.1);opacity:0;transition:opacity 2.8s ease-in-out}
+.hamburg-backdrop canvas.active{opacity:.46}
+.hamburg-backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(145,38,3,.64),rgba(176,49,4,.50) 65%,rgba(191,75,10,.28))}
+.hamburg-content{width:min(100%,1050px);position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(22px,3.5vw,38px)}
+.hamburg-title{margin:0;color:inherit;font:600 clamp(3.25rem,8.4vw,7.4rem)/1.04 "Oswald",sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.hamburg-title span{display:block;font-size:.57em;margin-top:.22em;letter-spacing:0}
+.hamburg-subtitle{max-width:790px;margin:0;color:inherit;font:400 clamp(1.65rem,3.5vw,3.1rem)/1.12 "Instrument Serif",Georgia,serif;text-wrap:balance}
+.hamburg-logo:empty{display:none}
+.hamburg-socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.hamburg-socials a{display:grid;place-items:center;background:#fff;color:#191919;width:49px;height:49px;border:0;border-radius:10px;text-decoration:none;font-size:24px;transition:transform .2s ease}
+.hamburg-socials a:hover{transform:translateY(-3px)}
+.hamburg-socials a:focus-visible,.hamburg-back:focus-visible{outline:3px solid white;outline-offset:5px}
+.hamburg-timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,610px);gap:clamp(8px,2vw,22px);margin-top:3px}
+.hamburg-unit{min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hamburg-flip{position:relative;width:100%;aspect-ratio:1.25;perspective:650px;font-size:clamp(1.75rem,6vw,4.25rem);font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.hamburg-half{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:rgba(104,29,7,.66);border-radius:9px 9px 0 0;backface-visibility:hidden;display:flex;justify-content:center}
+.hamburg-half span{display:grid;place-items:center;width:100%;height:200%;position:absolute;top:0;color:white}
+.hamburg-half.bottom{top:50%;border-radius:0 0 9px 9px;background:rgba(80,22,6,.72)}
+.hamburg-half.bottom span{top:-100%}
+.hamburg-half.top{top:0}
+.hamburg-flap-top{z-index:2;transform-origin:bottom;animation:ham-top .32s ease-in forwards}
+.hamburg-flap-bottom{z-index:3;transform-origin:top;transform:rotateX(90deg);animation:ham-bottom .32s .32s ease-out forwards}
+@keyframes ham-top{to{transform:rotateX(-90deg)}}@keyframes ham-bottom{to{transform:rotateX(0deg)}}
+.hamburg-unit-label{font-size:clamp(.75rem,1.8vw,1rem);font-weight:500;color:white}
+.hamburg-coming{margin:-12px 0 0;font-size:clamp(1.2rem,2.5vw,1.65rem);font-weight:500;color:white}
+.hamburg-back{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 22px;text-decoration:none;background:white;color:#111;border-radius:999px}
+.home-footer{margin-top:3rem}.home-shell{width:100%;margin-inline:auto;padding-inline:16px}.footer-content{font-size:.875rem}
+@media(max-width:480px){.hamburg-hero{min-height:80svh;padding:50px 14px}.hamburg-content{gap:24px}.hamburg-title{font-size:clamp(2.6rem,10vw,4rem)}.hamburg-flip{font-size:clamp(1.55rem,8vw,2.5rem)}.hamburg-backdrop canvas{filter:blur(58px) saturate(1.5)}.hamburg-unit{gap:8px}.hamburg-coming{margin-top:-7px}}
+@media(prefers-reduced-motion:reduce){.hamburg-backdrop canvas,.hamburg-socials a{transition:none}.hamburg-flap-top,.hamburg-flap-bottom{animation:none;display:none}}
+</style>
+</head>
+<body>
+<header id="main-header" class="or-site-header" data-or-header-host><nav class="or-site-bar" aria-label="OpenRockets navigation"><a class="or-site-brand" href="https://openrockets.com/" aria-label="OpenRockets home"><img src="https://openrockets.com/v/openrockets.png" width="104" height="40" alt=""></a><span style="flex:1"></span><a class="or-site-account" href="https://openrockets.com/auth/start?return=https%3A%2F%2Fhamburg.openrockets.com%2F" target="_top" data-or-account-header><span class="or-account-label">Sign in</span><img class="or-account-avatar" src="https://openrockets.com/merch/public/images/openrockets-hackerman-skull-dark.png" width="34" height="34" alt=""></a></nav></header>
+<main class="hamburg-hero">
+<div class="hamburg-backdrop" aria-hidden="true"><canvas width="64" height="36"></canvas><canvas width="64" height="36"></canvas></div>
+<div class="hamburg-content">
+<h1 class="hamburg-title">Can I Show You Something?<span>I was ____ when I made this.</span></h1>
+<p class="hamburg-subtitle">Protecting young authors on intellectual property rights with Open Rockets Maple, the world's first open source software license for minors.</p>
+<div class="hamburg-logo"><!-- Add the approved workshop logo here once supplied. --></div>
+<nav class="hamburg-socials" aria-label="MAPLE links">
+<a href="https://maplelicense.substack.com/" aria-label="Substack" title="Substack"><i class="bi bi-substack" aria-hidden="true"></i></a>
+<a href="https://x.com/maplelicense" aria-label="Twitter" title="Twitter"><i class="bi bi-twitter" aria-hidden="true"></i></a>
+<a href="https://opensource.openrockets.com/" aria-label="OpenRockets OpenSource website" title="Website"><i class="bi bi-globe2" aria-hidden="true"></i></a>
+<a href="mailto:opensource@openrockets.com" aria-label="Email" title="Email"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+</nav>
+<div class="hamburg-timer" role="timer" aria-label="Countdown to Young Hackers Day" aria-live="off">
+<div class="hamburg-unit" data-unit="days"><div class="hamburg-flip"><div class="hamburg-half top"><span>00</span></div><div class="hamburg-half bottom"><span>00</span></div></div><span class="hamburg-unit-label">Days</span></div>
+<div class="hamburg-unit" data-unit="hours"><div class="hamburg-flip"><div class="hamburg-half top"><span>00</span></div><div class="hamburg-half bottom"><span>00</span></div></div><span class="hamburg-unit-label">Hours</span></div>
+<div class="hamburg-unit" data-unit="minutes"><div class="hamburg-flip"><div class="hamburg-half top"><span>00</span></div><div class="hamburg-half bottom"><span>00</span></div></div><span class="hamburg-unit-label">Minutes</span></div>
+<div class="hamburg-unit" data-unit="seconds"><div class="hamburg-flip"><div class="hamburg-half top"><span>00</span></div><div class="hamburg-half bottom"><span>00</span></div></div><span class="hamburg-unit-label">Seconds</span></div>
+</div>
+<p class="hamburg-coming">Coming up</p>
+<a class="or-site-account hamburg-back" href="https://openrockets.com/"><span class="or-account-label">Back to OpenRockets.com</span></a>
+</div>
+</main>
+<footer class="or-footer" style="background-color: white;" >
+    <div class="or-container" style="background: white;">
+      <div class="or-footer-top" style="justify-content: center !important; align-items: center !important;">
+      <img src="https://openrockets.com/v/7d272ef1-dd42-478a-807e-35463dbb5634.png" max-width="70%" alt="">
+        <div class="or-footer-links">
+        
+          <a href="https://zeroprofit.org" class="or-footer-link" >
+            <span style="font-size: 200%; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;font-weight: 700; color: black !important; ">We Stand For </span>
+           <img src="https://openrockets.com/assets/external/zeroprofit.org/brand-logo1__9798b47d6edcfe37f0.jpg"  style="width: 200px;" alt="">
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+<footer class="home-footer" data-testid="home-footer" style="border-top: 1px solid #ffffff; padding-top: 40px; padding-bottom: 40px; padding-left:2rem ; padding-right: 2rem; background-color: #000000; color: #ffffff;">
+    <div class="home-shell footer-content" style="display: flex; flex-direction: column; gap: 30px;">
+      
+      <div style="display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin-bottom: 10px;">
+        <img src="https://openrockets.com/i/assets/static/brand/DARKMODEFAVICON.png" alt="OpenRockets Mode Logo" style="width: 7rem; max-width: 100%;" />
+        <hr style="width: 100%; border: none; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 20px;" />
+      </div>
+
+      <div class="footer-top-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px;">
+        
+        <div class="footer-col" style="text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
+          <img src="https://openrockets.com/i/assets/static/brand/271742354.png" alt="OpenRockets Logo" width="220" style="margin-bottom: 15px; display: block; filter: invert(1) brightness(100);" />
+          <p style="color: #ffffff; font-size: 14px; line-height: 1.6; text-align: left;">An infrastructure service provider for college and pre-college nonprofits worldwide.</p>
+          <p style="color: #ffffff; font-size: 14px; line-height: 1.6; margin-top: 10px; text-align: left;">Revitalize youth volunteering. Make a difference. Join the network of elites.</p>
+        </div>
+
+        <div class="footer-col" style="text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
+          <h4 style="font-size: 14px; font-weight: bold; text-transform: uppercase; margin-bottom: 15px; color: #ffffff;">Legal & Press</h4>
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+            <a href="https://about.openrockets.com/legal/terms" style="color: #ffffff; text-decoration: none; font-size: 14px; text-align: left;">Terms of Service</a>
+            <a href="https://about.openrockets.com/legal/privacy-policy" style="color: #ffffff; text-decoration: none; font-size: 14px; text-align: left;">Privacy Policy</a>
+            <a href="https://about.openrockets.com/legal/parental-consent-form" style="color: #ffffff; text-decoration: none; font-size: 14px; text-align: left;">Parental Consent</a>
+            <a href="https://about.openrockets.com" style="color: #ffffff; text-decoration: none; font-size: 14px; background: none; border: none; cursor: pointer; padding: 0; text-align: left;">About OpenRockets Press</a>
+          </div>
+        </div>
+
+        <div class="footer-col" style="text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
+          <h4 style="font-size: 14px; font-weight: bold; text-transform: uppercase; margin-bottom: 15px; color: #ffffff;">Social</h4>
+          <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start;">
+            <a href="https://openrockets.com/our-communities/" style="color: #ffffff; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 8px; text-align: left;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"></path></svg>
+              Chat with others
+            </a>
+            <a href="https://linkedin.com/company/openrocketsinc" style="color: #ffffff; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 8px; text-align: left;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.924 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
+              LinkedIn
+            </a>
+            <a href="https://x.com/openrockets" style="color: #ffffff; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 8px; text-align: left;">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.28A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15"></path></svg>
+              Twitter
+            </a>
+            <a href="https://blog.openrockets.com" style="color: #ffffff; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 8px; text-align: left;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm15 15V6H6v12h12zm-2-9H8v2h8V9zm0 4H8v2h8v-2z"></path></svg>
+              OpenRockets Blog
+            </a>
+            <a href="https://www.crunchbase.com/organization/openrockets" style="color: #ffffff; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 8px; text-align: left;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 0H2.4A2.4 2.4 0 000 2.4v19.2A2.4 2.4 0 002.4 24h19.2a2.4 2.4 0 002.4-2.4V2.4A2.4 2.4 0 0021.6 0zM17.65 16.53c-1.25 1.4-3.08 2.22-5.4 2.22-3.8 0-6.85-2.86-6.85-6.8 0-3.9 3.1-6.72 6.88-6.72 2.37 0 4.14.88 5.4 2.25l-2.12 2.2c-.85-.85-1.85-1.28-3.26-1.28-2.02 0-3.6 1.58-3.6 3.55s1.58 3.55 3.6 3.55c1.45 0 2.4-.48 3.24-1.32l2.1 2.35zm1.5-6.85v4.5h-1.5v-4.5h1.5z"></path></svg>
+              Crunchbase
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col" style="text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
+          <h4 style="font-size: 14px; font-weight: bold; text-transform: uppercase; margin-bottom: 15px; color: #ffffff;">Ping us anytime</h4>
+          <div style="display: flex; flex-direction: column; gap: 15px; align-items: flex-start; text-align: left;">
+            <div>
+              <strong style="font-size: 12px; color: #ffffff; display: block; margin-bottom: 4px; text-transform: uppercase;">Contact (24/7)</strong>
+              <a href="mailto:team@openrockets.com" style="color: #ffffff; text-decoration: none; font-size: 14px;">team@openrockets.com</a><br>
+              <a href="tel:+16037772159" style="color: #ffffff; text-decoration: none; font-size: 14px;">+1 (646) 820 7984 (NYC)</a>
+            </div>
+            <div>
+              <strong style="font-size: 12px; color: #ffffff; display: block; margin-bottom: 4px; text-transform: uppercase;">Mail us, visit us!</strong>
+              <span style="color: #ffffff; font-size: 14px; line-height: 1.5; display: block;">266 Elmwood Ave, Ste 420, Buffalo, New York 14222, United States of America<br/>Melville Lane Area, FairFax, VA, United States 22033</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-row" style="border-top: 1px solid #ffffff; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px;">
+        <span style="color: #ffffff; font-size: 13px; text-align: left;">© & (TM) 2022-2026 OpenRockets. All Rights Reserved.</span>
+        <a href="#" id="open_preferences_center" style="color: #ffffff; font-size: 13px; text-decoration: none;">Update cookies preferences</a>
+      </div>
+
+    </div>
+  </footer>
+<script src="https://www.termsfeed.com/public/cookie-consent/4.2.0/cookie-consent.js" charset="UTF-8" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ if(window.cookieconsent){cookieconsent.run({"user_consent_saved_on_page_load":true,"notice_banner_type":"simple","consent_type":"implied","palette":"dark","language":"en","page_load_consent_levels":["strictly-necessary","functionality","tracking","targeting"],"notice_banner_reject_button_hide":false,"preferences_center_close_button_hide":false,"page_refresh_confirmation_buttons":false,"website_privacy_policy_url":"https://privacy.openrockets.com"});}
+});
+</script>
+<script>
+(function(){
+const sources=["i/assets/static/slides/slide1.png","i/assets/static/slides/New%20Project%20(3).png","i/assets/static/slides/paperforwater.png","i/assets/static/slides/New%20Project%20(10).png","i/assets/static/slides/New%20Project%20(5).png","i/assets/static/slides/New%20Project%20(6).png","i/assets/static/slides/New%20Project%20(7).png","i/assets/static/slides/New%20Project%20(8).png","i/assets/static/slides/New%20Project%20(9).png"];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const layers=Array.from(document.querySelectorAll(".hamburg-backdrop canvas"));
+let current=-1, next=0, busy=false;
+function load(url){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=url;});}
+async function advance(){
+ if(busy||document.hidden)return;busy=true;
+ try{
+ const i=next; next=(next+1)%sources.length;
+ let img;
+ try{img=await load("slides/"+(i+1)+".webp");}catch{img=await load("https://openrockets.com/"+sources[i]);}
+ const idx=current===0?1:0,canvas=layers[idx],ctx=canvas.getContext("2d");
+ const scale=Math.max(canvas.width/img.width,canvas.height/img.height),w=img.width*scale,h=img.height*scale;
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+ canvas.classList.add("active");if(current>=0)layers[current].classList.remove("active");current=idx;
+ }catch(e){console.warn("Background slide unavailable",e);}finally{busy=false;}
+}
+advance();setInterval(()=>{if(!reduce.matches)advance();},6500);
+// 28 December 2026 at 10:00 CET: event programme start, not a confirmed workshop slot.
+const end=Date.parse("2026-12-28T10:00:00+01:00");
+const units=Array.from(document.querySelectorAll(".hamburg-unit"));
+function half(type,value,extra){const d=document.createElement("div");d.className="hamburg-half "+type+" "+extra;const s=document.createElement("span");s.textContent=value;d.append(s);return d;}
+function flip(unit,value){
+ const box=unit.querySelector(".hamburg-flip"), top=box.querySelector(".top span"),bottom=box.querySelector(".bottom span"),previous=top.textContent;
+ if(previous===value)return;
+ box.querySelectorAll(".hamburg-flap-top,.hamburg-flap-bottom").forEach(e=>e.remove());
+ top.textContent=value;bottom.textContent=value;
+ if(!reduce.matches){const a=half("top",previous,"hamburg-flap-top"),b=half("bottom",value,"hamburg-flap-bottom");box.append(a,b);setTimeout(()=>{a.remove();b.remove();},700);}
+}
+function tick(){
+ const s=Math.max(0,Math.floor((end-Date.now())/1000));
+ const values=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];
+ units.forEach((u,i)=>flip(u,String(values[i]).padStart(2,"0")));
+}
+tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>

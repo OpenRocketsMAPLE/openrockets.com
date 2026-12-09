@@ -1,11 +1,86 @@
 {
-  "fetchedAt": "2026-12-08T23:33:35.424Z",
+  "fetchedAt": "2026-12-09T23:18:54.491Z",
   "source": "@maplelicense",
   "provider": "fxtwitter",
   "filter": "original-and-quote-posts-only",
   "widgetId": "739491f1-b20f-438a-837a-73fb487ee5f2",
-  "count": 81,
+  "count": 82,
   "posts": [
+    {
+      "vendorId": "2130654798232084868",
+      "type": "quote",
+      "link": "https://x.com/maplelicense/status/2130654798232084868",
+      "publishedAt": "2026-12-09T13:24:24.000Z",
+      "author": {
+        "username": "maplelicense",
+        "url": "https://x.com/maplelicense",
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_200x200.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
+      },
+      "media": [],
+      "comments": [],
+      "caption": "Let's go!!!",
+      "commentsCount": 0,
+      "likesCount": 2,
+      "shareCount": 0,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 0,
+        "repostCount": 0,
+        "viewCount": 32,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": {
+          "vendorId": "2130453620261097562",
+          "type": "reply",
+          "link": "https://x.com/DanielleFong/status/2130453620261097562",
+          "publishedAt": "2026-12-09T00:04:59.000Z",
+          "author": {
+            "username": "DanielleFong",
+            "url": "https://x.com/DanielleFong",
+            "profilePictureUrl": "https://pbs.twimg.com/profile_images/1757993684614922240/SjwWIKOZ_200x200.jpg",
+            "isVerifiedProfile": true,
+            "name": "Danielle Fong 🔆",
+            "biography": "lightsaber powerplants\n\nDMs OPEN",
+            "postsCount": 326616,
+            "followersCount": 64331,
+            "followingCount": 13182
+          },
+          "media": [],
+          "comments": [],
+          "caption": "@maplelicense @lightcellenergy @katiefehren @axios thank you Maple!",
+          "commentsCount": 0,
+          "likesCount": 1,
+          "shareCount": 0,
+          "extra": {
+            "platform": "twitter",
+            "replyCount": 0,
+            "repostCount": 0,
+            "viewCount": 58,
+            "repost": null,
+            "inReplyTo": {
+              "vendorId": "2130445535299703264",
+              "type": "post",
+              "link": "https://x.com/maplelicense/status/2130445535299703264",
+              "author": {
+                "username": "maplelicense",
+                "name": "maplelicense"
+              }
+            },
+            "quoted": null
+          },
+          "isPinned": null,
+          "isPinnedManually": false
+        }
+      },
+      "isPinned": null,
+      "isPinnedManually": false
+    },
     {
       "vendorId": "2129880372217626711",
       "type": "post",
@@ -18,9 +93,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -42,13 +117,13 @@
       "comments": [],
       "caption": "Some of the most curious and ambitious game developers are still in high school.\n\nAt @OpenRockets, we're developing the Minor Authors' Public License for Expression (MAPLE) to protect intellectual property rights of young creators.\n\nWe are setting the gold standard.\n#ComingSoon",
       "commentsCount": 1,
-      "likesCount": 2,
+      "likesCount": 3,
       "shareCount": 2,
       "extra": {
         "platform": "twitter",
         "replyCount": 1,
         "repostCount": 2,
-        "viewCount": 135,
+        "viewCount": 148,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -68,9 +143,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -82,7 +157,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 0,
-        "viewCount": 14,
+        "viewCount": 15,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -102,9 +177,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -136,9 +211,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -166,7 +241,7 @@
         "platform": "twitter",
         "replyCount": 2,
         "repostCount": 3,
-        "viewCount": 104,
+        "viewCount": 105,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -186,9 +261,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -216,7 +291,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 2,
-        "viewCount": 64,
+        "viewCount": 65,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -236,9 +311,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -270,9 +345,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -304,9 +379,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -338,9 +413,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -372,9 +447,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -406,9 +481,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -440,9 +515,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -474,9 +549,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -508,9 +583,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -542,9 +617,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -571,8 +646,8 @@
             "isVerifiedProfile": true,
             "name": "TechCity",
             "biography": "Tech, explained for everyone. Phone tips, scam alerts, honest reviews.\nWatch: http://youtube.com/@techcityhq\nFree Sunday newsletter 👇",
-            "postsCount": 55770,
-            "followersCount": 15270,
+            "postsCount": 55774,
+            "followersCount": 15271,
             "followingCount": 3257
           },
           "media": [],
@@ -609,9 +684,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -643,9 +718,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -677,9 +752,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -711,9 +786,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -740,9 +815,9 @@
             "isVerifiedProfile": false,
             "name": "MAPLE OpenSource License for Minors",
             "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-            "postsCount": 156,
-            "followersCount": 22,
-            "followingCount": 156
+            "postsCount": 159,
+            "followersCount": 23,
+            "followingCount": 159
           },
           "media": [
             {
@@ -785,7 +860,7 @@
             "platform": "twitter",
             "replyCount": 0,
             "repostCount": 1,
-            "viewCount": 142,
+            "viewCount": 143,
             "repost": null,
             "inReplyTo": null,
             "quoted": null
@@ -809,9 +884,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -838,7 +913,7 @@
             "isVerifiedProfile": false,
             "name": "OpenRockets.com",
             "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://go.scienteen.com/tTgU",
-            "postsCount": 77,
+            "postsCount": 78,
             "followersCount": 3,
             "followingCount": 14
           },
@@ -876,9 +951,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -905,7 +980,7 @@
             "isVerifiedProfile": false,
             "name": "OpenRockets.com",
             "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://go.scienteen.com/tTgU",
-            "postsCount": 77,
+            "postsCount": 78,
             "followersCount": 3,
             "followingCount": 14
           },
@@ -943,9 +1018,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -972,7 +1047,7 @@
             "isVerifiedProfile": false,
             "name": "OpenRockets.com",
             "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://go.scienteen.com/tTgU",
-            "postsCount": 77,
+            "postsCount": 78,
             "followersCount": 3,
             "followingCount": 14
           },
@@ -1026,9 +1101,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -1055,7 +1130,7 @@
             "isVerifiedProfile": false,
             "name": "OpenRockets.com",
             "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://go.scienteen.com/tTgU",
-            "postsCount": 77,
+            "postsCount": 78,
             "followersCount": 3,
             "followingCount": 14
           },
@@ -1109,9 +1184,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -1138,7 +1213,7 @@
             "isVerifiedProfile": false,
             "name": "OpenRockets.com",
             "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://go.scienteen.com/tTgU",
-            "postsCount": 77,
+            "postsCount": 78,
             "followersCount": 3,
             "followingCount": 14
           },
@@ -1192,9 +1267,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -1221,7 +1296,7 @@
             "isVerifiedProfile": false,
             "name": "OpenRockets.com",
             "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://go.scienteen.com/tTgU",
-            "postsCount": 77,
+            "postsCount": 78,
             "followersCount": 3,
             "followingCount": 14
           },
@@ -1275,9 +1350,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -1304,7 +1379,7 @@
             "isVerifiedProfile": false,
             "name": "OpenRockets.com",
             "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://go.scienteen.com/tTgU",
-            "postsCount": 77,
+            "postsCount": 78,
             "followersCount": 3,
             "followingCount": 14
           },
@@ -1358,9 +1433,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -1387,7 +1462,7 @@
             "isVerifiedProfile": false,
             "name": "OpenRockets.com",
             "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://go.scienteen.com/tTgU",
-            "postsCount": 77,
+            "postsCount": 78,
             "followersCount": 3,
             "followingCount": 14
           },
@@ -1441,9 +1516,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -1470,7 +1545,7 @@
             "isVerifiedProfile": false,
             "name": "OpenRockets.com",
             "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://go.scienteen.com/tTgU",
-            "postsCount": 77,
+            "postsCount": 78,
             "followersCount": 3,
             "followingCount": 14
           },
@@ -1524,9 +1599,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -1553,7 +1628,7 @@
             "isVerifiedProfile": false,
             "name": "OpenRockets.com",
             "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://go.scienteen.com/tTgU",
-            "postsCount": 77,
+            "postsCount": 78,
             "followersCount": 3,
             "followingCount": 14
           },
@@ -1591,9 +1666,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -1620,7 +1695,7 @@
             "isVerifiedProfile": false,
             "name": "OpenRockets.com",
             "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://go.scienteen.com/tTgU",
-            "postsCount": 77,
+            "postsCount": 78,
             "followersCount": 3,
             "followingCount": 14
           },
@@ -1674,9 +1749,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -1703,7 +1778,7 @@
             "isVerifiedProfile": false,
             "name": "OpenRockets.com",
             "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://go.scienteen.com/tTgU",
-            "postsCount": 77,
+            "postsCount": 78,
             "followersCount": 3,
             "followingCount": 14
           },
@@ -1757,9 +1832,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -1807,9 +1882,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -1887,9 +1962,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -1952,9 +2027,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -1997,7 +2072,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 1,
-        "viewCount": 142,
+        "viewCount": 143,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -2017,9 +2092,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2067,9 +2142,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2117,9 +2192,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2167,9 +2242,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2217,9 +2292,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2267,9 +2342,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -2301,9 +2376,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -2335,9 +2410,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2385,9 +2460,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -2414,9 +2489,9 @@
             "isVerifiedProfile": false,
             "name": "MAPLE OpenSource License for Minors",
             "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-            "postsCount": 156,
-            "followersCount": 22,
-            "followingCount": 156
+            "postsCount": 159,
+            "followersCount": 23,
+            "followingCount": 159
           },
           "media": [
             {
@@ -2468,9 +2543,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2518,9 +2593,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2568,9 +2643,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -2602,9 +2677,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -2636,9 +2711,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2686,9 +2761,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2736,9 +2811,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -2770,9 +2845,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2820,9 +2895,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -2854,9 +2929,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2904,9 +2979,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -2934,7 +3009,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 0,
-        "viewCount": 42,
+        "viewCount": 43,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -2954,9 +3029,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3004,9 +3079,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3054,9 +3129,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3104,9 +3179,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3154,9 +3229,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -3188,9 +3263,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -3222,9 +3297,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -3256,9 +3331,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -3290,9 +3365,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -3324,9 +3399,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3374,9 +3449,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3424,9 +3499,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3474,9 +3549,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -3508,9 +3583,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3558,9 +3633,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3608,9 +3683,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3658,9 +3733,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -3692,9 +3767,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -3726,9 +3801,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -3760,9 +3835,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3810,9 +3885,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3860,9 +3935,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [
         {
@@ -3910,9 +3985,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -3944,9 +4019,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -4027,9 +4102,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],
@@ -4061,9 +4136,9 @@
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
         "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets.com",
-        "postsCount": 156,
-        "followersCount": 22,
-        "followingCount": 156
+        "postsCount": 159,
+        "followersCount": 23,
+        "followingCount": 159
       },
       "media": [],
       "comments": [],

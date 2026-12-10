@@ -365,6 +365,27 @@
 </style>
 
   <link rel="stylesheet" href="../styles/openrockets-ads.css?v=7">
+<style id="or-campaign-top-layer">
+#petition-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+  z-index: 2147483647 !important;
+  isolation: isolate;
+}
+#petition-modal-overlay:not(.is-open),
+#petition-modal-overlay[hidden] { display: none !important; }
+#petition-modal-overlay.is-open:not([hidden]) { display: flex !important; }
+#petition-modal-overlay::backdrop { background: transparent; }
+body:has(#petition-modal-overlay.is-open:not([hidden])) { overflow: hidden; }
+body:has(#petition-modal-overlay.is-open:not([hidden])) .floating-donate { display: none !important; }
+</style>
 </head>
 </head>
 
@@ -797,8 +818,8 @@
             }
         }
     </style>
-<div id="petition-modal-overlay" aria-hidden="true">
-  <div id="petition-modal" role="dialog" aria-modal="true" aria-labelledby="petition-modal-message">
+<dialog aria-labelledby="petition-modal-message" id="petition-modal-overlay" aria-hidden="true">
+  <div id="petition-modal" aria-labelledby="petition-modal-message">
     <button type="button" id="petition-modal-close" aria-label="Close petition popup">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M18 6 6 18"></path>
@@ -817,7 +838,7 @@
       </a>
     </div>
   </div>
-</div>
+</dialog>
 <div id="__next">
     <div>
       <div class="mobile-safari-solid-bars"></div>
@@ -1088,6 +1109,7 @@
   });
 </script>
   <script src="../scripts/openrockets-ads.js?v=6" defer></script>
+<script defer src="/scripts/campaign-top-layer.js?v=20261210-top-layer"></script>
 </body>
 
 <!-- Cookie Consent by TermsFeed https://www.TermsFeed.com -->

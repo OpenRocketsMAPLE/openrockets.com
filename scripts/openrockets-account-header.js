@@ -55,13 +55,6 @@
     const header = document.querySelector('header#main-header,header#site-header,.merch-site-header');
     if (!header) return;
 
-    // The shared account controller must never create, move, or float
-    // community/Discord controls. Existing page links remain untouched.
-    document.querySelectorAll('.or-community-floating,.or-header-chat-injected').forEach(node => {
-      if (node.dataset.orInjectedFloating === 'true') node.remove();
-      else node.classList.remove('or-community-floating');
-    });
-
     const existingAccount = document.querySelector('[data-or-account-header]');
     if (existingAccount) return;
     if (header.querySelector('[data-or-account-shell]')) return;

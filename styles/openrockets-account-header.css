@@ -18,6 +18,28 @@
 /* Shared floating community control.
    Keep below campaign/modal overlays and never allow mobile full-width expansion. */
 .or-community-floating{
+  position:fixed!important;
+  right:max(18px,env(safe-area-inset-right))!important;
+  bottom:max(18px,env(safe-area-inset-bottom))!important;
+  left:auto!important;
+  top:auto!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:calc(100vw - 36px)!important;
+  height:44px!important;
+  min-height:44px!important;
+  padding:0 14px!important;
+  margin:0!important;
+  border-radius:999px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  background:#2f8f46!important;
+  color:#fff!important;
+  box-sizing:border-box!important;
+  white-space:nowrap!important;
+  text-decoration:none!important;
   z-index:90000!important;
 }
 

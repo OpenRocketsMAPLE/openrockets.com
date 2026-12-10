@@ -76,31 +76,31 @@
 
   function install() {
     const header = document.querySelector('header#main-header,header#site-header,.merch-site-header');
-    if (!header || header.querySelector('[data-or-account-shell]')) return;
+    if (!header) return;
 
-    const chats = [...header.querySelectorAll('a')].filter(link => /\bChat with others\b/i.test(link.textContent || ''));
-    chats.forEach(upgradeChat);
-    let chat = chats.at(-1) || null;
-    const account = accountControl();
+    const existingAccount = document.querySelector('[data-or-account-header]');
+    let chat = document.querySelector('.or-community-floating');
 
-    if (chat) {
-      const item = chat.closest('li');
-      if (item && item.parentElement) {
-        const li = document.createElement('li');
-        li.className = 'hds-navigation-menu__item navigation-item or-account-nav-item';
-        li.append(account);
-        item.insertAdjacentElement('afterend', li);
+    if (!chat) {
+      const headerChat = [...header.querySelectorAll('a')].find(link => /\bChat with others\b/i.test(link.textContent || ''));
+      if (headerChat) {
+        chat = headerChat;
+        upgradeChat(chat);
       } else {
-        chat.insertAdjacentElement('afterend', account);
+        chat = makeChatButton();
       }
-      return;
+      if (!chat.isConnected) document.body.append(chat);
+      else if (chat.parentElement !== document.body) document.body.append(chat);
+    } else {
+      upgradeChat(chat);
     }
 
+    if (existingAccount) return;
+    if (header.querySelector('[data-or-account-shell]')) return;
+
+    const account = accountControl();
     const merchActions = header.querySelector('.merch-store-actions') || header.querySelector('#cart-link')?.parentElement;
-    if (merchActions) {
-      chat = makeChatButton();
-      merchActions.append(chat, account);
-    }
+    if (merchActions) merchActions.append(account);
   }
 
   function renderSignedOut(control) {

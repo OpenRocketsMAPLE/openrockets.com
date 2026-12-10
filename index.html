@@ -1344,6 +1344,27 @@
 <link rel="stylesheet" href="https://openrockets.com/assets/header/navigation/site-header.css?v=1">
 <script defer src="https://openrockets.com/assets/header/navigation/site-header.js?v=1"></script>
 <link rel="stylesheet" href="./styles/openrockets-account-header.css?v=20261210-community">
+<style id="or-campaign-top-layer">
+#petition-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+  z-index: 2147483647 !important;
+  isolation: isolate;
+}
+#petition-modal-overlay:not(.is-open),
+#petition-modal-overlay[hidden] { display: none !important; }
+#petition-modal-overlay.is-open:not([hidden]) { display: flex !important; }
+#petition-modal-overlay::backdrop { background: transparent; }
+body:has(#petition-modal-overlay.is-open:not([hidden])) { overflow: hidden; }
+body:has(#petition-modal-overlay.is-open:not([hidden])) .floating-donate { display: none !important; }
+</style>
 </head>
 
 <body style="padding-top: 0rem;">
@@ -1776,8 +1797,8 @@
         }
     </style>
 
-<div id="petition-modal-overlay" aria-hidden="true">
-  <section id="petition-modal" role="dialog" aria-modal="true" aria-labelledby="petition-modal-message" aria-describedby="maple-modal-description">
+<dialog aria-labelledby="petition-modal-message" id="petition-modal-overlay" aria-hidden="true">
+  <section id="petition-modal" aria-labelledby="petition-modal-message" aria-describedby="maple-modal-description">
     <div class="maple-modal-topbar">
   
       <button type="button" id="petition-modal-close" aria-label="Close MAPLE campaign">
@@ -1819,6 +1840,7 @@
       </div>
         </section>
       </div>
+    </div>
     
     <div class="maple-modal-footer">
       <div class="maple-help">Copyright help: <a href="mailto:communications@scienteen.com">communications@scienteen.com</a></div>
@@ -1829,7 +1851,7 @@
       </div>
     </div>
   </section>
-</div>
+</dialog>
 
 
 <script id="maple-popup-fade-carousel-script">
@@ -4774,6 +4796,7 @@ button.rounded-md,button.rounded-lg,button.rounded-full,a.rounded-md,a.rounded-l
   <script src="./scripts/openrockets-ads.js?v=6" defer></script>
 <script src="scripts/geo-sponsors.js" defer></script>
 <script defer src="./scripts/openrockets-account-header.js?v=20261210-community"></script>
+<script defer src="/scripts/campaign-top-layer.js?v=20261210-top-layer"></script>
 </body>
 
 <!-- Cookie Consent by TermsFeed https://www.TermsFeed.com -->

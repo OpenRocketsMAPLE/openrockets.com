@@ -13,3 +13,83 @@
 .merch-site-header .or-account-shell,#site-header .or-account-shell{order:91}
 @media(max-width:1180px) and (min-width:981px){.navigation .or-account-capsule{min-height:38px;padding:3px 4px 3px 10px;font-size:12px}.navigation .or-account-avatar{width:30px;height:30px;flex-basis:30px}}
 @media(max-width:980px){.merch-site-header .or-header-chat-injected,#site-header .or-header-chat-injected{display:none}.merch-site-header .or-account-label,#site-header .or-account-label{display:none}.merch-site-header .or-account-capsule,#site-header .or-account-capsule{min-height:36px;width:36px;padding:0;border:0;background:transparent}.merch-site-header .or-account-avatar,#site-header .or-account-avatar{width:32px;height:32px;flex-basis:32px}.navigation-menu.or-mobile-nav-open .or-account-nav-item{display:flex!important;width:100%}.navigation-menu.or-mobile-nav-open .or-account-capsule{width:100%;justify-content:space-between;min-height:42px;padding:4px 5px 4px 12px}}
+
+
+/* Shared floating community control.
+   Keep below campaign/modal overlays and never allow mobile full-width expansion. */
+.or-community-floating{
+  position:fixed!important;
+  right:max(18px,env(safe-area-inset-right))!important;
+  bottom:max(18px,env(safe-area-inset-bottom))!important;
+  left:auto!important;
+  top:auto!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:calc(100vw - 36px)!important;
+  height:44px!important;
+  min-height:44px!important;
+  padding:0 14px!important;
+  margin:0!important;
+  border-radius:999px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  background:#2f8f46!important;
+  color:#fff!important;
+  box-sizing:border-box!important;
+  white-space:nowrap!important;
+  text-decoration:none!important;
+  z-index:90000!important;
+}
+
+@media(max-width:980px){
+  .or-community-floating{
+    position:fixed!important;
+    right:max(14px,env(safe-area-inset-right))!important;
+    bottom:max(14px,env(safe-area-inset-bottom))!important;
+    left:auto!important;
+    top:auto!important;
+    width:46px!important;
+    min-width:46px!important;
+    max-width:46px!important;
+    height:46px!important;
+    min-height:46px!important;
+    max-height:46px!important;
+    padding:0!important;
+    margin:0!important;
+    border-radius:50%!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:0!important;
+    background:#2f8f46!important;
+    color:#fff!important;
+    box-sizing:border-box!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-indent:0!important;
+  }
+
+  .or-community-floating span{
+    display:none!important;
+  }
+
+  .or-community-floating .or-discord-icon,
+  .or-community-floating .bi-discord{
+    display:block!important;
+    width:22px!important;
+    height:22px!important;
+    flex:0 0 22px!important;
+    margin:0!important;
+  }
+
+  #navigation-menu .or-header-actions .or-community-floating{
+    width:46px!important;
+    min-width:46px!important;
+    max-width:46px!important;
+    justify-content:center!important;
+    text-align:center!important;
+    white-space:nowrap!important;
+  }
+}

@@ -22,8 +22,10 @@
   }
 
   function upgradeChat(link) {
-    if (!link || link.dataset.orDiscordReady === '1') return;
+    if (!link) return;
     link.dataset.orDiscordReady = '1';
+    link.classList.add('or-community-floating');
+    link.setAttribute('aria-label', 'Chat with others on Discord');
     link.querySelectorAll('i.bi-chat-dots-fill,i.bi-chat-fill').forEach(node => node.remove());
     if (!link.querySelector('.or-discord-icon,.bi-discord')) link.insertAdjacentHTML('afterbegin', DISCORD);
   }
@@ -63,9 +65,10 @@
 
   function makeChatButton() {
     const link = document.createElement('a');
-    link.className = 'or-header-chat-injected';
+    link.className = 'or-header-chat-injected or-community-floating';
     link.href = COMMUNITIES;
     link.target = '_top';
+    link.setAttribute('aria-label', 'Chat with others on Discord');
     link.innerHTML = DISCORD + '<span>Chat with others</span>';
     link.dataset.orDiscordReady = '1';
     return link;

@@ -34,7 +34,7 @@ PROFILE_SLUGS = [
     "hugo-torres",
     "arjun-jamgade",
     "neksha-desilva",
-    "anabel-caballero",
+    "yashwanth-narayen",
     "yuxuan-lin",
     "lucas-gabriel",
     "jakob-friedrich",
@@ -47,7 +47,7 @@ PROFILE_ROUTES = [
 ROUTES = CORE_ROUTES + PRODUCT_ROUTES + PROFILE_ROUTES
 
 REDIRECT_STUBS = {
-    "opensource/": "https://maplelicense.substack.com/",
+    "opensource/": "https://openrockets.com/",
     "interkid/": "https://www.interkid.org/",
 }
 
@@ -470,6 +470,9 @@ async def main():
             "broken_same_site_asset_count": len(broken_same_site),
             "broken_same_site_assets": broken_same_site,
             "bad_external_image_response_count": len(escaped_image_responses),
+            "bad_external_image_responses": escaped_image_responses,
+            "bad_same_site_image_responses": bad_same_site_image_responses,
+            "failed_image_requests": failed_image_requests,
             "bad_same_site_image_response_count": len(bad_same_site_image_responses),
             "failed_image_request_count": len(failed_image_requests),
             "remaining_stripe_static_request_count": len(stripe_static_requests),

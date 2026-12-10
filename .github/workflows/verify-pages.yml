@@ -20,6 +20,8 @@ on:
       - 'v/**'
       - '26/**'
       - 'assets/**'
+      - 'scripts/**'
+      - 'data/**'
       - '.github/scripts/verify_pages.py'
       - '.github/workflows/verify-pages.yml'
   workflow_dispatch:
@@ -62,3 +64,10 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.sha }}
         run: python .github/scripts/verify_pages.py
+      - name: Upload browser verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-browser-verification
+          path: .github/recovery-audit/pages-smoke.json
+          if-no-files-found: ignore

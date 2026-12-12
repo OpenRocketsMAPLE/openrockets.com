@@ -1,0 +1,80 @@
+name: Verify shared MAPLE campaign
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/maple-campaign.js','scripts/verify-shared-campaign.cjs','.github/workflows/verify-shared-campaign.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify loader and templates
+        run: |
+          node --check scripts/maple-campaign.js
+          node scripts/verify-shared-campaign.cjs
+      - name: Verify live pages and shared public fragment
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 15); do
+            if curl -fsS --max-time 12 'https://openrockets.com/scripts/maple-campaign.js?v=1' -o /tmp/campaign-loader &&
+               grep -Fq 'https://opensource.openrockets.com/campaign/popup.js' /tmp/campaign-loader &&
+               curl -fsS --max-time 12 'https://opensource.openrockets.com/campaign/fragment' -D /tmp/campaign-headers -o /tmp/campaign-fragment &&
+               grep -qi '^x-maple-campaign: 1' /tmp/campaign-headers &&
+               grep -q 'data-campaign-close' /tmp/campaign-fragment; then
+              break
+            fi
+            if [ "$i" = 15 ]; then exit 1; fi
+            sleep 5
+          done
+          for path in / /merch/ /merch/cart/ /merch/product/ /team/ /team/management-profile/ /join/ /our-communities/ /magazinesoftware/signup/; do
+            curl -fsSL --max-time 20 "https://openrockets.com$path?campaign-verification=$GITHUB_SHA" -o /tmp/campaign-page
+            grep -Fq '/scripts/maple-campaign.js?v=1' /tmp/campaign-page
+            if grep -q 'id="petition-modal-overlay"' /tmp/campaign-page; then echo "Duplicate static dialog: $path"; exit 1; fi
+            echo "Shared loader verified: $path"
+          done
+          curl -fsSL --max-time 20 'https://openrockets.com/groups' -o /tmp/campaign-groups
+          if grep -q 'maple-campaign.js\|petition-modal-overlay' /tmp/campaign-groups; then echo 'Campaign appeared on Groups'; exit 1; fi
+          echo 'Groups campaign exclusion verified.'
+      - name: Verify responsive popup and shared dismissal in Chromium
+        run: |
+          npm install --no-save --no-package-lock --prefix /tmp/campaign-browser playwright
+          /tmp/campaign-browser/node_modules/.bin/playwright install --with-deps chromium
+          NODE_PATH=/tmp/campaign-browser/node_modules node <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            try{
+              const ctx=await browser.newContext({viewport:{width:390,height:844}});
+              const p=await ctx.newPage();
+              await p.goto('https://openrockets.com/merch/',{waitUntil:'domcontentloaded',timeout:60000});
+              const dialog=p.locator('#petition-modal-overlay.is-open');await dialog.waitFor({timeout:45000});
+              assert.equal(await dialog.locator('[data-campaign-close]').count(),2);
+              const r=await dialog.locator('#petition-modal').evaluate(el=>{const r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height,vh:innerHeight}});
+              assert(r.top>30&&r.vh-r.bottom>30&&r.height<=r.vh*.77,JSON.stringify(r));
+              await dialog.locator('.maple-close-action').click();await dialog.waitFor({state:'hidden'});
+              await p.goto('https://openrockets.com/team/',{waitUntil:'domcontentloaded'});
+              await p.waitForTimeout(1500);assert.equal(await p.locator('#petition-modal-overlay.is-open').count(),0);
+              await p.goto('https://opensource.openrockets.com/',{waitUntil:'domcontentloaded'});
+              await p.waitForTimeout(1500);assert.equal(await p.locator('#petition-modal-overlay.is-open').count(),0);
+              assert((await ctx.cookies()).some(c=>c.name==='or_maple_campaign_dismissed'&&c.domain.endsWith('openrockets.com')));
+              await ctx.close();
+              const desktop=await browser.newContext({viewport:{width:1440,height:900}});
+              const q=await desktop.newPage();await q.goto('https://openrockets.com/join/',{waitUntil:'domcontentloaded'});
+              const d=q.locator('#petition-modal-overlay.is-open');await d.waitFor({timeout:45000});
+              const geometry=await d.locator('#petition-modal').evaluate(el=>{const b=el.getBoundingClientRect();return {height:b.height,top:b.top,bottom:b.bottom,vh:innerHeight}});
+              assert(geometry.top>30&&geometry.vh-geometry.bottom>30);
+              assert.equal(await d.locator('#petition-modal-close').innerText(),'Close');
+              assert.equal(await d.locator('#petition-modal-close').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(180, 35, 24)');
+              await d.locator('#petition-modal-close').click();await d.waitFor({state:'hidden'});
+              await desktop.close();console.log('Mobile/desktop spacing, visible red close controls and cross-subdomain dismissal verified.');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS

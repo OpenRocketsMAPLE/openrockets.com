@@ -1797,119 +1797,10 @@ body:has(#petition-modal-overlay.is-open:not([hidden])) .floating-donate { displ
         }
     </style>
 
-<dialog aria-labelledby="petition-modal-message" id="petition-modal-overlay" aria-hidden="true">
-  <section id="petition-modal" aria-labelledby="petition-modal-message" aria-describedby="maple-modal-description">
-    <div class="maple-modal-topbar">
-  
-      <button type="button" id="petition-modal-close" aria-label="Close MAPLE campaign">
-        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-      </button>
-    </div>
-    <div class="maple-modal-scroll">
-      <div class="maple-popup-slides" aria-live="off">
-        <section class="maple-popup-slide maple-popup-slide--intro is-active" data-maple-slide="intro" aria-hidden="false">
-          <h2 id="petition-modal-message">
-        We are creating the
-        <span class="maple-inline-icon" aria-label="world">
-          <svg viewBox="0 0 48 48" role="img" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#0b86ff" stroke="#000" stroke-width="2"/><path d="M10 13c5-5 10-7 16-7l2 5 6 2 1 5-6 2-4-3-5 3-7-2-3-5Zm23 13 7 1-2 9-7 6-4-3 1-7 5-6ZM9 25l7 2 2 7-5 4-5-8 1-5Z" fill="#36c975" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>
-        </span>'s first semi-open-source license designed to help protect the intellectual property of
-        <span class="maple-kids" aria-label="young creators">
-          <span class="maple-kid" aria-hidden="true"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="24" fill="#fff"/><circle cx="24" cy="21" r="10" fill="#f1b27a"/><path d="M14 19c1-9 19-12 21 0-4-3-7-4-11-4-4 0-7 1-10 4Z" fill="#5b341f"/><path d="M10 45c1-10 7-15 14-15s13 5 14 15" fill="#111"/><circle cx="20" cy="21" r="1.2"/><circle cx="28" cy="21" r="1.2"/><path d="M21 26c2 1 4 1 6 0" fill="none" stroke="#7f4029" stroke-width="1.4" stroke-linecap="round"/></svg></span>
-          <span class="maple-kid" aria-hidden="true"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="24" fill="#fff"/><circle cx="24" cy="21" r="10" fill="#d8945f"/><path d="M13 20c1-10 18-13 22-2-5-2-8-1-12-4-2 3-5 5-10 6Z" fill="#151515"/><path d="M10 45c1-10 7-15 14-15s13 5 14 15" fill="#111"/><circle cx="20" cy="21" r="1.2"/><circle cx="28" cy="21" r="1.2"/><path d="M21 26c2 1 4 1 6 0" fill="none" stroke="#764127" stroke-width="1.4" stroke-linecap="round"/></svg></span>
-        </span>, worldwide.
-      </h2>
-      <p class="maple-modal-subhead" id="maple-modal-description">MAPLE stands for the Minor Authors' Public License for Expression.</p>
-        </section>
-        <section class="maple-popup-slide maple-popup-slide--substack" data-maple-slide="substack" aria-hidden="true">
-          <div class="maple-substack-frame"><iframe src="https://maplelicense.substack.com/embed" title="MAPLE Open Source License for Minors" loading="lazy" scrolling="no"></iframe></div>
-        </section>
-        <section class="maple-popup-slide maple-popup-slide--petition" data-maple-slide="petition" aria-hidden="true">
-          <div class="maple-popup-licenseu18" aria-label="Sign the LicenseU18 petition">
-        <a class="licenseu18-art-link" href="https://change.org/LicenseU18" target="_blank" rel="noopener noreferrer" aria-label="Sign the LicenseU18 petition on Change.org">
-          <img class="licenseu18-art" src="./assets/home/changeorg-licenseu18-cloud.png" alt="change.org/LicenseU18">
-        </a>
-        <h2 class="licenseu18-title">Sign the petition to change the intellectual property rights of minors forever.</h2>
-        <p class="licenseu18-minute">It only takes a minute.</p>
-        <a class="hds-button hds-button--primary licenseu18-button" href="https://change.org/LicenseU18" target="_blank" rel="noopener noreferrer">
-          Sign the petition
-          <svg class="hds-icon hds-icon-hover-arrow" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M0.5 5.5h7"></path>
-            <path d="M1.5 1.5l4 4-4 4"></path>
-          </svg>
-        </a>
-      </div>
-        </section>
-      </div>
-    </div>
-    
-    <div class="maple-modal-footer">
-      <div class="maple-help">Copyright help: <a href="mailto:communications@scienteen.com">communications@scienteen.com</a></div>
-      <div id="petition-modal-action-row">
-        <a class="maple-action secondary" href="opensource/">Our OpenSource Mission</a>
-        <a class="maple-action secondary" href="research/maple/v1/">Research</a>
-        <a class="maple-action primary" href="https://www.change.org/p/create-the-world-s-first-semi-open-source-license-for-minors-intellectual-property" target="_blank" rel="noopener noreferrer">Sign the Petition <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h10"></path><path d="m8 3 5 5-5 5"></path></svg></a>
-      </div>
-    </div>
-  </section>
-</dialog>
 
 
-<script id="maple-popup-fade-carousel-script">
-(() => {
-  const overlay = document.getElementById('petition-modal-overlay');
-  const stage = document.querySelector('#petition-modal .maple-popup-slides');
-  if (!overlay || !stage) return;
 
-  const slides = Array.from(stage.querySelectorAll('.maple-popup-slide'));
-  if (slides.length !== 3) return;
 
-  let index = 0;
-  let timer = null;
-
-  const show = (nextIndex) => {
-    index = nextIndex % slides.length;
-    slides.forEach((slide, i) => {
-      const active = i === index;
-      slide.classList.toggle('is-active', active);
-      slide.setAttribute('aria-hidden', active ? 'false' : 'true');
-    });
-  };
-
-  const stop = () => {
-    if (timer !== null) {
-      clearInterval(timer);
-      timer = null;
-    }
-  };
-
-  const start = () => {
-    stop();
-    show(0);
-    timer = setInterval(() => show(index + 1), 3000);
-  };
-
-  const sync = () => {
-    if (overlay.classList.contains('is-open') && overlay.getAttribute('aria-hidden') !== 'true') {
-      start();
-    } else {
-      stop();
-      show(0);
-    }
-  };
-
-  new MutationObserver(sync).observe(overlay, {
-    attributes: true,
-    attributeFilter: ['class', 'aria-hidden']
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stop();
-    else sync();
-  });
-
-  sync();
-})();
-</script>
 
 <script id="maple-modal-boundary" type="application/json">{}</script>
 
@@ -4750,53 +4641,15 @@ button.rounded-md,button.rounded-lg,button.rounded-full,a.rounded-md,a.rounded-l
     });
   });
 </script>
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const overlay = document.getElementById('petition-modal-overlay');
-    const closeBtn = document.getElementById('petition-modal-close');
-    if (!overlay || !closeBtn) return;
 
-    const storageKey = 'openrocketsPetitionModalDismissed-maple-2026-11-white-substack';
-    const repeatMs = 3 * 24 * 60 * 60 * 1000;
-    const dismiss = () => {
-      overlay.classList.remove('is-open');
-      overlay.setAttribute('aria-hidden', 'true');
-      localStorage.setItem(storageKey, String(Date.now()));
-    };
 
-    closeBtn.addEventListener('click', dismiss);
-    overlay.addEventListener('click', (event) => {
-      if (event.target === overlay) dismiss();
-    });
 
-    const rawDismissedAt = localStorage.getItem(storageKey);
-    const dismissedAt = Number(rawDismissedAt);
-    const expired = !Number.isFinite(dismissedAt) || Date.now() - dismissedAt >= repeatMs;
-    if (!rawDismissedAt || expired) {
-      overlay.classList.add('is-open');
-      overlay.setAttribute('aria-hidden', 'false');
-    }
-  });
-</script>
-
-<script id="maple-modal-behavior">
-  document.addEventListener('DOMContentLoaded', function () {
-    const overlay = document.getElementById('petition-modal-overlay');
-    const close = document.getElementById('petition-modal-close');
-    if (!overlay || !close) return;
-    const syncBody = () => document.body.classList.toggle('maple-modal-open', overlay.classList.contains('is-open'));
-    const observer = new MutationObserver(syncBody);
-    observer.observe(overlay, { attributes: true, attributeFilter: ['class'] });
-    syncBody();
-    overlay.addEventListener('click', (event) => { if (event.target === overlay) close.click(); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && overlay.classList.contains('is-open')) close.click(); });
-  });
-</script>
 <script src="scripts/live-x-native-feed.js?v=mobile-three-20261127" defer></script>
   <script src="./scripts/openrockets-ads.js?v=6" defer></script>
 <script src="scripts/geo-sponsors.js" defer></script>
 <script defer src="./scripts/openrockets-account-header.js?v=20261210-community"></script>
-<script defer src="/scripts/campaign-top-layer.js?v=20261210-top-layer"></script>
+
+<script defer src="/scripts/maple-campaign.js?v=1"></script>
 </body>
 
 <!-- Cookie Consent by TermsFeed https://www.TermsFeed.com -->

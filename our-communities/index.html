@@ -818,27 +818,7 @@ body:has(#petition-modal-overlay.is-open:not([hidden])) .floating-donate { displ
             }
         }
     </style>
-<dialog aria-labelledby="petition-modal-message" id="petition-modal-overlay" aria-hidden="true">
-  <div id="petition-modal" aria-labelledby="petition-modal-message">
-    <button type="button" id="petition-modal-close" aria-label="Close petition popup">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M18 6 6 18"></path>
-        <path d="m6 6 12 12"></path>
-      </svg>
-    </button>
-    <p id="petition-modal-message">We are creating the 🌎's first semi-open-source license to protect the intellectual property of [👦👧], worldwide.</p>
-    <div id="petition-modal-action-row">
-  
-      <a class="hds-button hds-button--primary" href="https://c.org/5nsFjcX27Z" target="_blank" rel="noopener noreferrer" style="background-color:black !important; height: 3.5rem;">
-        Sign the petition
-        <svg class="hds-icon hds-icon-hover-arrow" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M0.5 5.5h7"></path>
-          <path d="M1.5 1.5l4 4-4 4"></path>
-        </svg>
-      </a>
-    </div>
-  </div>
-</dialog>
+
 <div id="__next">
     <div>
       <div class="mobile-safari-solid-bars"></div>
@@ -1084,32 +1064,10 @@ body:has(#petition-modal-overlay.is-open:not([hidden])) .floating-donate { displ
     });
   });
 </script>
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const overlay = document.getElementById('petition-modal-overlay');
-    const closeBtn = document.getElementById('petition-modal-close');
-    if (!overlay || !closeBtn) return;
 
-    const storageKey = 'openrocketsPetitionModalDismissed';
-    const dismiss = () => {
-      overlay.classList.remove('is-open');
-      overlay.setAttribute('aria-hidden', 'true');
-      localStorage.setItem(storageKey, 'true');
-    };
-
-    closeBtn.addEventListener('click', dismiss);
-    overlay.addEventListener('click', (event) => {
-      if (event.target === overlay) dismiss();
-    });
-
-    if (localStorage.getItem(storageKey) !== 'true') {
-      overlay.classList.add('is-open');
-      overlay.setAttribute('aria-hidden', 'false');
-    }
-  });
-</script>
   <script src="../scripts/openrockets-ads.js?v=6" defer></script>
-<script defer src="/scripts/campaign-top-layer.js?v=20261210-top-layer"></script>
+
+<script defer src="/scripts/maple-campaign.js?v=1"></script>
 </body>
 
 <!-- Cookie Consent by TermsFeed https://www.TermsFeed.com -->

@@ -1,0 +1,66 @@
+name: Prepare Sunday Observer slideshow assets
+on:
+  push:
+    branches: [feat/sunday-observer-image-import-20261212]
+    paths: ['.observer-import/**','.github/workflows/import-observer-assets.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct and verify the exact original images
+        run: |
+          set -euo pipefail
+          for n in 5 6; do
+            cat .observer-import/$n/*.b64 | base64 --decode > i/assets/static/slides/sunday-observer/originals/$n.png
+          done
+          sha256sum -c <<'CHECKSUMS'
+          ad87072b93f64362b77eda71d68367ab7c7f4c1a62207ab370341e5e2fab20c5  i/assets/static/slides/sunday-observer/originals/1.webp
+          62d5201720a8027fb63811f56ee4b5cf4842f695fb9a855f0bd635750d88042d  i/assets/static/slides/sunday-observer/originals/2.png
+          c96846c112f9d8546957afc0c6381b78f4d503493a20ab1def57705720d1b552  i/assets/static/slides/sunday-observer/originals/3.png
+          67f7dac19cbac0b440d4619a53151f99da50919bdecc37fcea93703c07a8a18c  i/assets/static/slides/sunday-observer/originals/4.png
+          fe6955c655bd9311d8adbd5aa79d4eac4fc0ae62ac7bedc2be5227f503e6d4da  i/assets/static/slides/sunday-observer/originals/5.png
+          a2481555b084eee877561c54e860969160bd9833d9415a10d61d9ca48ae76604  i/assets/static/slides/sunday-observer/originals/6.png
+          8f769951ec3da533d40b61752010d722af457ca72d2da9b8fa2f4165eb398321  i/assets/static/slides/sunday-observer/originals/7.png
+          7e66eae56a5512006bca25358f14dd02bd4e420aa428bc7eb13a91a0f4e54e3c  i/assets/static/slides/sunday-observer/originals/8.png
+          190889b69e74eedecdf6066758178acdf9c14042e947b797b2468b65fb665ebe  i/assets/static/slides/sunday-observer/originals/9.png
+          cb47c298c31ab750b14aae5f61ddfcb6d6d77a62a85fe58a8c12dc52dda4ebc5  i/assets/static/slides/sunday-observer/originals/10.png
+          cefd39d3f3283cdcbfb3b6ace06206231faae7098b1d0c2f85755e7ec3bc3577  i/assets/static/slides/sunday-observer/originals/11.png
+          CHECKSUMS
+      - name: Generate full-frame WebP versions for the slideshow
+        run: |
+          python -m pip install 'Pillow>=11,<13'
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          root=Path('i/assets/static/slides/sunday-observer')
+          for n in range(1,12):
+              source=root/'originals'/f'{n}.{"webp" if n==1 else "png"}'
+              with Image.open(source) as im:
+                  im=ImageOps.exif_transpose(im)
+                  w,h=im.size
+                  # Maintain every part of the image, including screenshot text and borders.
+                  if n==1:
+                      target=root/f'{n:02}.webp'
+                      target.write_bytes(source.read_bytes())
+                  else:
+                      im=im.convert('RGBA' if 'A' in im.getbands() else 'RGB')
+                      im.thumbnail((1920,1920),Image.Resampling.LANCZOS)
+                      target=root/f'{n:02}.webp'
+                      im.save(target,format='WEBP',lossless=n in (2,7,8,9,10,11),quality=94,method=6)
+                  with Image.open(target) as check:
+                      assert abs(check.width/check.height-w/h)<0.003
+                      check.verify()
+                  print(n, (w,h), 'source', source.stat().st_size, 'webp', target.stat().st_size)
+          PY
+      - name: Commit prepared assets only to this import branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -r .observer-import
+          git add i/assets/static/slides/sunday-observer
+          git commit -m 'Verify all eleven original press assets and prepare full-frame WebP images'
+          git push origin HEAD:feat/sunday-observer-image-import-20261212

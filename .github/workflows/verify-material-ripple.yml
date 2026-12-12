@@ -1,0 +1,38 @@
+name: Verify sitewide Material ripple
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/material-ripple.js','scripts/test-material-ripple.cjs','scripts/test-material-ripple-browser.cjs','_headers','.github/workflows/verify-material-ripple.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check scripts/material-ripple.js
+          node scripts/test-material-ripple.cjs
+      - name: Verify shared script on live domain
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 20); do
+            if curl -fsS --max-time 15 'https://openrockets.com/scripts/material-ripple.js?v=1' -o /tmp/material-ripple.js &&
+               grep -q 'or-material-ink-ready' /tmp/material-ripple.js &&
+               curl -fsS --max-time 15 "https://openrockets.com/merch/?verify=$GITHUB_SHA" -o /tmp/material-home &&
+               grep -Fq 'scripts/material-ripple.js?v=1' /tmp/material-home; then
+              echo 'Live sitewide script and merch integration verified'; exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+      - name: Test sitewide native Material button interaction
+        run: |
+          npm install --no-save --no-package-lock --prefix /tmp/material-browser playwright
+          /tmp/material-browser/node_modules/.bin/playwright install --with-deps chromium
+          NODE_PATH=/tmp/material-browser/node_modules node scripts/test-material-ripple-browser.cjs

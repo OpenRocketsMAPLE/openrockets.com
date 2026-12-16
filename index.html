@@ -2473,22 +2473,15 @@ body:has(#petition-modal-overlay.is-open:not([hidden])) .floating-donate { displ
 
 
 
-<div class="sohjhe or-container">
-          <div class="or-section-header">
-            <h2>Featured</h2>
-            <p>2024-2026</p>
-          </div>
-               <style>
-@media (min-width: 768px) {
-  body{
-    padding-top: 10rem;
-  }
-  .sohjhe { max-width: 1000px !important; margin: 0 auto !important; }
-}
-</style>
-<section class="home-banner" data-testid="home-banner" aria-label="Featured stories carousel"><div class="home-banner-shell"><div class="home-banner-frame"><div class="home-banner-track home-banner-track-1"><article class="home-banner-slide is-active" aria-hidden="false"><img class="home-banner-image" alt="Creators displaying a MAPLE Nano card" loading="eager" decoding="async" src="assets/slides/observer/observer-04.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="OpenRockets 2026 partners and sponsors" loading="lazy" decoding="async" src="assets/slides/observer/observer-07.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="Upload 3D artifacts" loading="lazy" decoding="async" src="i/assets/static/slides/slide1.png"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="OpenRockets MAPLE Nano card" loading="lazy" decoding="async" src="assets/slides/observer/observer-01.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="MAPLE 1.0 presentation visual" loading="lazy" decoding="async" src="assets/slides/maple-community-01.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="Young creator holding a MAPLE Nano card" loading="lazy" decoding="async" src="assets/slides/observer/observer-03.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="Open Rockets Press feature banner 1" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(3).png"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="The intellectual property of minors presentation visual" loading="lazy" decoding="async" src="assets/slides/maple-community-02.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="Two photographs of creators with MAPLE Nano cards" loading="lazy" decoding="async" src="assets/slides/observer/observer-05.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="Open Rockets Press feature banner 2" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(10).png"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="MAPLE Nano Diaries illustration" loading="lazy" decoding="async" src="assets/slides/observer/observer-06.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="Open Rockets Press feature banner 2" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(5).png"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="Young creator 3D modeling presentation visual" loading="lazy" decoding="async" src="assets/slides/maple-community-03.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="OpenRockets feature on Hacker News" loading="lazy" decoding="async" src="assets/slides/observer/observer-08.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="Open Rockets Press feature banner 3" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(6).png"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="Young creator physical prototype presentation visual" loading="lazy" decoding="async" src="assets/slides/maple-community-04.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="OpenRockets community server on Discord" loading="lazy" decoding="async" src="assets/slides/observer/observer-09.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="Open Rockets Press feature banner 4" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(7).png"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="OpenRockets online meetings and community activities" loading="lazy" decoding="async" src="assets/slides/observer/observer-10.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="Open Rockets Press feature banner 5" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(8).png"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="OpenRockets MAPLE research presentation visual" loading="lazy" decoding="async" src="assets/slides/maple-community-05.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="OpenRockets MAPLE Nano card detail" loading="lazy" decoding="async" src="assets/slides/observer/observer-11.webp"></article><article class="home-banner-slide" aria-hidden="true"><img class="home-banner-image" alt="Open Rockets Press feature banner 6" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(9).png"></article></div><button type="button" class="home-banner-toggle" aria-label="Pause banner carousel">Pause</button></div></div></section>
-
-          </div>
+<style id="or-full-width-home-slideshow">
+.home-banner[data-testid="home-banner"]{display:block!important;width:100%!important;max-width:none!important;margin:24px 0 32px!important;padding:0!important;box-sizing:border-box!important}
+.home-banner[data-testid="home-banner"] .home-banner-shell{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.home-banner[data-testid="home-banner"] .home-banner-frame{width:100%!important;aspect-ratio:1640/664;background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}
+.home-banner[data-testid="home-banner"] .home-banner-slide{isolation:isolate;overflow:hidden;background:#fff}
+.home-banner[data-testid="home-banner"] .home-banner-slide::before{content:"";position:absolute;z-index:0;inset:-28px;background-image:var(--home-banner-cover);background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(25px);transform:scale(1.05);pointer-events:none}
+.home-banner[data-testid="home-banner"] .home-banner-image{position:relative;z-index:1;background:transparent!important;object-fit:contain!important;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.home-banner[data-testid="home-banner"] .home-banner-track{transition:none!important}}
+</style><section class="home-banner" data-testid="home-banner" aria-label="Featured stories carousel"><div class="home-banner-shell"><div class="home-banner-frame"><div class="home-banner-track home-banner-track-0"><article class="home-banner-slide is-active" aria-hidden="false" style="--home-banner-cover:url('assets/slides/observer/observer-04.webp')"><img class="home-banner-image" alt="Creators displaying a MAPLE Nano card" loading="eager" decoding="async" src="assets/slides/observer/observer-04.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/observer/observer-07.webp')"><img class="home-banner-image" alt="OpenRockets 2026 partners and sponsors" loading="lazy" decoding="async" src="assets/slides/observer/observer-07.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('i/assets/static/slides/slide1.png')"><img class="home-banner-image" alt="Upload 3D artifacts" loading="lazy" decoding="async" src="i/assets/static/slides/slide1.png"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/observer/observer-01.webp')"><img class="home-banner-image" alt="OpenRockets MAPLE Nano card" loading="lazy" decoding="async" src="assets/slides/observer/observer-01.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/maple-community-01.webp')"><img class="home-banner-image" alt="MAPLE 1.0 presentation visual" loading="lazy" decoding="async" src="assets/slides/maple-community-01.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/observer/observer-03.webp')"><img class="home-banner-image" alt="Young creator holding a MAPLE Nano card" loading="lazy" decoding="async" src="assets/slides/observer/observer-03.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('i/assets/static/slides/New%20Project%20(3).png')"><img class="home-banner-image" alt="Open Rockets Press feature banner 1" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(3).png"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/maple-community-02.webp')"><img class="home-banner-image" alt="The intellectual property of minors presentation visual" loading="lazy" decoding="async" src="assets/slides/maple-community-02.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/observer/observer-05.webp')"><img class="home-banner-image" alt="Two photographs of creators with MAPLE Nano cards" loading="lazy" decoding="async" src="assets/slides/observer/observer-05.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('i/assets/static/slides/New%20Project%20(10).png')"><img class="home-banner-image" alt="Open Rockets Press feature banner 2" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(10).png"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/observer/observer-06.webp')"><img class="home-banner-image" alt="MAPLE Nano Diaries illustration" loading="lazy" decoding="async" src="assets/slides/observer/observer-06.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('i/assets/static/slides/New%20Project%20(5).png')"><img class="home-banner-image" alt="Open Rockets Press feature banner 2" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(5).png"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/maple-community-03.webp')"><img class="home-banner-image" alt="Young creator 3D modeling presentation visual" loading="lazy" decoding="async" src="assets/slides/maple-community-03.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/observer/observer-08.webp')"><img class="home-banner-image" alt="OpenRockets feature on Hacker News" loading="lazy" decoding="async" src="assets/slides/observer/observer-08.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('i/assets/static/slides/New%20Project%20(6).png')"><img class="home-banner-image" alt="Open Rockets Press feature banner 3" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(6).png"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/maple-community-04.webp')"><img class="home-banner-image" alt="Young creator physical prototype presentation visual" loading="lazy" decoding="async" src="assets/slides/maple-community-04.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/observer/observer-09.webp')"><img class="home-banner-image" alt="OpenRockets community server on Discord" loading="lazy" decoding="async" src="assets/slides/observer/observer-09.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('i/assets/static/slides/New%20Project%20(7).png')"><img class="home-banner-image" alt="Open Rockets Press feature banner 4" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(7).png"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/observer/observer-10.webp')"><img class="home-banner-image" alt="OpenRockets online meetings and community activities" loading="lazy" decoding="async" src="assets/slides/observer/observer-10.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('i/assets/static/slides/New%20Project%20(8).png')"><img class="home-banner-image" alt="Open Rockets Press feature banner 5" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(8).png"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/maple-community-05.webp')"><img class="home-banner-image" alt="OpenRockets MAPLE research presentation visual" loading="lazy" decoding="async" src="assets/slides/maple-community-05.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('assets/slides/observer/observer-11.webp')"><img class="home-banner-image" alt="OpenRockets MAPLE Nano card detail" loading="lazy" decoding="async" src="assets/slides/observer/observer-11.webp"></article><article class="home-banner-slide" aria-hidden="true" style="--home-banner-cover:url('i/assets/static/slides/New%20Project%20(9).png')"><img class="home-banner-image" alt="Open Rockets Press feature banner 6" loading="lazy" decoding="async" src="i/assets/static/slides/New%20Project%20(9).png"></article></div></div></div></section>
        
 <!-- ═══════════════════════════════════════════ -->
 
@@ -4555,68 +4548,20 @@ button.rounded-md,button.rounded-lg,button.rounded-full,a.rounded-md,a.rounded-l
 <script>document.addEventListener('DOMContentLoaded', () => {
   const banner = document.querySelector('.home-banner');
   if (!banner) return;
-
   const track = banner.querySelector('.home-banner-track');
   const slides = Array.from(banner.querySelectorAll('.home-banner-slide'));
-  const toggle = banner.querySelector('.home-banner-toggle');
-
-  if (!track || slides.length === 0) return;
-
-  let index = Math.max(0, slides.findIndex(s => s.classList.contains('is-active')));
-  let paused = false;
-  let timer = null;
-  const intervalMs = 5000;
-
+  if (!track || !slides.length) return;
+  let index = 0;
   function render() {
-    track.style.transform = `translateX(-${index * 100}%)`;
+    track.style.transform = 'translateX(-' + index * 100 + '%)';
     slides.forEach((slide, i) => {
       slide.classList.toggle('is-active', i === index);
-      slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
-    });
-
-    if (toggle) {
-      toggle.textContent = paused ? 'Play' : 'Pause';
-      toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-    }
-  }
-
-  function nextSlide() {
-    index = (index + 1) % slides.length;
-    render();
-  }
-
-  function start() {
-    stop();
-    timer = setInterval(() => {
-      if (!paused) nextSlide();
-    }, intervalMs);
-  }
-
-  function stop() {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-    }
-  }
-
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      paused = !paused;
-      render();
+      slide.setAttribute('aria-hidden', String(i !== index));
     });
   }
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      paused = true;
-      render();
-    }
-  });
-
   render();
-  start();
-});
-</script>
+  window.setInterval(() => { index = (index + 1) % slides.length; render(); }, 5000);
+});</script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     const header = document.getElementById('main-header');

@@ -723,3 +723,73 @@ iframe{
   }
   header.navigation .navigation__layout{padding-inline:12px!important}
 }
+
+/* Home only: painted section canvases; no dimensions, layout, content, or stacking changes. */
+body:has(#maple-live-section) #main-content > #impact-missions-section,
+body:has(#maple-live-section) #main-content > #openrockets-opensource-feature,
+body:has(#maple-live-section) #main-content > #teen-nonprofit-forum {
+  background-color: #f1f6ff !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20680%22%3E%3Cg%3E%3Cpath%20d%3D%22M960%200H855C650%2023%20655%20235%20480%20323C332%20397%20302%20548%20399%20680H960Z%22%20fill%3D%22%23e2edff%22%2F%3E%3Cpath%20d%3D%22M960%20306C788%20292%20783%20414%20693%20493C626%20551%20616%20625%20649%20680H960Z%22%20fill%3D%22%23d4e3fc%22%2F%3E%3Cpath%20d%3D%22M960%2040C723%2051%20751%20257%20543%20363C413%20430%20383%20544%20451%20680M960%20100C760%20111%20790%20288%20598%20388C483%20448%20443%20552%20500%20680%22%20fill%3D%22none%22%20stroke%3D%22%23bccfee%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-size: clamp(28rem, 66vw, 72rem) auto !important;
+  background-position: right center !important;
+}
+body:has(#maple-live-section) #main-content > #free-infrastructure-section,
+body:has(#maple-live-section) #main-content > #license-family-section {
+  background-color: #f0faf6 !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20680%22%3E%3Cg%3E%3Cpath%20d%3D%22M960%200H855C650%2023%20655%20235%20480%20323C332%20397%20302%20548%20399%20680H960Z%22%20fill%3D%22%23e5f4eb%22%2F%3E%3Cpath%20d%3D%22M960%20306C788%20292%20783%20414%20693%20493C626%20551%20616%20625%20649%20680H960Z%22%20fill%3D%22%23dcefe4%22%2F%3E%3Cpath%20d%3D%22M960%2040C723%2051%20751%20257%20543%20363C413%20430%20383%20544%20451%20680M960%20100C760%20111%20790%20288%20598%20388C483%20448%20443%20552%20500%20680%22%20fill%3D%22none%22%20stroke%3D%22%23afd0c0%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-size: clamp(28rem, 66vw, 72rem) auto !important;
+  background-position: right center !important;
+}
+body:has(#maple-live-section) #main-content > #network-security-section,
+body:has(#maple-live-section) #main-content > #openrockets-donates {
+  background-color: #fff6ed !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20680%22%3E%3Cg%3E%3Cpath%20d%3D%22M960%200H855C650%2023%20655%20235%20480%20323C332%20397%20302%20548%20399%20680H960Z%22%20fill%3D%22%23fce9d7%22%2F%3E%3Cpath%20d%3D%22M960%20306C788%20292%20783%20414%20693%20493C626%20551%20616%20625%20649%20680H960Z%22%20fill%3D%22%23f7e1cc%22%2F%3E%3Cpath%20d%3D%22M960%2040C723%2051%20751%20257%20543%20363C413%20430%20383%20544%20451%20680M960%20100C760%20111%20790%20288%20598%20388C483%20448%20443%20552%20500%20680%22%20fill%3D%22none%22%20stroke%3D%22%23e5c6aa%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-size: clamp(28rem, 66vw, 72rem) auto !important;
+  background-position: right center !important;
+}
+body:has(#maple-live-section) #main-content > #maple-live-section,
+body:has(#maple-live-section) #main-content > #licenseu18-petition,
+body:has(#maple-live-section) #main-content > .zp-section {
+  background-color: #f5f2ff !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20680%22%3E%3Cg%20transform%3D%22translate%28960%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M960%200H855C650%2023%20655%20235%20480%20323C332%20397%20302%20548%20399%20680H960Z%22%20fill%3D%22%23ebe4fa%22%2F%3E%3Cpath%20d%3D%22M960%20306C788%20292%20783%20414%20693%20493C626%20551%20616%20625%20649%20680H960Z%22%20fill%3D%22%23e1d8f5%22%2F%3E%3Cpath%20d%3D%22M960%2040C723%2051%20751%20257%20543%20363C413%20430%20383%20544%20451%20680M960%20100C760%20111%20790%20288%20598%20388C483%20448%20443%20552%20500%20680%22%20fill%3D%22none%22%20stroke%3D%22%23c9bce9%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-size: clamp(28rem, 66vw, 72rem) auto !important;
+  background-position: left center !important;
+}
+@media (max-width: 760px) {
+body:has(#maple-live-section) #main-content > #impact-missions-section,
+body:has(#maple-live-section) #main-content > #openrockets-opensource-feature,
+body:has(#maple-live-section) #main-content > #teen-nonprofit-forum,
+body:has(#maple-live-section) #main-content > #free-infrastructure-section,
+body:has(#maple-live-section) #main-content > #license-family-section,
+body:has(#maple-live-section) #main-content > #network-security-section,
+body:has(#maple-live-section) #main-content > #openrockets-donates,
+body:has(#maple-live-section) #main-content > #maple-live-section,
+body:has(#maple-live-section) #main-content > #licenseu18-petition,
+body:has(#maple-live-section) #main-content > .zp-section {
+    background-size: cover !important;
+  }
+}
+body:has(#maple-live-section) #main-content > #impact-missions-section::before,
+body:has(#maple-live-section) #main-content > #network-security-section::before,
+body:has(#maple-live-section) #main-content > #openrockets-opensource-feature::before,
+body:has(#maple-live-section) #main-content > #free-infrastructure-section::before,
+body:has(#maple-live-section) #main-content > #licenseu18-petition::before,
+body:has(#maple-live-section) #main-content > #license-family-section::before,
+body:has(#maple-live-section) #main-content > .zp-section::before {
+  opacity: .12 !important;
+}
+@media(max-width:760px) {
+body:has(#maple-live-section) #main-content > #impact-missions-section::before,
+body:has(#maple-live-section) #main-content > #network-security-section::before,
+body:has(#maple-live-section) #main-content > #openrockets-opensource-feature::before,
+body:has(#maple-live-section) #main-content > #free-infrastructure-section::before,
+body:has(#maple-live-section) #main-content > #licenseu18-petition::before,
+body:has(#maple-live-section) #main-content > #license-family-section::before,
+body:has(#maple-live-section) #main-content > .zp-section::before {
+  opacity: .08 !important;
+}
+}

@@ -1,8 +1,8 @@
 (() => {
   const WIDGET_ID = "739491f1-b20f-438a-837a-73fb487ee5f2";
   const MAX_POSTS = 100;
-  const INITIAL_PER_SECTION = 6;
-  const MOBILE_INITIAL_PER_SECTION = 3;
+  const INITIAL_PER_SECTION = 3;
+  const MOBILE_INITIAL_PER_SECTION = 2;
   const mobileLayout = window.matchMedia("(max-width: 760px)");
   const LOAD_MORE_STEP = 4;
   const CORE_URL = "https://core.service.elfsight.com";
@@ -190,6 +190,8 @@
       img.alt = "";
       img.loading = "lazy";
       img.decoding = "async";
+      // A removed or unavailable social image should never leave a broken image box.
+      img.addEventListener("error", () => img.remove(), { once: true });
       container.appendChild(img);
     });
   };
@@ -205,6 +207,21 @@
       avatar.alt = "";
       avatar.loading = "lazy";
       avatar.decoding = "async";
+      avatar.addEventListener("error", () => {
+        const fallback = document.createElement("span");
+        fallback.className = "or-x-avatar or-x-avatar-initial";
+        fallback.setAttribute("aria-hidden", "true");
+        if (String(author?.username || "").toLowerCase() === "openrockets") {
+          const brand = document.createElement("img");
+          brand.src = "/v/openrockets.png";
+          brand.alt = "";
+          brand.addEventListener("error", () => { brand.remove(); fallback.textContent = "OR"; }, { once: true });
+          fallback.appendChild(brand);
+        } else {
+          fallback.textContent = (author?.name || author?.username || "OR").trim().split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
+        }
+        avatar.replaceWith(fallback);
+      }, { once: true });
       row.appendChild(avatar);
     }
 
@@ -452,6 +469,15 @@
       }
     }
 
+    if (!posts.length) {
+      grids.forEach(grid => {
+        const link = document.createElement("a");
+        link.href = "https://x.com/maplelicense";
+        link.textContent = "Read our community updates on X";
+        grid.appendChild(link);
+      });
+      return;
+    }
     distribute(posts);
   })();
 })();

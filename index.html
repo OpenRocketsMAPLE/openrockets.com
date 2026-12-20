@@ -1845,7 +1845,26 @@ body:has(#petition-modal-overlay.is-open:not([hidden])) .floating-donate { displ
  measure();
 })();
 </script>
-<main id="main-content" style="padding-top: 4.75rem;">
+<style id="homepage-nyt-ad-style">
+#homepage-nyt-ad{box-sizing:border-box;width:100%;margin:0;padding:4px 12px 6px;background:#f0f2f9;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1}
+#homepage-nyt-ad .homepage-ad-label{font:500 10px/1.1 Arial,sans-serif;color:#555;text-align:center}
+#homepage-nyt-ad a{display:block;width:min(100%,728px);max-width:100%;line-height:0}
+#homepage-nyt-ad img{display:block;width:100%;height:auto;aspect-ratio:1456/180;object-fit:contain}
+#homepage-nyt-ad[hidden]{display:none!important}
+</style>
+<aside id="homepage-nyt-ad" aria-label="Advertisement" hidden>
+  <span class="homepage-ad-label">Advertisement</span>
+  <a href="https://www.nytimes.com/" target="_blank" rel="sponsored noopener noreferrer"><img src="https://s0.2mdn.net/simgad/3406883721365623308" width="1456" height="180" alt="New York Times advertisement" decoding="async" referrerpolicy="no-referrer"></a>
+</aside>
+<script id="homepage-nyt-ad-load">
+(() => {
+ const slot=document.getElementById('homepage-nyt-ad');const img=slot?.querySelector('img');if(!img)return;
+ const show=()=>{if(img.naturalWidth>0)slot.hidden=false;};
+ img.addEventListener('load',show,{once:true});img.addEventListener('error',()=>{slot.hidden=true;},{once:true});
+ if(img.complete)show();
+})();
+</script>
+<main id="main-content" style="padding-top: 0!important;">
 
         <section class="hds-color-mode hero-section-container section section--white hds-mode--light">
           <div class="section-container hero-section__layout" >

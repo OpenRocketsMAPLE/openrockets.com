@@ -1056,3 +1056,23 @@ body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] .as-seen-
 body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] .as-seen-on-box img[data-or-media-logo]{background:transparent!important;mix-blend-mode:multiply;}
 body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] + .or-ad-mount{background:#fff7dd!important;width:100%!important;max-width:none!important;}
 @media(max-width:640px){body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] .as-seen-on-box{--or-media-logo-width:clamp(132px,43vw,164px);--or-media-logo-height:66px;gap:12px!important;}}
+
+/* Restore the original introduction colour; tighten only the mobile hero. */
+body:has(#maple-live-section) [data-homepage-about-card]{background:#fffbf4!important;background-image:none!important;border:0!important;box-shadow:none!important;}
+@media(max-width:768px){
+  body:has(#maple-live-section) #main-content > .hero-section-container:first-of-type .hero-section__layout-grid{row-gap:12px!important;}
+  body:has(#maple-live-section) #main-content > .hero-section-container:first-of-type .hero-section__eyebrow > img{margin-bottom:0!important;}
+  body:has(#maple-live-section) #main-content > .hero-section-container:first-of-type h1.hero-section__title{margin-top:0!important;}
+  body:has(#maple-live-section) #main-content > .hero-section-container:first-of-type .hero-section__actions{margin-top:28px!important;}
+}
+
+/* The acknowledgement ribbon loops only while the logo track overflows. */
+#homepage-sponsor-ribbon .homepage-sponsor-logos{display:block!important;overflow:hidden!important;--sponsor-logo-gap:clamp(12px,1.2vw,20px);}
+#homepage-sponsor-ribbon .homepage-sponsor-belt{display:flex;width:max-content;align-items:center;}
+#homepage-sponsor-ribbon .homepage-sponsor-track{display:flex;align-items:center;gap:var(--sponsor-logo-gap);padding-right:var(--sponsor-logo-gap);flex:none;width:max-content;}
+#homepage-sponsor-ribbon .homepage-sponsor-logos.is-rolling .homepage-sponsor-belt{animation:homepage-sponsors-loop 36s linear infinite;}
+@keyframes homepage-sponsors-loop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#homepage-sponsor-ribbon .homepage-sponsor-logos:hover .homepage-sponsor-belt,#homepage-sponsor-ribbon .homepage-sponsor-logos:focus-within .homepage-sponsor-belt{animation-play-state:paused;}
+@media(max-width:768px){body:has(#maple-live-section) #main-content > .hero-section-container:first-of-type{padding-top:12px!important;}}
+@media(max-width:760px){#homepage-sponsor-ribbon .homepage-sponsor-logos{--sponsor-logo-gap:14px;}}
+@media(prefers-reduced-motion:reduce){#homepage-sponsor-ribbon .homepage-sponsor-logos{overflow-x:auto!important;}#homepage-sponsor-ribbon .homepage-sponsor-logos.is-rolling .homepage-sponsor-belt{animation:none!important;transform:none!important;}#homepage-sponsor-ribbon .homepage-sponsor-track[aria-hidden="true"]{display:none!important;}}

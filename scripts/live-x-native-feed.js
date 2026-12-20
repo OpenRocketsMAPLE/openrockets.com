@@ -1,10 +1,9 @@
 (() => {
   const WIDGET_ID = "739491f1-b20f-438a-837a-73fb487ee5f2";
   const MAX_POSTS = 100;
-  const INITIAL_PER_SECTION = 3;
-  const MOBILE_INITIAL_PER_SECTION = 2;
+  const INITIAL_PER_SECTION = 6;
+  const MOBILE_INITIAL_PER_SECTION = 4;
   const mobileLayout = window.matchMedia("(max-width: 760px)");
-  const LOAD_MORE_STEP = 4;
   const CORE_URL = "https://core.service.elfsight.com";
   const DATA_URL = "https://widget-data.service.elfsight.com";
 
@@ -23,10 +22,15 @@
     return true;
   };
 
+  const postKey = (post) => {
+    const status = String(post?.link || "").match(/\/status\/(\d+)/);
+    return status ? status[1] : String(post?.vendorId || post?.id || "");
+  };
+
   const uniquePosts = (posts) => {
     const seen = new Set();
     return (posts || []).filter((post) => {
-      const id = String(post?.vendorId || post?.id || "");
+      const id = postKey(post);
       if (!id || seen.has(id) || !isAllowedPost(post)) return false;
       seen.add(id);
       return true;
@@ -41,13 +45,14 @@
     return id ? `https://x.com/${user}/status/${id}` : "";
   };
 
-  const loadBoot = async () => {
+  const loadBoot = async (signal) => {
     const params = new URLSearchParams({
       w: WIDGET_ID,
       page: window.location.origin + window.location.pathname
     });
     const response = await fetch(`${CORE_URL}/p/boot/?${params.toString()}`, {
       credentials: "include",
+      signal,
       mode: "cors",
       cache: "no-store"
     });
@@ -59,7 +64,8 @@
   };
 
   const fetchLivePosts = async () => {
-    const widget = await loadBoot();
+    const signal = AbortSignal.timeout(5500);
+    const widget = await loadBoot(signal);
     const account = widget?.settings?.account;
     if (!account?.pid) throw new Error("MAPLE X source PID unavailable");
 
@@ -71,6 +77,7 @@
     const source = encodeURIComponent(JSON.stringify({ pid: account.pid, filters }));
     const url = `${DATA_URL}/api/posts?sources[]=${source}&sort=date&limit=${MAX_POSTS}&offset=0`;
     const response = await fetch(url, {
+      signal,
       mode: "cors",
       cache: "no-store",
       headers: {
@@ -402,9 +409,102 @@
     return shell;
   };
 
+  // Measure real rendered heights, distribute each unique card to a shortest
+  // column, then retain source order within each column. Repack when images,
+  // fonts, or the viewport change, with no rigid row-height gaps.
+  const makeMasonry = (grid) => {
+    let frame = 0;
+    let lastWidth = 0;
+    const observed = new Set();
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(pack);
+    };
+    const observer = new ResizeObserver(schedule);
+    const gridObserver = new ResizeObserver(() => {
+      if (Math.abs(grid.clientWidth - lastWidth) > 0.5) schedule();
+    });
+    gridObserver.observe(grid);
+    grid.style.setProperty("position", "relative", "important");
+    grid.style.setProperty("display", "block", "important");
+    grid.style.setProperty("columns", "auto", "important");
+
+    function pack() {
+      frame = 0;
+      const width = grid.clientWidth;
+      if (!width) return;
+      lastWidth = width;
+      const n = mobileLayout.matches ? 2 : 3;
+      const gap = mobileLayout.matches ? 10 : 22;
+      const columnWidth = (width - (n - 1) * gap) / n;
+      const slots = Array.from(grid.querySelectorAll(":scope > .or-native-x-slot"));
+      for (const old of observed) {
+        if (!slots.includes(old)) { observer.unobserve(old); observed.delete(old); }
+      }
+      for (const slot of slots) {
+        slot.style.setProperty("position", "absolute", "important");
+        slot.style.setProperty("width", `${columnWidth}px`, "important");
+        slot.style.setProperty("max-width", "none", "important");
+        slot.style.setProperty("margin", "0", "important");
+        if (!observed.has(slot)) { observer.observe(slot); observed.add(slot); }
+      }
+      const measured = slots.map((slot, i) => ({
+        slot, i, height: slot.getBoundingClientRect().height
+      }));
+      const columns = Array.from({length:n}, () => ({height:0, items:[]}));
+      // Longest first gives a tighter height balance than ordinary row wrapping.
+      for (const item of measured.slice().sort((a,b) => b.height-a.height || a.i-b.i)) {
+        const column = columns.reduce((min, next) => next.height < min.height ? next : min);
+        column.items.push(item);
+        column.height += item.height + gap;
+      }
+      columns.forEach((column, index) => {
+        let y = 0;
+        column.items.sort((a,b) => a.i-b.i);
+        column.items.forEach(({slot, height}) => {
+          slot.style.left = `${index * (columnWidth + gap)}px`;
+          slot.style.top = `${y}px`;
+          y += height + gap;
+        });
+      });
+      const height = Math.max(0, ...columns.map(col => col.height - gap));
+      if (grid.style.height !== `${height}px`) grid.style.height = `${height}px`;
+    }
+    return {update:schedule};
+  };
+
   const distribute = (posts) => {
-    const groups = Array.from({ length: grids.length }, () => []);
-    posts.forEach((post, index) => groups[index % grids.length].push(post));
+    const columns = mobileLayout.matches ? 2 : 3;
+    const scale = mobileLayout.matches ? (innerWidth <= 360 ? .62 : .68) : 1;
+    const cardWidth = (Math.min(1120, innerWidth - 32) - (columns - 1) * (mobileLayout.matches ? 10 : 22)) / columns;
+    const textWidth = Math.max(60, cardWidth - 36 * scale);
+    const charsPerLine = Math.max(10, Math.floor(textWidth / (9 * scale)));
+    const lines = (caption) => String(caption || "").split("\n").reduce((sum, line) =>
+      sum + Math.max(1, Math.ceil(line.length / charsPerLine)), 0);
+    const estimate = (post) => {
+      let h = 165 * scale + lines(post.caption) * 25 * scale;
+      h += collectMedia(post, false).length * Math.min(520 * scale, cardWidth * .78);
+      const quote = post.extra?.quoted;
+      if (quote) h += 80 * scale + lines(quote.caption) * 20 * scale +
+        collectMedia(quote, true).length * Math.min(330 * scale, cardWidth * .78);
+      return h;
+    };
+    const count = mobileLayout.matches ? MOBILE_INITIAL_PER_SECTION : INITIAL_PER_SECTION;
+    const initial = posts.slice(0, grids.length * count).map((post, i) => ({post, i, height:estimate(post)}));
+    const bins = Array.from({length: grids.length * columns}, () => ({height:0, items:[]}));
+    // Spread the estimated work over every available column, then group
+    // columns of similar height into the same section to minimise end gaps.
+    for (const item of initial.slice().sort((a,b) => b.height-a.height || a.i-b.i)) {
+      const bin = bins.reduce((min, next) => next.height < min.height ? next : min);
+      bin.items.push(item);
+      bin.height += item.height;
+    }
+    bins.sort((a,b) => a.height-b.height);
+    const batches = Array.from({length:grids.length}, (_,i) =>
+      bins.slice(i*columns, (i+1)*columns).flatMap(bin => bin.items).sort((a,b) => a.i-b.i));
+    batches.sort((a,b) => (a[0]?.i ?? Infinity)-(b[0]?.i ?? Infinity));
+    const groups = batches.map(batch => batch.map(item => item.post));
+    const initialSizes = groups.map(group => group.length);
+    posts.slice(initial.length).forEach((post, index) => groups[index % grids.length].push(post));
 
     grids.forEach((grid, index) => {
       grid.replaceChildren();
@@ -412,10 +512,11 @@
       if (!placement) return;
       placement.querySelector(".or-native-x-more-shell")?.remove();
 
+      const layout = makeMasonry(grid);
       const group = groups[index];
       let visible = 0;
       let expanded = false;
-      const initialCount = () => mobileLayout.matches ? MOBILE_INITIAL_PER_SECTION : INITIAL_PER_SECTION;
+      const initialCount = () => Math.max(initialSizes[index], mobileLayout.matches ? MOBILE_INITIAL_PER_SECTION : INITIAL_PER_SECTION);
 
       const append = (amount) => {
         const next = group.slice(visible, visible + amount);
@@ -427,12 +528,14 @@
           if (card) {
             const slot = document.createElement("div");
             slot.className = "or-native-x-slot";
+            slot.dataset.postId = postKey(post);
             slot.appendChild(card);
             fragment.appendChild(slot);
           }
         });
 
         grid.appendChild(fragment);
+        layout.update();
         visible += next.length;
 
         if (visible >= group.length) {
@@ -442,7 +545,7 @@
 
       const showMore = () => {
         expanded = true;
-        append(LOAD_MORE_STEP);
+        append(initialCount());
       };
       const resetInitial = () => {
         if (expanded) return;
@@ -454,19 +557,18 @@
         append(count);
       };
       resetInitial();
-      mobileLayout.addEventListener("change", resetInitial);
+      mobileLayout.addEventListener("change", () => { resetInitial(); layout.update(); });
     });
   };
 
   (async () => {
-    let posts = await fetchCachedPosts();
-
-    if (!posts.length) {
-      try {
-        posts = await fetchLivePosts();
-      } catch (error) {
-        console.warn("Cached and live X feeds are unavailable.", error);
-      }
+    const [cached, live] = await Promise.allSettled([fetchCachedPosts(), fetchLivePosts()]);
+    const posts = uniquePosts([
+      ...(live.status === "fulfilled" ? live.value : []),
+      ...(cached.status === "fulfilled" ? cached.value : [])
+    ]);
+    if (!posts.length && live.status === "rejected") {
+      console.warn("Cached and live X feeds are unavailable.", live.reason);
     }
 
     if (!posts.length) {

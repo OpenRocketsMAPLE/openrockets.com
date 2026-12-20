@@ -975,3 +975,62 @@ body:has(#maple-live-section) #partner-thanks th img {margin:0!important;object-
   body:has(#maple-live-section) #partner-thanks th img {width:min(145px,100%)!important;height:55px!important;}
   body:has(#maple-live-section) #partner-thanks p {text-align:left!important;}
 }
+
+/* Embedded MAPLE feed shares its enclosing surface; website action buttons. */
+body:has(#maple-live-section) #maple-live-section .or-native-x-placement:has([data-or-x-grid="1"]) {
+  background:transparent!important;
+  background-image:none!important;
+}
+body:has(#maple-live-section) #maple-live-section .maple-live-actions {
+  display:flex!important;flex-wrap:wrap!important;align-items:center;gap:8px!important;
+}
+body:has(#maple-live-section) #maple-live-section .maple-live-actions a {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:36px!important;padding:8px 15px!important;border:0!important;border-radius:10px!important;
+  background:#0075a9!important;color:#fff!important;text-decoration:none!important;font-weight:650!important;
+  box-shadow:none!important;max-width:100%;box-sizing:border-box;
+}
+body:has(#maple-live-section) #maple-live-section .maple-live-actions a:hover,
+body:has(#maple-live-section) #maple-live-section .maple-live-actions a:focus-visible {
+  background:#005f89!important;color:#fff!important;text-decoration:none!important;
+}
+body:has(#maple-live-section) #main-content > #openrockets-opensource-feature::before {opacity:.4!important;}
+body:has(#maple-live-section) #openrockets-opensource-feature .section-container .hds-button--primary {align-self:flex-start!important;margin-inline:0 auto!important;}
+
+body:has(#maple-live-section) #main-content > #free-infrastructure-section::before{opacity:.4!important;}
+body:has(#maple-live-section) #homepage-maple-faq {
+  width:min(720px,100%);margin:24px auto 0;text-align:left;box-sizing:border-box;
+  color:#000;font-family:var(--or-font,system-ui,sans-serif);background:rgba(255,255,255,.7);
+  border:1px solid rgba(0,0,0,.17);border-radius:8px;
+}
+#homepage-maple-faq .homepage-maple-faq-item{border:0;border-bottom:1px solid rgba(0,0,0,.17);margin:0;}
+#homepage-maple-faq .homepage-maple-faq-item:last-child{border-bottom:0;}
+#homepage-maple-faq summary{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:17px 20px;font-size:16px;line-height:1.4;font-weight:600;list-style:none;cursor:pointer;color:#152235;}
+#homepage-maple-faq summary::-webkit-details-marker{display:none}
+#homepage-maple-faq summary::after{content:"+";flex:none;line-height:1.2;font-size:22px;font-weight:400;color:#0075a9}
+#homepage-maple-faq details[open]>summary::after{content:"−"}
+#homepage-maple-faq summary:focus-visible{outline:2px solid #0075a9;outline-offset:-3px}
+#homepage-maple-faq .homepage-maple-faq-answer{padding:0 20px 18px;color:#172321;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+#homepage-maple-faq .homepage-maple-faq-answer p{margin:0 0 12px;font-size:inherit;line-height:inherit}
+#homepage-maple-faq .homepage-maple-faq-answer p:last-child{margin-bottom:0}
+#homepage-maple-faq .homepage-maple-faq-answer a{color:#006aab;text-decoration:underline;text-underline-offset:2px}
+body:has(#maple-live-section) #homepage-sponsor-ribbon {
+  display:flex!important;width:100%;align-items:center;justify-content:center;gap:14px;
+  background:#fff!important;box-sizing:border-box;padding:9px 16px;
+  margin:0 auto;border:0;min-width:0;color:#26303e;min-height:50px;
+}
+#homepage-sponsor-ribbon .homepage-sponsor-ribbon-label{flex:none;font-size:11px;line-height:1.35;font-weight:600;white-space:nowrap}
+#homepage-sponsor-ribbon .homepage-sponsor-logos{display:flex;align-items:center;justify-content:flex-start;flex:0 1 auto;gap:clamp(12px,1.2vw,20px);min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:1px 2px;}
+#homepage-sponsor-ribbon .homepage-sponsor-logos::-webkit-scrollbar{display:none;}
+#homepage-sponsor-ribbon .homepage-sponsor-logos img{flex:none;display:block;height:30px;width:auto;max-width:145px;object-fit:contain;background:transparent;}
+#homepage-sponsor-ribbon .homepage-sponsor-logos:focus-visible{outline:2px solid #0075a9;outline-offset:1px}
+@media(max-width:760px){
+  body:has(#maple-live-section) #homepage-sponsor-ribbon {flex-direction:column;gap:6px;padding:8px 12px;min-height:0;}
+  #homepage-sponsor-ribbon .homepage-sponsor-ribbon-label{text-align:center;white-space:normal;font-size:10px}
+  #homepage-sponsor-ribbon .homepage-sponsor-logos{width:100%;gap:14px;}
+  #homepage-sponsor-ribbon .homepage-sponsor-logos img{height:25px;max-width:120px;}
+  #homepage-maple-faq summary{padding:14px 13px;font-size:14px}
+  #homepage-maple-faq .homepage-maple-faq-answer{padding:0 13px 14px;font-size:14px}
+}
+
+body:has(#maple-live-section) #homepage-sponsor-ribbon + #main-content{padding-top:0!important;margin-top:0!important;}

@@ -337,7 +337,7 @@
 
   function updateHomeRail(slot) {
     if (!adaptiveSet.has(slot)) return;
-    if (slot.hidden) { scheduleAdaptive(); return; }
+    if (slot.hidden) { slot.dataset.orAdaptivePlaced='false'; scheduleAdaptive(); return; }
     const layer=ensureAdaptiveLayer();
     if (slot.parentElement!==layer) {
       slot.classList.add('or-ad-adaptive');

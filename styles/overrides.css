@@ -1076,3 +1076,7 @@ body:has(#maple-live-section) [data-homepage-about-card]{background:#fffbf4!impo
 @media(max-width:768px){body:has(#maple-live-section) #main-content > .hero-section-container:first-of-type{padding-top:12px!important;}}
 @media(max-width:760px){#homepage-sponsor-ribbon .homepage-sponsor-logos{--sponsor-logo-gap:14px;}}
 @media(prefers-reduced-motion:reduce){#homepage-sponsor-ribbon .homepage-sponsor-logos{overflow-x:auto!important;}#homepage-sponsor-ribbon .homepage-sponsor-logos.is-rolling .homepage-sponsor-belt{animation:none!important;transform:none!important;}#homepage-sponsor-ribbon .homepage-sponsor-track[aria-hidden="true"]{display:none!important;}}
+
+/* Centre the media title over the logo strip on every screen. */
+body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] .or-section-header{width:100%!important;max-width:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;}
+body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] .or-section-header h2,body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] .or-section-header p{text-align:center!important;}

@@ -1813,6 +1813,16 @@ body:has(#petition-modal-overlay.is-open:not([hidden])) .floating-donate { displ
       <!-- ========================================== -->
       <header id="main-header" class="or-site-header" data-or-header-host><nav class="or-site-bar" aria-label="OpenRockets navigation"><a class="or-site-brand" href="https://openrockets.com/" aria-label="OpenRockets home"><img src="./v/openrockets.png" width="104" height="40" alt=""></a><span style="flex:1"></span><a class="or-site-account" href="https://openrockets.com/auth/start?return=https%3A%2F%2Fopenrockets.com%2F" target="_top" data-or-account-header><span class="or-account-label">Sign in</span><img class="or-account-avatar" src="./merch/public/images/openrockets-hackerman-skull-dark.png" width="34" height="34" alt=""></a></nav></header>
 <style id="or-homepage-mobile-refinements">
+@media(max-width:768px){
+  #main-content #impact-missions-section .hero-section__title,
+  #main-content :is(#network-security-section,#free-infrastructure-section) .hero-section__title p{font-size:1.38125rem!important;}
+  #main-content #openrockets-opensource-feature .hero-section__title p{font-size:1.3rem!important;}
+  #main-content #openrockets-donates .or-donates-title{font-size:1.69rem!important;}
+}
+@media(min-width:768px) and (max-width:768px){
+  #main-content #impact-missions-section .hero-section__title,
+  #main-content :is(#network-security-section,#free-infrastructure-section) .hero-section__title p{font-size:1.625rem!important;}
+}
 body:has(#maple-live-section) #homepage-maple-faq{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 body:has(#maple-live-section) #main-content > .or-section-wave{height:clamp(27px,3.2vw,48px)!important;background:var(--or-wave-to)!important}
 body:has(#maple-live-section) #main-content > .or-section-wave .or-section-wave-soft{display:none!important}
@@ -3171,7 +3181,7 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
 
       </div></div>
     </div>
-    <button type="button" class="partners-marquee-pause" aria-pressed="false">Pause scrolling</button>
+    
 
     <div style="margin-top:3rem;">
       <a class="hds-button hds-button--primary"
@@ -3207,19 +3217,15 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
   const viewport = document.querySelector('#partner-list');
   const belt = viewport?.querySelector('.partners-marquee-belt');
   const original = belt?.querySelector('.partners-marquee-track');
-  const pause = document.querySelector('.partners-marquee-pause');
-  if (!viewport || !belt || !original || !pause) return;
+  if (!viewport || !belt || !original) return;
   const clone = original.cloneNode(true);
   clone.setAttribute('aria-hidden','true');
   clone.querySelectorAll('a, button, [tabindex]').forEach(el => el.tabIndex = -1);
   belt.append(clone);
   viewport.classList.add('partners-marquee-ready');
-  pause.addEventListener('click', () => {
-    const stopped = pause.getAttribute('aria-pressed') !== 'true';
-    pause.setAttribute('aria-pressed', String(stopped));
-    pause.textContent = stopped ? 'Resume scrolling' : 'Pause scrolling';
-    viewport.classList.toggle('partners-marquee-paused', stopped);
-  });
+  viewport.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch') viewport.classList.add('partners-marquee-paused');
+  }, { passive:true });
 })();
 </script>
       <aside class="or-ad-wrapper" data-openrockets-ad aria-label="Advertisement" hidden></aside>

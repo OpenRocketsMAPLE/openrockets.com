@@ -210,7 +210,8 @@
     if (author?.profilePictureUrl) {
       const avatar = document.createElement("img");
       avatar.className = "or-x-avatar";
-      avatar.src = author.profilePictureUrl;
+      avatar.src = String(author?.username || '').toLowerCase() === 'openrockets'
+        ? new URL('v/openrockets.png', document.baseURI).href : author.profilePictureUrl;
       avatar.alt = "";
       avatar.loading = "lazy";
       avatar.decoding = "async";
@@ -220,7 +221,7 @@
         fallback.setAttribute("aria-hidden", "true");
         if (String(author?.username || "").toLowerCase() === "openrockets") {
           const brand = document.createElement("img");
-          brand.src = "/v/openrockets.png";
+          brand.src = new URL("v/openrockets.png", document.baseURI).href;
           brand.alt = "";
           brand.addEventListener("error", () => { brand.remove(); fallback.textContent = "OR"; }, { once: true });
           fallback.appendChild(brand);

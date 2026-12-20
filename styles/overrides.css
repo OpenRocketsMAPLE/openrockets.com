@@ -1034,3 +1034,25 @@ body:has(#maple-live-section) #homepage-sponsor-ribbon {
 }
 
 body:has(#maple-live-section) #homepage-sponsor-ribbon + #main-content{padding-top:0!important;margin-top:0!important;}
+
+/* Cohesive hero marquee, full-width community intro and media band. */
+body:has(#maple-live-section) #main-content .hero-logo-section::before,
+body:has(#maple-live-section) #main-content .hero-logo-section::after{content:none!important;display:none!important;background:none!important;}
+body:has(#maple-live-section) #main-content .hero-logo-section,
+body:has(#maple-live-section) #main-content .logo-carousel,
+body:has(#maple-live-section) #main-content .logo-carousel__marquee-container{background:transparent!important;}
+body:has(#maple-live-section) #main-content #or-homepage-groups-intro {
+  width:100%!important;max-width:none!important;margin:0!important;
+  padding:24px max(16px,calc((100% - 1120px)/2))!important;
+  background-color:#eef4ff!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%20500%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22%23c3d7f0%22%3E%3Cpath%20d%3D%22M0%200H220V115H120V290H0Z%22%2F%3E%3Cpath%20d%3D%22M1400%20500H1130V375H1270V210H1400Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%235f8dc2%22%20opacity%3D%22.6%22%3E%3Cpath%20d%3D%22M0%200H100V100H0Z%22%2F%3E%3Cpath%20d%3D%22M1400%20500H1270V370H1400Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important;
+  background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;
+}
+@media(min-width:761px){body:has(#maple-live-section) #maple-live-section .maple-live-shell{width:min(1120px,calc(100% - 32px))!important;max-width:1120px!important;}}
+body:has(#maple-live-section) #main-content #as-seen-on-section[data-or-media-logos]{width:100%!important;max-width:none!important;margin:0!important;padding:20px 16px 12px!important;box-sizing:border-box!important;background:#fff7dd!important;background-image:none!important;}
+body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] .as-seen-on-box{
+  --or-media-logo-width:clamp(150px,18vw,220px);--or-media-logo-height:82px;
+  width:min(1240px,100%)!important;max-width:100%!important;margin:0 auto!important;gap:clamp(12px,1.9vw,24px)!important;background:transparent!important;
+}
+body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] .as-seen-on-box img[data-or-media-logo]{background:transparent!important;mix-blend-mode:multiply;}
+body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] + .or-ad-mount{background:#fff7dd!important;width:100%!important;max-width:none!important;}
+@media(max-width:640px){body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] .as-seen-on-box{--or-media-logo-width:clamp(132px,43vw,164px);--or-media-logo-height:66px;gap:12px!important;}}

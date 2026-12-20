@@ -298,34 +298,183 @@
     return frame;
   }
 
-  // On wide homepages, use available side space without shrinking the original content.
-  const homeRailMedia = window.matchMedia('(min-width: 1600px)');
+  // Homepage advertisements occupy measured free space only. Main content stays
+  // in normal flow; the ad layer neither changes the section grid nor adds height.
   const homeMain = document.querySelector('body:has(#maple-live-section) #main-content');
-  const homeRailPlacements = new Map();
-  for (const slot of slots) {
-    if (slot.parentElement !== homeMain) continue;
-    const target = slot.previousElementSibling;
-    if (!target?.matches('.or-native-x-placement, .partners-section')) continue;
-    const origin = document.createComment('OpenRockets ad inline position');
-    slot.before(origin);
-    homeRailPlacements.set(slot, {target, origin});
+  const adaptiveSlots = homeMain ? slots.filter(slot => homeMain.contains(slot)) : [];
+  const adaptiveSet = new Set(adaptiveSlots);
+  let adaptiveLayer = null, layoutTimer = 0;
+  const observed = new Set();
+  const sideSections = '.or-native-x-placement,#maple-live-section,#network-security-section,#openrockets-opensource-feature,#free-infrastructure-section,#impact-missions-section,#teen-nonprofit-forum,#openrockets-donates,#license-family-section,#licenseu18-petition,.partners-section,.or-section,.zp-section';
+  const centerSelector = ':scope > .section-container,:scope > .maple-live-shell,:scope > .community-forum-wrap,:scope > .partners-wrap,:scope > .or-container,:scope > .zp-container,:scope > .or-native-x-grid,:scope > .licenseu18-wrap';
+  const pressure = 6;
+
+  function scheduleAdaptive() {
+    if (!homeMain || !adaptiveLayer || layoutTimer) return;
+    layoutTimer = setTimeout(() => { layoutTimer=0; requestAnimationFrame(placeAdaptive); }, 100);
+  }
+  const layoutObserver = homeMain ? new ResizeObserver(scheduleAdaptive) : null;
+  function observe(el) {
+    if (layoutObserver && !observed.has(el)) { observed.add(el); layoutObserver.observe(el); }
+  }
+
+  function ensureAdaptiveLayer() {
+    if (adaptiveLayer) return adaptiveLayer;
+    adaptiveLayer=document.createElement('div');
+    adaptiveLayer.id='or-home-ad-placement-layer';
+    homeMain.append(adaptiveLayer);
+    observe(homeMain);
+    for (const el of homeMain.querySelectorAll(sideSections)) observe(el);
+    const changes=new MutationObserver(records => {
+      if (records.some(r => !adaptiveLayer.contains(r.target))) scheduleAdaptive();
+    });
+    changes.observe(homeMain,{childList:true,subtree:true});
+    addEventListener('resize',scheduleAdaptive,{passive:true});
+    addEventListener('load',scheduleAdaptive,{once:true});
+    if(document.fonts?.ready)document.fonts.ready.then(scheduleAdaptive);
+    return adaptiveLayer;
   }
 
   function updateHomeRail(slot) {
-    const placement = homeRailPlacements.get(slot);
-    if (!placement) return;
-    const {target, origin} = placement;
-    const eligible = homeRailMedia.matches && !slot.hidden &&
-      Boolean(slot.querySelector(':scope > .or-ad-container'));
-    if (eligible && slot.parentElement !== target) {
-      target.classList.add('or-home-ad-rail-target');
-      target.append(slot);
-    } else if (!eligible && slot.parentElement === target) {
-      origin.after(slot);
-      target.classList.remove('or-home-ad-rail-target');
+    if (!adaptiveSet.has(slot)) return;
+    if (slot.hidden) { scheduleAdaptive(); return; }
+    const layer=ensureAdaptiveLayer();
+    if (slot.parentElement!==layer) {
+      slot.classList.add('or-ad-adaptive');
+      slot.dataset.orAdaptivePlaced='false';
+      layer.append(slot);
     }
+    const image=slot.querySelector('.or-ad-image, .or-promo-thumbnail');
+    if(image){image.loading='eager';image.addEventListener('load',scheduleAdaptive,{once:true});}
+    scheduleAdaptive();
   }
-  homeRailMedia.addEventListener('change', () => homeRailPlacements.forEach((_, slot) => updateHomeRail(slot)));
+
+  function placeAdaptive() {
+    if (!adaptiveLayer?.isConnected) return;
+    const active=adaptiveSlots.filter(slot=>slot.parentElement===adaptiveLayer&&!slot.hidden);
+    if (!active.length) return;
+    const root=homeMain.getBoundingClientRect();
+    const layer=adaptiveLayer.getBoundingClientRect();
+    const viewportWidth=document.documentElement.clientWidth;
+    const mobile=viewportWidth<=760;
+    const minWidth=mobile?112:145;
+    const minHeight=100;
+    const candidates=[], blockers=[], used=[];
+    const visible=el=>{
+      const r=el.getBoundingClientRect();
+      return r.width>0&&r.height>0&&!el.hidden&&getComputedStyle(el).visibility!=='hidden'&&getComputedStyle(el).display!=='none';
+    };
+    const rect=(left,top,right,bottom)=>({left,top,right,bottom,width:right-left,height:bottom-top});
+    const intersects=(a,b,pad=0)=>a.left<b.right+pad&&a.right>b.left-pad&&a.top<b.bottom+pad&&a.bottom>b.top-pad;
+    const add=(left,top,right,bottom,kind,priority)=>{
+      const r=rect(Math.max(4,root.left+4,left),Math.max(root.top+2,top),Math.min(viewportWidth-4,root.right-4,right),Math.min(root.bottom-2,bottom));
+      if(r.width>=minWidth&&r.height>=minHeight)candidates.push({...r,kind,priority});
+    };
+
+    // Find unused intervals between and below the measured, independently
+    // packed tweet cards. An empty column is a candidate too.
+    for(const grid of homeMain.querySelectorAll('.or-native-x-grid')) {
+      observe(grid);
+      const g=grid.getBoundingClientRect();
+      if(g.height<minHeight||g.width<minWidth)continue;
+      const cards=Array.from(grid.querySelectorAll(':scope > .or-native-x-slot')).filter(visible).map(el=>el.getBoundingClientRect());
+      if(!cards.length)continue;
+      const sample=cards[0],columns=mobile?2:3,gap=mobile?10:22;
+      const colWidth=sample.width>0?sample.width:(g.width-gap*(columns-1))/columns;
+      for(let col=0;col<columns;col++){
+        const left=g.left+col*(colWidth+gap),right=Math.min(g.right,left+colWidth);
+        if(right-left<minWidth)continue;
+        const hits=cards.filter(r=>r.left<right-2&&r.right>left+2).sort((a,b)=>a.top-b.top);
+        let cursor=g.top;
+        for(const hit of hits){
+          add(left+3,cursor+pressure,right-3,hit.top-pressure,'tweet-gap',3);
+          cursor=Math.max(cursor,hit.bottom);
+        }
+        add(left+3,cursor+pressure,right-3,g.bottom-3,'tweet-gap',3);
+      }
+    }
+
+    // Probe the free space outside the central content bounds, not fixed
+    // breakpoints. Split tall rails into several valid alternatives.
+    for(const section of homeMain.querySelectorAll(sideSections)) {
+      observe(section);
+      if(!visible(section))continue;
+      const b=section.getBoundingClientRect();
+      const inner=Array.from(section.querySelectorAll(centerSelector)).filter(visible);
+      if(!inner.length)continue;
+      const boxes=inner.map(el=>el.getBoundingClientRect());
+      const left=Math.min(...boxes.map(r=>r.left)),right=Math.max(...boxes.map(r=>r.right));
+      for(let y=b.top+12;y+minHeight<=b.bottom-12;y+=210){
+        const bottom=Math.min(b.bottom-12,y+340);
+        add(b.left+8,y,left-12,bottom,'left-rail',2);
+        add(right+12,y,b.right-8,bottom,'right-rail',2);
+      }
+    }
+
+    // Conservative occupied rectangles: no ad may cover readable text,
+    // controls, images, a tweet card, media, an existing advertisement, etc.
+    const blockedSelector='a,button,input,textarea,select,iframe,video,canvas,img,h1,h2,h3,h4,p,li,summary,.or-native-x-slot,.homepage-group-card,.partner-box,.commercial-ad,[data-openrockets-ad]';
+    for(const el of homeMain.querySelectorAll(blockedSelector)){
+      if(adaptiveLayer.contains(el)||!visible(el))continue;
+      const r=el.getBoundingClientRect();
+      if(r.width>1&&r.height>1)blockers.push(r);
+    }
+
+    const fits=(r)=>!blockers.some(b=>intersects(r,b,2))&&!used.some(b=>intersects(r,b,8));
+    active.forEach((slot,index)=>{
+      slot.dataset.orAdaptivePlaced='false';
+      const photo=slot.querySelector('.or-ad-image');
+      const editorial=slot.querySelector('.or-promo-frame');
+      const options=[];
+      const heightCache=new Map();
+      for(const c of candidates){
+        let width,height,imageHeight=0;
+        if(photo){
+          const ratio=photo.naturalWidth>0&&photo.naturalHeight>0?photo.naturalWidth/photo.naturalHeight:1.2;
+          const badge=30;
+          const maxImage=Math.min(260,c.height-badge);
+          width=Math.min(c.width,mobile?190:245,maxImage*ratio);
+          imageHeight=width/ratio;
+          if(width<minWidth||imageHeight<65)continue;
+          height=imageHeight+badge;
+        }else if(editorial){
+          width=Math.min(c.width,mobile?190:245);
+          if(width<150||c.height<140)continue;
+          const rounded=Math.floor(width);
+          if(!heightCache.has(rounded)){
+            slot.style.setProperty('--or-adaptive-width',rounded+'px');
+            slot.style.setProperty('--or-adaptive-height','auto');
+            heightCache.set(rounded,Math.ceil(editorial.getBoundingClientRect().height));
+          }
+          height=heightCache.get(rounded)+2;
+          if(height>c.height||height<100)continue;
+        }else continue;
+        const left=c.left+(c.width-width)/2,top=c.top;
+        const box=rect(left,top,left+width,top+height);
+        if(!fits(box))continue;
+        const score=(width*height)/1000+c.priority*4-(top-root.top)/1800;
+        options.push({box,imageHeight,score,kind:c.kind});
+      }
+      options.sort((a,b)=>b.score-a.score);
+      const best=options[0];
+      if(!best){
+        slot.dataset.orAdaptivePlaced='false';
+        slot.style.removeProperty('--or-adaptive-width');
+        slot.style.removeProperty('--or-adaptive-height');
+        return;
+      }
+      used.push(best.box);
+      slot.style.setProperty('--or-adaptive-width',Math.floor(best.box.width)+'px');
+      slot.style.setProperty('--or-adaptive-height',Math.floor(best.box.height)+'px');
+      if(photo)slot.style.setProperty('--or-adaptive-image-height',Math.floor(best.imageHeight)+'px');
+      slot.style.left=Math.round(best.box.left-layer.left)+'px';
+      slot.style.top=Math.round(best.box.top-layer.top)+'px';
+      slot.dataset.orAdaptiveKind=best.kind;
+      slot.dataset.orAdaptivePlaced='true';
+    });
+    adaptiveLayer.dataset.candidateCount=String(candidates.length);
+    adaptiveLayer.dataset.placedCount=String(used.length);
+  }
 
   function fillSlot(slot, ads, startIndex, loading = 'lazy') {
     let attempts = 0;

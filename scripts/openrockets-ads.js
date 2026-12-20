@@ -298,12 +298,42 @@
     return frame;
   }
 
+  // On wide homepages, use available side space without shrinking the original content.
+  const homeRailMedia = window.matchMedia('(min-width: 1600px)');
+  const homeMain = document.querySelector('body:has(#maple-live-section) #main-content');
+  const homeRailPlacements = new Map();
+  for (const slot of slots) {
+    if (slot.parentElement !== homeMain) continue;
+    const target = slot.previousElementSibling;
+    if (!target?.matches('.or-native-x-placement, .partners-section')) continue;
+    const origin = document.createComment('OpenRockets ad inline position');
+    slot.before(origin);
+    homeRailPlacements.set(slot, {target, origin});
+  }
+
+  function updateHomeRail(slot) {
+    const placement = homeRailPlacements.get(slot);
+    if (!placement) return;
+    const {target, origin} = placement;
+    const eligible = homeRailMedia.matches && !slot.hidden &&
+      Boolean(slot.querySelector(':scope > .or-ad-container'));
+    if (eligible && slot.parentElement !== target) {
+      target.classList.add('or-home-ad-rail-target');
+      target.append(slot);
+    } else if (!eligible && slot.parentElement === target) {
+      origin.after(slot);
+      target.classList.remove('or-home-ad-rail-target');
+    }
+  }
+  homeRailMedia.addEventListener('change', () => homeRailPlacements.forEach((_, slot) => updateHomeRail(slot)));
+
   function fillSlot(slot, ads, startIndex, loading = 'lazy') {
     let attempts = 0;
     function renderNext() {
       if (attempts >= ads.length) {
         slot.hidden = true;
         slot.replaceChildren();
+        updateHomeRail(slot);
         return;
       }
       const ad = ads[(startIndex + attempts) % ads.length];
@@ -314,6 +344,7 @@
       image.addEventListener('error', renderNext, { once: true });
       slot.replaceChildren(card);
       slot.hidden = false;
+      updateHomeRail(slot);
     }
     renderNext();
   }

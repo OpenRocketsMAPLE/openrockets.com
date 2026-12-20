@@ -2681,6 +2681,16 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
     </div>
   </div>
 </section>
+
+<section class="community-forum-section" id="teen-nonprofit-forum" aria-labelledby="teen-nonprofit-forum-heading">
+  <div class="community-forum-wrap">
+    <img class="community-forum-logo" src="v/899354793843].png" alt="OpenRockets Forum" width="170" loading="lazy" decoding="async">
+    <h2 class="community-forum-heading" id="teen-nonprofit-forum-heading">What's happening in teen nonprofits?</h2>
+    <div class="community-forum-preview">
+      <iframe class="community-forum-frame" src="https://forum.openrockets.com/" title="OpenRockets community forum" loading="lazy" scrolling="yes"></iframe>
+    </div>
+  </div>
+</section>
 <!-- OR-NATIVE-X-GRID:5 -->
 <section class="or-native-x-placement" aria-label="X posts">
   <div class="or-native-x-grid" data-or-x-grid="5"></div>
@@ -2963,7 +2973,7 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
       </a>
     </div>
 
-            <div class="partners-grid" id="partner-list">
+            <div class="partners-grid" id="partner-list" aria-label="Partner organisations"><div class="partners-marquee-belt"><div class="partners-marquee-track">
 
       <!-- SCIENTEEN Digital Library -->
       <div class="partner-box">
@@ -3075,7 +3085,9 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
         </a>
       </div>
 
+      </div></div>
     </div>
+    <button type="button" class="partners-marquee-pause" aria-pressed="false">Pause scrolling</button>
 
     <div style="margin-top:3rem;">
       <a class="hds-button hds-button--primary"
@@ -3086,6 +3098,46 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
     </div>
   </div>
 </section>
+<style id="partners-marquee-style">
+#main-content > .partners-section > .partners-wrap {width:min(1320px,100%);min-width:0}
+#partner-list {display:block!important;width:100%!important;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;margin-top:2rem;gap:0!important}
+#partner-list .partners-marquee-belt {display:flex;width:max-content;align-items:stretch}
+#partner-list .partners-marquee-track {display:flex;flex:none;align-items:flex-start;gap:clamp(20px,3vw,42px);padding-right:clamp(20px,3vw,42px)}
+#partner-list.partners-marquee-ready .partners-marquee-belt {animation:partners-roll-right 94s linear infinite}
+@keyframes partners-roll-right {from{transform:translateX(-50%)}to{transform:translateX(0)}}
+#partner-list:hover .partners-marquee-belt,#partner-list.partners-marquee-paused .partners-marquee-belt {animation-play-state:paused}
+#partner-list:focus-within .partners-marquee-belt {animation:none;transform:none}
+#partner-list .partner-box {position:static;display:flex;flex:0 0 clamp(224px,26vw,310px);width:clamp(224px,26vw,310px);min-width:0;align-items:flex-start;justify-content:flex-start;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;text-align:left}
+#partner-list .partner-feature-media {width:100%!important;min-width:0;margin:0 0 12px!important;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#partner-list .partner-feature-image {height:clamp(120px,16vw,170px)!important;width:100%!important;object-fit:contain!important;object-position:center!important;border-radius:0!important;box-shadow:none!important}
+#partner-list .partner-feature-badge {position:static!important;width:100%!important;height:44px!important;display:flex!important;justify-content:flex-start!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+#partner-list .partner-feature-badge img {height:44px!important;width:auto!important;max-width:100%!important;object-fit:contain!important}
+#partner-list .partner-description {font-size:.88rem;line-height:1.5;margin:0 0 10px}
+#partner-list .partner-link {display:inline!important;background:transparent!important;color:#182034!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;padding:0!important;text-decoration:underline!important;text-underline-offset:3px}
+#partner-list .partner-link:hover,#partner-list .partner-link:focus-visible {color:#533afd!important;background:transparent!important}
+.partners-marquee-pause {color:#213142;background:transparent;border:0;text-decoration:underline;font-size:.8rem;cursor:pointer;margin-top:.8rem}
+@media(prefers-reduced-motion:reduce){#partner-list.partners-marquee-ready .partners-marquee-belt{animation:none;transform:none}#partner-list .partners-marquee-track[aria-hidden="true"],.partners-marquee-pause{display:none}}
+</style>
+<script id="partners-marquee-script">
+(() => {
+  const viewport = document.querySelector('#partner-list');
+  const belt = viewport?.querySelector('.partners-marquee-belt');
+  const original = belt?.querySelector('.partners-marquee-track');
+  const pause = document.querySelector('.partners-marquee-pause');
+  if (!viewport || !belt || !original || !pause) return;
+  const clone = original.cloneNode(true);
+  clone.setAttribute('aria-hidden','true');
+  clone.querySelectorAll('a, button, [tabindex]').forEach(el => el.tabIndex = -1);
+  belt.append(clone);
+  viewport.classList.add('partners-marquee-ready');
+  pause.addEventListener('click', () => {
+    const stopped = pause.getAttribute('aria-pressed') !== 'true';
+    pause.setAttribute('aria-pressed', String(stopped));
+    pause.textContent = stopped ? 'Resume scrolling' : 'Pause scrolling';
+    viewport.classList.toggle('partners-marquee-paused', stopped);
+  });
+})();
+</script>
       <aside class="or-ad-wrapper" data-openrockets-ad aria-label="Advertisement" hidden></aside>
 
 <style>
@@ -3337,15 +3389,7 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
 </section>
 
 
-<section class="community-forum-section" id="teen-nonprofit-forum" aria-labelledby="teen-nonprofit-forum-heading">
-  <div class="community-forum-wrap">
-    <img class="community-forum-logo" src="v/899354793843].png" alt="OpenRockets Forum" width="170" loading="lazy" decoding="async">
-    <h2 class="community-forum-heading" id="teen-nonprofit-forum-heading">What's happening in teen nonprofits?</h2>
-    <div class="community-forum-preview">
-      <iframe class="community-forum-frame" src="https://forum.openrockets.com/" title="OpenRockets community forum" loading="lazy" scrolling="yes"></iframe>
-    </div>
-  </div>
-</section>
+
 <!-- OR-NATIVE-X-GRID:8 -->
 <section class="or-native-x-placement" aria-label="X posts">
   <div class="or-native-x-grid" data-or-x-grid="8"></div>

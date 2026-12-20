@@ -742,6 +742,7 @@ body:has(#maple-live-section) #main-content > #license-family-section {
   background-size: clamp(28rem, 66vw, 72rem) auto !important;
   background-position: right center !important;
 }
+body:has(#maple-live-section) #main-content > .anthropic-section:not(.anthropic-section ~ .anthropic-section),
 body:has(#maple-live-section) #main-content > #network-security-section,
 body:has(#maple-live-section) #main-content > #openrockets-donates {
   background-color: #fff6ed !important;
@@ -769,6 +770,7 @@ body:has(#maple-live-section) #main-content > #network-security-section,
 body:has(#maple-live-section) #main-content > #openrockets-donates,
 body:has(#maple-live-section) #main-content > #maple-live-section,
 body:has(#maple-live-section) #main-content > #licenseu18-petition,
+body:has(#maple-live-section) #main-content > .anthropic-section:not(.anthropic-section ~ .anthropic-section),
 body:has(#maple-live-section) #main-content > .zp-section {
     background-size: cover !important;
   }

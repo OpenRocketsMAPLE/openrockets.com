@@ -1080,3 +1080,12 @@ body:has(#maple-live-section) [data-homepage-about-card]{background:#fffbf4!impo
 /* Centre the media title over the logo strip on every screen. */
 body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] .or-section-header{width:100%!important;max-width:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;}
 body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] .or-section-header h2,body:has(#maple-live-section) #as-seen-on-section[data-or-media-logos] .or-section-header p{text-align:center!important;}
+
+/* Soft, shallow transitions between differently coloured homepage surfaces. */
+body:has(#maple-live-section) #main-content > .or-section-wave{display:block!important;position:relative;box-sizing:border-box;width:100%;height:clamp(19px,2.15vw,34px);min-height:0;max-width:none;margin:0!important;padding:0!important;overflow:hidden;pointer-events:none;line-height:0;background:linear-gradient(to bottom,var(--or-wave-from) 0%,var(--or-wave-to) 100%);}
+#main-content > .or-section-wave svg{display:block;width:100%;height:100%;overflow:hidden;}
+#main-content > .or-section-wave.or-wave-mirrored svg{transform:scaleX(-1);}
+#main-content > .or-section-wave .or-section-wave-soft{fill:var(--or-wave-from);opacity:.32;}
+#main-content > .or-section-wave .or-section-wave-top{fill:var(--or-wave-from);opacity:.93;}
+body:has(#maple-live-section) #main-content > .or-wave-before{margin-top:0!important;}
+body:has(#maple-live-section) #main-content > .or-wave-after{margin-bottom:0!important;}

@@ -63,7 +63,7 @@
   <link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/d829866f0dc0cad9.css">
   <link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/7fe9607f2fcd2964.css">
   <link rel="stylesheet" href="https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/5e8a245fcb880dab.css">
-  <link rel="stylesheet" href="styles/overrides.css?v=homepage-20261220d">
+  <link rel="stylesheet" href="styles/overrides.css?v=homepage-20261220e">
 <!-- The exact image that will appear when shared -->
 <!-- Recommended matching tags for context -->
 
@@ -4034,6 +4034,63 @@ Handling 2.9M daily requests and over 115TB of traffic while blocking 300,000+ a
 
 
       </main>
+<script id="or-homepage-section-waves">(() => {
+  const main=document.getElementById('main-content');
+  if(!main||!main.querySelector('#maple-live-section'))return;
+  const selector='section, #or-homepage-groups-intro, #as-seen-on-section, .or-ad-mount, aside[data-openrockets-ad]';
+  const current=new Map(),observed=new Set();
+  const neutral=getComputedStyle(main).backgroundColor;
+  const transparent=c=>!c||c==='transparent'||/^rgba\([^)]*,\s*0(?:\.0+)?\)$/.test(c);
+  let frame=0;
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+  const ro=new ResizeObserver(schedule);
+  const isSurface=el=>!el.matches('.or-ad-mount,aside[data-openrockets-ad],.home-banner');
+  const makeWave=()=>{
+    const div=document.createElement('div');div.className='or-section-wave';div.setAttribute('aria-hidden','true');
+    div.innerHTML='<svg viewBox="0 0 1440 56" preserveAspectRatio="none" focusable="false" aria-hidden="true"><path class="or-section-wave-soft" d="M0 0H1440V31C1280 55 1160 9 990 25S700 56 535 34 235 4 0 43Z"/><path class="or-section-wave-top" d="M0 0H1440V18C1280 42 1160 -4 990 12S700 43 535 21 235 -9 0 30Z"/></svg>';
+    return div;
+  };
+  function update(){
+    frame=0;
+    const candidates=Array.from(main.children).filter(el=>el.matches(selector)&&!el.classList.contains('or-section-wave'));
+    for(const el of observed){if(!candidates.includes(el)){ro.unobserve(el);observed.delete(el)}}
+    for(const el of candidates){if(!observed.has(el)){ro.observe(el);observed.add(el)}}
+    const visible=candidates.filter(el=>!el.hidden&&getComputedStyle(el).display!=='none'&&el.getBoundingClientRect().height>1).map(el=>{
+      const color=getComputedStyle(el).backgroundColor;
+      return {el,color:transparent(color)?neutral:color,surface:isSurface(el)&&!transparent(color)};
+    });
+    const desired=new Map(),before=new Set(),after=new Set();
+    for(let i=1;i<visible.length;i++){
+      const a=visible[i-1],b=visible[i];
+      if(a.color===b.color||(!a.surface&&!b.surface))continue;
+      desired.set(b.el,{prev:a.el,from:a.color,to:b.color,flip:i%2===0});
+      if(a.surface)after.add(a.el);
+      if(b.surface)before.add(b.el);
+    }
+    for(const [next,record] of current){if(!desired.has(next)){record.node.remove();current.delete(next)}}
+    for(const [next,appearance] of desired){
+      let record=current.get(next);
+      if(!record){record={node:makeWave()};current.set(next,record)}
+      const node=record.node;
+      if(node.nextElementSibling!==next)main.insertBefore(node,next);
+      if(record.from!==appearance.from)node.style.setProperty('--or-wave-from',appearance.from);
+      if(record.to!==appearance.to)node.style.setProperty('--or-wave-to',appearance.to);
+      node.classList.toggle('or-wave-mirrored',appearance.flip);
+      Object.assign(record,appearance);
+    }
+    for(const el of candidates) {
+      el.classList.toggle('or-wave-before',before.has(el));
+      el.classList.toggle('or-wave-after',after.has(el));
+    }
+  }
+  new MutationObserver(records=>{
+    if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>!(n instanceof Element)||!n.classList.contains('or-section-wave'))))schedule();
+  }).observe(main,{childList:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('load',schedule,{once:true});
+  schedule();
+})();</script>
+
 
 
     

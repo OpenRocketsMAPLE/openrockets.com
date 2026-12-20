@@ -795,3 +795,40 @@ body:has(#maple-live-section) #main-content > .zp-section::before {
   opacity: .08 !important;
 }
 }
+
+/* Homepage editorial treatments: only named content sections, not sponsors. */
+body:has(#maple-live-section) #main-content > .anthropic-section ~ .anthropic-section {
+  background-color: #fff0b6 !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%20660%22%3E%3Ccircle%20cx%3D%221230%22%20cy%3D%2220%22%20r%3D%22310%22%20fill%3D%22%23ee7b36%22%2F%3E%3Ccircle%20cx%3D%221230%22%20cy%3D%2220%22%20r%3D%22208%22%20fill%3D%22%23fff0b6%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22660%22%20r%3D%22225%22%20fill%3D%22%23f6b52b%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22660%22%20r%3D%22110%22%20fill%3D%22%23fff0b6%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+}
+body:has(#maple-live-section) #main-content > .partners-section {
+  background-color: #f1e8ff !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%20660%22%3E%3Cpath%20d%3D%22M0%200H320V106C320%20252%20186%20369%2040%20369H0Z%22%20fill%3D%22%23b386ec%22%2F%3E%3Cpath%20d%3D%22M0%200H175V106C175%20172%20100%20226%2034%20226H0Z%22%20fill%3D%22%236d36ce%22%2F%3E%3Cpath%20d%3D%22M1400%20660H1070V534C1070%20390%201200%20278%201346%20278H1400Z%22%20fill%3D%22%23b386ec%22%2F%3E%3Cpath%20d%3D%22M1400%20660H1228V537C1228%20471%201288%20424%201356%20424H1400Z%22%20fill%3D%22%236d36ce%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+}
+body:has(#maple-live-section) #main-content > .or-section:has(img[alt='OpenRockets Team']) {
+  background-color: #deeffe !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%20660%22%3E%3Cpath%20d%3D%22M0%20660V280H120V400H240V530H360V660Z%22%20fill%3D%22%237ab9f5%22%2F%3E%3Cpath%20d%3D%22M0%20660V474H118V562H218V660Z%22%20fill%3D%22%232866c9%22%2F%3E%3Cpath%20d%3D%22M1400%200H1085V120H1205V240H1400Z%22%20fill%3D%22%237ab9f5%22%2F%3E%3Cpath%20d%3D%22M1400%200H1220V115H1400Z%22%20fill%3D%22%232866c9%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+}
+body:has(#maple-live-section) #main-content > .zp-section {
+  background-color: #edf9ee !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%20660%22%3E%3Cpath%20d%3D%22M0%20660C0%20320%20180%20140%20460%200C450%20352%20270%20515%200%20660Z%22%20fill%3D%22%23b9e2c4%22%2F%3E%3Cpath%20d%3D%22M1400%20660C1130%20666%201060%20430%201080%20243C1280%20302%201400%20444%201400%20660Z%22%20fill%3D%22%23b9e2c4%22%2F%3E%3Cpath%20d%3D%22M1400%20660C1310%20568%201245%20520%201080%20243C1300%20321%201400%20444%201400%20660Z%22%20fill%3D%22%23268b5a%22%20opacity%3D%22.25%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+}
+body:has(#maple-live-section) #main-content > .zp-section .zp-hero-img {
+  mix-blend-mode: multiply;
+  background-color: transparent !important;
+}
+body:has(#maple-live-section) #main-content > .zp-section .zp-container {
+  z-index: auto !important;
+}

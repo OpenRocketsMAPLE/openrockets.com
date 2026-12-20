@@ -895,3 +895,29 @@ body:has(#maple-live-section) #main-content > #license-family-section,
 body:has(#maple-live-section) #main-content > #teen-nonprofit-forum,
 body:has(#maple-live-section) #main-content > #merch{background-size:100% 100%!important;}
 }
+
+/* Only move first-party nonprofit ads into these two eligible wide content rails. */
+@media (min-width: 1600px) {
+  body:has(#maple-live-section) #main-content > .or-home-ad-rail-target {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1148px) minmax(0, 1fr);
+    align-items: center;
+  }
+  body:has(#maple-live-section) #main-content > .or-home-ad-rail-target > .or-native-x-grid,
+  body:has(#maple-live-section) #main-content > .or-home-ad-rail-target > .partners-wrap {
+    grid-column: 2;
+    grid-row: 1;
+    width: min(100%, 1120px);
+    margin-inline: auto;
+    min-width: 0;
+  }
+  body:has(#maple-live-section) #main-content > .or-home-ad-rail-target > .or-native-x-more-shell { grid-column: 2; grid-row: 2; }
+  body:has(#maple-live-section) #main-content > .or-home-ad-rail-target > .or-ad-wrapper[data-openrockets-ad] {
+    grid-column: 3;
+    grid-row: 1;
+    width: min(220px,100%);
+    margin: 16px auto;
+    padding-inline: 12px;
+    min-width: 0;
+  }
+}

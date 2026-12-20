@@ -832,3 +832,39 @@ body:has(#maple-live-section) #main-content > .zp-section .zp-hero-img {
 body:has(#maple-live-section) #main-content > .zp-section .zp-container {
   z-index: auto !important;
 }
+
+/* Three post cards across on desktop; preserve the existing phone layout. */
+@media (min-width: 1024px) {
+  body:has(#maple-live-section) #main-content .or-native-x-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+    columns: auto;
+  }
+  body:has(#maple-live-section) #main-content .or-native-x-grid > .or-native-x-slot {
+    max-width: none;
+    margin: 0;
+    min-width: 0;
+  }
+}
+@media (max-width: 760px) {
+  body:has(#maple-live-section) #main-content .or-native-x-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+    columns: auto;
+  }
+  body:has(#maple-live-section) #main-content .or-native-x-grid > .or-native-x-slot {
+    max-width: none;
+    margin: 0;
+    min-width: 0;
+  }
+  body:has(#maple-live-section) #main-content .or-native-x-grid .or-x-card {
+    zoom: .68;
+  }
+}
+@media (max-width: 360px) {
+  body:has(#maple-live-section) #main-content .or-native-x-grid .or-x-card { zoom: .62; }
+}

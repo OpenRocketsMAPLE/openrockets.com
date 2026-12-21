@@ -1,11 +1,232 @@
 {
-  "fetchedAt": "2026-12-21T02:41:39.268Z",
+  "fetchedAt": "2026-12-21T09:43:35.241Z",
   "source": "@maplelicense",
   "provider": "elfsight",
   "filter": "original-and-quote-posts-only",
   "widgetId": "739491f1-b20f-438a-837a-73fb487ee5f2",
-  "count": 36,
+  "count": 41,
   "posts": [
+    {
+      "vendorId": "2133489024673390939",
+      "type": "post",
+      "link": "https://www.x.com/maplelicense/status/2133489024673390939",
+      "publishedAt": "2026-12-17T09:06:36+00:00",
+      "author": {
+        "username": "maplelicense",
+        "url": null,
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
+      },
+      "media": [],
+      "comments": [],
+      "caption": "By now, minors' intellectual property has been reduced to little more than a pile of AI training data for mega corps like @Meta. \n\nThey never do this to their general adult user base because they know minors have zero legal capacity to act on what they create themselves.",
+      "commentsCount": null,
+      "likesCount": 1,
+      "shareCount": null,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 0,
+        "repostCount": 0,
+        "viewCount": 27,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": null
+      },
+      "isPinned": null,
+      "isPinnedManually": false,
+      "pinnedAt": null
+    },
+    {
+      "vendorId": "2132460886141133101",
+      "type": "quote",
+      "link": "https://www.x.com/maplelicense/status/2132460886141133101",
+      "publishedAt": "2026-12-14T13:01:09+00:00",
+      "author": {
+        "username": "maplelicense",
+        "url": null,
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
+      },
+      "media": [],
+      "comments": [],
+      "caption": "We 💙 LeafCloud!",
+      "commentsCount": null,
+      "likesCount": 0,
+      "shareCount": null,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 0,
+        "repostCount": 0,
+        "viewCount": 13,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": {
+          "vendorId": "2132450675355496448",
+          "type": "common",
+          "link": "https://www.x.com/openrockets/status/2132450675355496448",
+          "publishedAt": "2026-12-14T12:20:34+00:00",
+          "author": {
+            "username": "openrockets",
+            "url": null,
+            "profilePictureUrl": "https://pbs.twimg.com/profile_images/2130929245417541633/DZhQzjwV_normal.jpg",
+            "isVerifiedProfile": false,
+            "name": "OpenRockets.com",
+            "biography": "OpenRockets is the world's only organization dedicated to minors' intellectual property. Join us: https://t.co/ebbI7qPIpl",
+            "postsCount": 80,
+            "followersCount": 4,
+            "followingCount": 13
+          },
+          "media": [],
+          "comments": [],
+          "caption": "Thank you Nik, Guy, and everyone at LeafCloud for backing us with cloud credits! 🖤\n\nWe recommend @Nerdalize 100% for highly demanding Cloud and AI workloads. It means so much to have you behind us as we work toward a future where minors’ intellectual property is never a footnote",
+          "commentsCount": null,
+          "likesCount": 0,
+          "shareCount": null,
+          "extra": {
+            "platform": "twitter",
+            "replyCount": 0,
+            "repostCount": 0,
+            "viewCount": 20,
+            "repost": null,
+            "inReplyTo": null,
+            "quoted": null
+          },
+          "isPinned": null,
+          "isPinnedManually": false,
+          "pinnedAt": null
+        }
+      },
+      "isPinned": null,
+      "isPinnedManually": false,
+      "pinnedAt": null
+    },
+    {
+      "vendorId": "2132446909134786886",
+      "type": "post",
+      "link": "https://www.x.com/maplelicense/status/2132446909134786886",
+      "publishedAt": "2026-12-14T12:05:36+00:00",
+      "author": {
+        "username": "maplelicense",
+        "url": null,
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
+      },
+      "media": [
+        {
+          "type": "image",
+          "thumbnail": null,
+          "standard": {
+            "url": "https://pbs.twimg.com/media/HZf5JBmbwAEHjoI.jpg",
+            "width": null,
+            "height": null
+          },
+          "original": null,
+          "id": "2132446882026995713"
+        }
+      ],
+      "comments": [],
+      "caption": "Thank you, again, Leafcloud. ❤️🇳🇱\n\nThe Amsterdam-based tech company is sponsoring the cloud infrastructure behind @OpenRockets through May 1, 2027. \n\nFor a volunteer team that’s had to watch our services go offline, this means so much! Thank you, Guy, Nik and everyone @Nerdalize! https://t.co/yhodFQHdCU",
+      "commentsCount": null,
+      "likesCount": 1,
+      "shareCount": null,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 0,
+        "repostCount": 1,
+        "viewCount": 80,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": null
+      },
+      "isPinned": null,
+      "isPinnedManually": false,
+      "pinnedAt": null
+    },
+    {
+      "vendorId": "2131716119174283756",
+      "type": "post",
+      "link": "https://www.x.com/maplelicense/status/2131716119174283756",
+      "publishedAt": "2026-12-12T11:41:42+00:00",
+      "author": {
+        "username": "maplelicense",
+        "url": null,
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
+      },
+      "media": [],
+      "comments": [],
+      "caption": "https://t.co/Dj24L2LViH",
+      "commentsCount": null,
+      "likesCount": 1,
+      "shareCount": null,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 0,
+        "repostCount": 1,
+        "viewCount": 16,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": null
+      },
+      "isPinned": null,
+      "isPinnedManually": false,
+      "pinnedAt": null
+    },
+    {
+      "vendorId": "2131597274467938413",
+      "type": "post",
+      "link": "https://www.x.com/maplelicense/status/2131597274467938413",
+      "publishedAt": "2026-12-12T03:49:28+00:00",
+      "author": {
+        "username": "maplelicense",
+        "url": null,
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
+      },
+      "media": [],
+      "comments": [],
+      "caption": "I mean… we can try..!",
+      "commentsCount": null,
+      "likesCount": 1,
+      "shareCount": null,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 0,
+        "repostCount": 1,
+        "viewCount": 14,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": null
+      },
+      "isPinned": null,
+      "isPinnedManually": false,
+      "pinnedAt": null
+    },
     {
       "vendorId": "2123890252083593440",
       "type": "post",
@@ -2015,10 +2236,10 @@
         "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
         "isVerifiedProfile": false,
         "name": "MAPLE OpenSource License for Minors",
-        "biography": "We are creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By @OpenRockets",
-        "postsCount": 113,
-        "followersCount": 17,
-        "followingCount": 133
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
       },
       "media": [
         {
@@ -2036,13 +2257,13 @@
       "comments": [],
       "caption": "There are about 1.3 billion global children who have zero internet connection in their lives. This is in the age of supercomputing, Starlink, and #AGI. The best way to solve these problems is to ensure that the friction of invention is very low—the birth of IP #freedom is MAPLE. https://t.co/eojKp67ZxB",
       "commentsCount": null,
-      "likesCount": 6,
+      "likesCount": 7,
       "shareCount": null,
       "extra": {
         "platform": "twitter",
         "replyCount": 1,
-        "repostCount": 5,
-        "viewCount": 424,
+        "repostCount": 6,
+        "viewCount": 601,
         "repost": null,
         "inReplyTo": null,
         "quoted": null

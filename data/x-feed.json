@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-23T01:40:08.592Z",
+  "fetchedAt": "2026-12-23T07:52:36.681Z",
   "source": "@maplelicense",
   "provider": "elfsight",
   "filter": "original-and-quote-posts-only",
   "widgetId": "739491f1-b20f-438a-837a-73fb487ee5f2",
-  "count": 41,
+  "count": 48,
   "posts": [
     {
       "vendorId": "2133489024673390939",
@@ -32,7 +32,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 0,
-        "viewCount": 27,
+        "viewCount": 36,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -67,7 +67,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 0,
-        "viewCount": 13,
+        "viewCount": 19,
         "repost": null,
         "inReplyTo": null,
         "quoted": {
@@ -96,7 +96,7 @@
             "platform": "twitter",
             "replyCount": 0,
             "repostCount": 0,
-            "viewCount": 20,
+            "viewCount": 28,
             "repost": null,
             "inReplyTo": null,
             "quoted": null
@@ -148,7 +148,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 1,
-        "viewCount": 80,
+        "viewCount": 87,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -219,6 +219,434 @@
         "replyCount": 0,
         "repostCount": 1,
         "viewCount": 14,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": null
+      },
+      "isPinned": null,
+      "isPinnedManually": false,
+      "pinnedAt": null
+    },
+    {
+      "vendorId": "2130928795674898689",
+      "type": "quote",
+      "link": "https://www.x.com/maplelicense/status/2130928795674898689",
+      "publishedAt": "2026-12-10T07:33:10+00:00",
+      "author": {
+        "username": "maplelicense",
+        "url": null,
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
+      },
+      "media": [],
+      "comments": [],
+      "caption": "Our society loves underdog stories. We celebrate a teenager who releases a game that becomes popular around the world. What about the millions of young people who are building games, writing libraries and experimenting with ideas that simply get buried?",
+      "commentsCount": null,
+      "likesCount": 0,
+      "shareCount": null,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 0,
+        "repostCount": 1,
+        "viewCount": 32,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": {
+          "vendorId": "2120444739183169856",
+          "type": "common",
+          "link": "https://www.x.com/maplelicense/status/2120444739183169856",
+          "publishedAt": "2026-11-11T09:13:16+00:00",
+          "author": {
+            "username": "maplelicense",
+            "url": null,
+            "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+            "isVerifiedProfile": false,
+            "name": "MAPLE OpenSource License for Minors",
+            "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+            "postsCount": 292,
+            "followersCount": 22,
+            "followingCount": 175
+          },
+          "media": [
+            {
+              "type": "image",
+              "thumbnail": null,
+              "standard": {
+                "url": "https://pbs.twimg.com/media/HW1VNjJaIAAOBOF.jpg",
+                "width": null,
+                "height": null
+              },
+              "original": null,
+              "id": "2120444690822733824"
+            },
+            {
+              "type": "image",
+              "thumbnail": null,
+              "standard": {
+                "url": "https://pbs.twimg.com/media/HW1VPoIbQAAQ_Ce.png",
+                "width": null,
+                "height": null
+              },
+              "original": null,
+              "id": "2120444726520528896"
+            }
+          ],
+          "comments": [],
+          "caption": "That's the whole point of OpenRockets MAPLE.🍁\n\nWe are distributing our first few sets of OpenRockets MAPLE Cards to talented teenagers we meet in public places!!  Building the infrastructure to protect and secure the intellectual property of minors!\nhttps://t.co/2xO3zkiteW https://t.co/eDEFgbgrtf",
+          "commentsCount": null,
+          "likesCount": 1,
+          "shareCount": null,
+          "extra": {
+            "platform": "twitter",
+            "replyCount": 0,
+            "repostCount": 1,
+            "viewCount": 183,
+            "repost": null,
+            "inReplyTo": null,
+            "quoted": null
+          },
+          "isPinned": null,
+          "isPinnedManually": false,
+          "pinnedAt": null
+        }
+      },
+      "isPinned": null,
+      "isPinnedManually": false,
+      "pinnedAt": null
+    },
+    {
+      "vendorId": "2130928465482555652",
+      "type": "quote",
+      "link": "https://www.x.com/maplelicense/status/2130928465482555652",
+      "publishedAt": "2026-12-10T07:31:51+00:00",
+      "author": {
+        "username": "maplelicense",
+        "url": null,
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
+      },
+      "media": [],
+      "comments": [],
+      "caption": "If there is one idea I hope people remember about OpenRockets, it is this: to reduce poverty, we have to reduce the friction of invention. A young person should have a real opportunity to benefit from the useful things they create, regardless of where they were born.",
+      "commentsCount": null,
+      "likesCount": 0,
+      "shareCount": null,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 0,
+        "repostCount": 1,
+        "viewCount": 21,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": {
+          "vendorId": "2120705269336539602",
+          "type": "common",
+          "link": "https://www.x.com/maplelicense/status/2120705269336539602",
+          "publishedAt": "2026-11-12T02:28:31+00:00",
+          "author": {
+            "username": "maplelicense",
+            "url": null,
+            "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+            "isVerifiedProfile": false,
+            "name": "MAPLE OpenSource License for Minors",
+            "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+            "postsCount": 292,
+            "followersCount": 22,
+            "followingCount": 175
+          },
+          "media": [
+            {
+              "type": "image",
+              "thumbnail": null,
+              "standard": {
+                "url": "https://pbs.twimg.com/media/HW5B0Q1boAASRBu.png",
+                "width": null,
+                "height": null
+              },
+              "original": null,
+              "id": "2120704840666161152"
+            },
+            {
+              "type": "image",
+              "thumbnail": null,
+              "standard": {
+                "url": "https://pbs.twimg.com/media/HW5B4avbEAE3MPR.jpg",
+                "width": null,
+                "height": null
+              },
+              "original": null,
+              "id": "2120704912044789761"
+            },
+            {
+              "type": "image",
+              "thumbnail": null,
+              "standard": {
+                "url": "https://pbs.twimg.com/media/HW5CGoYa8AEkhhT.jpg",
+                "width": null,
+                "height": null
+              },
+              "original": null,
+              "id": "2120705156224577537"
+            }
+          ],
+          "comments": [],
+          "caption": "MAPLE NANO: Turning a Physical Card into a Digital Identity \n\nHow @OpenRockets can connect physical membership, NFC technology, software engineering, and digital identity through a single intelligent card. \n \nby Nesapriyan E (OpenRockets) \nhttps://t.co/naM6Wti0JQ\n#opensource @fsf https://t.co/PdcA24ui3a",
+          "commentsCount": null,
+          "likesCount": 0,
+          "shareCount": null,
+          "extra": {
+            "platform": "twitter",
+            "replyCount": 0,
+            "repostCount": 1,
+            "viewCount": 44,
+            "repost": null,
+            "inReplyTo": null,
+            "quoted": null
+          },
+          "isPinned": null,
+          "isPinnedManually": false,
+          "pinnedAt": null
+        }
+      },
+      "isPinned": null,
+      "isPinnedManually": false,
+      "pinnedAt": null
+    },
+    {
+      "vendorId": "2130654798232084868",
+      "type": "quote",
+      "link": "https://www.x.com/maplelicense/status/2130654798232084868",
+      "publishedAt": "2026-12-09T13:24:24+00:00",
+      "author": {
+        "username": "maplelicense",
+        "url": null,
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
+      },
+      "media": [],
+      "comments": [],
+      "caption": "Let's go!!!",
+      "commentsCount": null,
+      "likesCount": 2,
+      "shareCount": null,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 0,
+        "repostCount": 0,
+        "viewCount": 62,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": {
+          "vendorId": "2130453620261097562",
+          "type": "common",
+          "link": "https://www.x.com/DanielleFong/status/2130453620261097562",
+          "publishedAt": "2026-12-09T00:04:59+00:00",
+          "author": {
+            "username": "DanielleFong",
+            "url": null,
+            "profilePictureUrl": "https://pbs.twimg.com/profile_images/1757993684614922240/SjwWIKOZ_normal.jpg",
+            "isVerifiedProfile": true,
+            "name": "Danielle Fong 🔆",
+            "biography": "lightsaber powerplants\n\nDMs OPEN",
+            "postsCount": 327669,
+            "followersCount": 64425,
+            "followingCount": 13227
+          },
+          "media": [],
+          "comments": [],
+          "caption": "@maplelicense @lightcellenergy @katiefehren @axios thank you Maple!",
+          "commentsCount": null,
+          "likesCount": 1,
+          "shareCount": null,
+          "extra": {
+            "platform": "twitter",
+            "replyCount": 0,
+            "repostCount": 0,
+            "viewCount": 93,
+            "repost": null,
+            "inReplyTo": null,
+            "quoted": null
+          },
+          "isPinned": null,
+          "isPinnedManually": false,
+          "pinnedAt": null
+        }
+      },
+      "isPinned": null,
+      "isPinnedManually": false,
+      "pinnedAt": null
+    },
+    {
+      "vendorId": "2129880372217626711",
+      "type": "post",
+      "link": "https://www.x.com/maplelicense/status/2129880372217626711",
+      "publishedAt": "2026-12-07T10:07:06+00:00",
+      "author": {
+        "username": "maplelicense",
+        "url": null,
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
+      },
+      "media": [
+        {
+          "type": "image",
+          "thumbnail": null,
+          "standard": {
+            "url": "https://pbs.twimg.com/media/HY7aMJva4AEVL8V.jpg",
+            "width": null,
+            "height": null
+          },
+          "original": null,
+          "id": "2129879576100921345"
+        }
+      ],
+      "comments": [],
+      "caption": "Some of the most curious and ambitious game developers are still in high school.\n\nAt @OpenRockets, we're developing the Minor Authors' Public License for Expression (MAPLE) to protect intellectual property rights of young creators.\n\nWe are setting the gold standard.\n#ComingSoon https://t.co/bVvMnshFYi",
+      "commentsCount": null,
+      "likesCount": 3,
+      "shareCount": null,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 1,
+        "repostCount": 2,
+        "viewCount": 162,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": null
+      },
+      "isPinned": null,
+      "isPinnedManually": false,
+      "pinnedAt": null
+    },
+    {
+      "vendorId": "2129776034581201253",
+      "type": "post",
+      "link": "https://www.x.com/maplelicense/status/2129776034581201253",
+      "publishedAt": "2026-12-07T03:12:30+00:00",
+      "author": {
+        "username": "maplelicense",
+        "url": null,
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
+      },
+      "media": [],
+      "comments": [],
+      "caption": "https://t.co/7tXTSHvZru",
+      "commentsCount": null,
+      "likesCount": 0,
+      "shareCount": null,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 0,
+        "repostCount": 0,
+        "viewCount": 19,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": null
+      },
+      "isPinned": null,
+      "isPinnedManually": false,
+      "pinnedAt": null
+    },
+    {
+      "vendorId": "2129715264657019124",
+      "type": "post",
+      "link": "https://www.x.com/maplelicense/status/2129715264657019124",
+      "publishedAt": "2026-12-06T23:11:01+00:00",
+      "author": {
+        "username": "maplelicense",
+        "url": null,
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
+      },
+      "media": [],
+      "comments": [],
+      "caption": "We are here to change the world.",
+      "commentsCount": null,
+      "likesCount": 0,
+      "shareCount": null,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 0,
+        "repostCount": 1,
+        "viewCount": 17,
+        "repost": null,
+        "inReplyTo": null,
+        "quoted": null
+      },
+      "isPinned": null,
+      "isPinnedManually": false,
+      "pinnedAt": null
+    },
+    {
+      "vendorId": "2129560641619063072",
+      "type": "post",
+      "link": "https://www.x.com/maplelicense/status/2129560641619063072",
+      "publishedAt": "2026-12-06T12:56:36+00:00",
+      "author": {
+        "username": "maplelicense",
+        "url": null,
+        "profilePictureUrl": "https://pbs.twimg.com/profile_images/2099303881562005504/5RCiwy5o_normal.jpg",
+        "isVerifiedProfile": false,
+        "name": "MAPLE OpenSource License for Minors",
+        "biography": "We're creating the world's first SPDX-indexable open source software license dedicated to protecting the intellectual property of minors. By teens @OpenRockets!",
+        "postsCount": 292,
+        "followersCount": 22,
+        "followingCount": 175
+      },
+      "media": [
+        {
+          "type": "image",
+          "thumbnail": null,
+          "standard": {
+            "url": "https://pbs.twimg.com/media/HY2388lbwAA-17y.jpg",
+            "width": null,
+            "height": null
+          },
+          "original": null,
+          "id": "2129560456499281920"
+        }
+      ],
+      "comments": [],
+      "caption": "Wear what you create.\n\nWe're bringing OpenRockets MAPLE to T-shirts. A little piece of your intellectual history that you can carry with you.\n\nMade for the endlessly curious.\nhttps://t.co/rN8Icxwvq0 https://t.co/nVS7CaDTRT",
+      "commentsCount": null,
+      "likesCount": 3,
+      "shareCount": null,
+      "extra": {
+        "platform": "twitter",
+        "replyCount": 2,
+        "repostCount": 3,
+        "viewCount": 111,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -2263,7 +2691,7 @@
         "platform": "twitter",
         "replyCount": 1,
         "repostCount": 6,
-        "viewCount": 601,
+        "viewCount": 607,
         "repost": null,
         "inReplyTo": null,
         "quoted": null

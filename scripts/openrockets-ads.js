@@ -301,7 +301,7 @@
   // Homepage advertisements occupy measured free space only. Main content stays
   // in normal flow; the ad layer neither changes the section grid nor adds height.
   const homeMain = document.querySelector('body:has(#maple-live-section) #main-content');
-  const adaptiveSlots = homeMain ? slots.filter(slot => homeMain.contains(slot)) : [];
+  const adaptiveSlots = homeMain ? slots.filter(slot => homeMain.contains(slot) && !slot.hasAttribute('data-or-fixed-ad')) : [];
   const adaptiveSet = new Set(adaptiveSlots);
   let adaptiveLayer = null, layoutTimer = 0;
   const observed = new Set();

@@ -729,7 +729,7 @@
           width=Math.floor(Math.min(width,Math.min(maxImage,c.height-37)*ratio));
           if(width<minWidth || width/ratio<26)continue;
         }
-        if(width<minWidth||(promo&&width<150))continue;
+        if(width<minWidth||(promo&&!isExtra&&width<150))continue;
         const imageCap=Math.floor(Math.min(maxImage,c.height-37));
         const sizeKey=width+':'+imageCap;
         let height=measured.get(sizeKey);

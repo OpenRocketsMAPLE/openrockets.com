@@ -580,16 +580,26 @@
 #or-home-ad-layout-v3 .or-ad-fallback .or-ad-link{display:flex!important;}
 #or-home-ad-layout-v3 .or-ad-fallback .or-ad-image{max-height:min(54px,var(--or-adaptive-image-height,54px))!important;}
 
-/* Extra editorial cards in existing lower-page space. Keep the normal creative
-   and site layout unchanged; use a compact, readable treatment for these two. */
+/* Two optional editorial cards use a compact text-led format so even a
+   narrow genuine gap can display a real magazine story without new rows. */
 #or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-copy{
-  padding:8px;
+  grid-template-columns:1fr;
+  grid-template-areas:"brand" "article";
+  padding:7px;
   gap:5px;
 }
 #or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-title{
-  font-size:clamp(16px,8cqi,21px);
-  line-height:1.12;
+  font-size:clamp(14px,7cqi,20px);
+  line-height:1.13;
   -webkit-line-clamp:3;
 }
-#or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-logo{width:min(95px,100%);}
-#or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-more{padding:4px 8px;}
+#or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-logo,
+#or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-more{display:none;}
+#or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-label{
+  font:600 10px/1.15 Arial,sans-serif;
+}
+#or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-byline{
+  font-size:10px;line-height:1.1;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;
+}
+#or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-article{gap:4px;}

@@ -364,7 +364,7 @@
   // The homepage owns precisely one in-flow footer ad. Everything else is
   // measured against the rendered page and positioned in an isolated layer.
   // No content grid, section, tweet, or wave is moved or resized by an ad.
-  let adaptiveLayer = null, adaptiveSlots = [], layoutTimer = 0, layoutObserver, viewportTimer = 0;
+  let adaptiveLayer = null, adaptiveSlots = [], editorialSlots = [], layoutTimer = 0, layoutObserver, viewportTimer = 0;
   let lastViewport = '';
   const observed = new Set();
   const sideSections = '.or-native-x-placement,.hero-section-container,.anthropic-section,.section,#or-homepage-groups-intro,.blog-slider,#maple-live-section,#network-security-section,#openrockets-opensource-feature,#free-infrastructure-section,#impact-missions-section,#teen-nonprofit-forum,#openrockets-donates,#license-family-section,#licenseu18-petition,.partners-section,.or-section,.zp-section';
@@ -444,20 +444,27 @@
     }
     adaptiveLayer=document.createElement('div');
     adaptiveLayer.id='or-home-ad-layout-v3';
-    document.body.append(adaptiveLayer);
-    // Pool size is a ceiling, not a requirement to show eight ads.
-    adaptiveSlots=Array.from({length:14},(_,i)=>{
+    // The application shell is an isolated stacking context. Mount inside it
+    // so its sticky/fixed header and all higher layers stay ABOVE every ad.
+    // A body-level overlay could cover that header despite its own high z-index.
+    const appShell=homeMain.closest('#__next') || homeMain.parentElement || document.body;
+    appShell.append(adaptiveLayer);
+    // Fourteen normal slots plus at most two additional editorial placements.
+    // These are geometry-checked overlays only; they never reserve page space.
+    adaptiveSlots=Array.from({length:16},(_,i)=>{
       const slot=document.createElement('aside');
       slot.className='or-ad-wrapper or-ad-adaptive';
       slot.setAttribute('data-openrockets-ad','');
       slot.setAttribute('aria-label','Advertisement');
       slot.dataset.orAdaptivePlaced='false';
       slot.dataset.orAdIndex=String(i);
+      if(i>=14)slot.dataset.orEditorialExtra='true';
       slot.hidden=true;
       adaptiveLayer.append(slot);
       return slot;
     });
-    slots=[...adaptiveSlots,bottom];
+    editorialSlots=adaptiveSlots.filter(slot=>slot.dataset.orEditorialExtra==='true');
+    slots=[...adaptiveSlots.filter(slot=>!editorialSlots.includes(slot)),bottom];
     if (typeof ResizeObserver==='function') {
       layoutObserver=new ResizeObserver(scheduleAdaptive);
       observe(homeMain);
@@ -704,12 +711,17 @@
       const fallback=slot.querySelector('.or-ad-fallback');
       if(photo && (!photo.complete||!photo.naturalWidth) && !fallback)continue;
       if(!photo&&!promo)continue;
+      const isExtra=slot.dataset.orEditorialExtra==='true';
+      if(isExtra&&!promo)continue;
+      // Extra magazine cards use only lower-page gaps, not a newly created row.
+      const lowerPage=main.top+main.height*.52;
       let best=null;
       const measured=new Map();
       for(const c of sorted){
         // At most one ad per measured rail/section or tweet section; other
         // available space remains empty rather than crowding real content.
         const key=c.section+':'+c.kind;
+        if(isExtra&&c.top<lowerPage)continue;
         if((usedSections.get(key)||0)>=(c.kind==='tweet-gap'||c.kind==='free-gap'?2:1))continue;
         let width=Math.floor(Math.min(c.width,maxWidth));
         if(photo && photo.naturalWidth && !fallback){
@@ -731,7 +743,7 @@
         const left=Math.round(c.left+(c.width-width)/2),top=Math.ceil(c.top);
         const box=rect(left,top,left+width,top+height);
         if(!fits(box))continue;
-        const score=width*height+c.priority*7000-(top-main.top)*35;
+        const score=width*height+c.priority*7000+(isExtra?(top-main.top)*8:-(top-main.top)*35);
         if(!best||score>best.score)best={box,c,width,height,score,key};
       }
       if(!best){slot.dataset.orAdaptivePlaced='false';continue;}
@@ -917,7 +929,7 @@
     const backup=fallbackSponsors();
     const footer=slots.find(slot=>slot.dataset.orHomeBottom==='true');
     if(footer)fillSlot(footer,backup,0,'eager');
-    adaptiveSlots.forEach((slot,index)=>fillSlot(slot,backup,index%backup.length,'eager'));
+    adaptiveSlots.filter(slot=>!editorialSlots.includes(slot)).forEach((slot,index)=>fillSlot(slot,backup,index%backup.length,'eager'));
   }
 
   Promise.allSettled([loadAcceptedAds(), loadArticlePromos(), loadSponsorAds()]).then(([adResult, articleResult, sponsorResult]) => {
@@ -934,6 +946,16 @@
       slots.forEach((slot,index)=>{
         const start=promos.length?index%promos.length:index%pool.length;
         fillSlot(slot,pool,start,'eager');
+      });
+      // Use different published magazine stories from those already assigned
+      // to normal slots, and never substitute a sponsor into an editorial slot.
+      const normalUrls=new Set(pool.slice(0,slots.length).map(p=>p.linkUrl));
+      const scienceTopic=/astronom|telescope|interstellar|mathemat|riemann|physics|scientific|space|encryption|STEM|cognitive|computer|algorithm/i;
+      const extraArticles=articles.filter(article=>!normalUrls.has(article.linkUrl))
+        .sort((a,b)=>Number(scienceTopic.test(b.title))-Number(scienceTopic.test(a.title)));
+      editorialSlots.forEach((slot,index)=>{
+        const choices=extraArticles.filter((_,i)=>i%editorialSlots.length===index);
+        if(choices.length)fillSlot(slot,choices,0,'eager');
       });
     }else if (promos.length) slots.forEach((slot, index) => fillSlot(slot, promos, index));
     if (!homeMain && ads.length && document.getElementById('homepage-advertisement')) setupVignette(ads);

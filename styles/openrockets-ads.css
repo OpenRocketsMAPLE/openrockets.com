@@ -428,7 +428,8 @@
   left:0;
   width:100%;
   height:0;
-  z-index:2;
+  z-index:0 !important;
+  isolation:isolate;
   pointer-events:none;
   overflow:visible;
 }
@@ -578,3 +579,17 @@
 .or-ad-fallback-copy{font:500 11px/1.25 Arial,sans-serif;overflow-wrap:anywhere;}
 #or-home-ad-layout-v3 .or-ad-fallback .or-ad-link{display:flex!important;}
 #or-home-ad-layout-v3 .or-ad-fallback .or-ad-image{max-height:min(54px,var(--or-adaptive-image-height,54px))!important;}
+
+/* Extra editorial cards in existing lower-page space. Keep the normal creative
+   and site layout unchanged; use a compact, readable treatment for these two. */
+#or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-copy{
+  padding:8px;
+  gap:5px;
+}
+#or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-title{
+  font-size:clamp(16px,8cqi,21px);
+  line-height:1.12;
+  -webkit-line-clamp:3;
+}
+#or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-logo{width:min(95px,100%);}
+#or-home-ad-layout-v3 [data-or-editorial-extra="true"] .or-promo-more{padding:4px 8px;}

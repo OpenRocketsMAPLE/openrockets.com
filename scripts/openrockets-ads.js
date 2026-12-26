@@ -8,6 +8,7 @@
   const WHY_LINK = 'https://zeroprofit.org/ads';
   let slots = Array.from(document.querySelectorAll('[data-openrockets-ad]'));
   const homeMain = /^\/(?:index\.html)?$/.test(location.pathname) && document.querySelector('#main-content:has(#maple-live-section)');
+  const alignedRoute = document.body.dataset.orAlignedAds === 'true' && !!document.querySelector('.or-aligned-ad-row');
   if (!slots.length && !homeMain) return;
 
   let dropdownSequence = 0;
@@ -24,7 +25,7 @@
 
   // Route only homepage advertising links through our static checked exit page.
   function adLink(destination) {
-    if (!homeMain) return destination;
+    if (!homeMain && !alignedRoute) return destination;
     const url = new URL('/link/', 'https://openrockets.com');
     url.searchParams.set('url', destination);
     return url.href;
@@ -92,7 +93,7 @@
     }
 
     const badge = createAdBadge(false, currentAd.type === 'sponsor');
-    if (homeMain) container.append(adLabel(badge));
+    if (homeMain || alignedRoute) container.append(adLabel(badge));
     container.append(link, badge);
     return container;
   }
@@ -356,7 +357,7 @@
     const frame = document.createElement('div');
     frame.className = 'or-promo-frame';
     const badge = createAdBadge(true);
-    if (homeMain) frame.append(adLabel(badge));
+    if (homeMain || alignedRoute) frame.append(adLabel(badge));
     frame.append(card, badge);
     return frame;
   }
@@ -932,11 +933,61 @@
     adaptiveSlots.filter(slot=>!editorialSlots.includes(slot)).forEach((slot,index)=>fillSlot(slot,backup,index%backup.length,'eager'));
   }
 
-  Promise.allSettled([loadAcceptedAds(), loadArticlePromos(), loadSponsorAds()]).then(([adResult, articleResult, sponsorResult]) => {
+  // The three aligned route cards are wide banners. Preview only a bounded
+  // set of approved creatives, and avoid portrait/tiny artwork that cannot
+  // be read within the agreed 260px height cap. Never crop or stretch it.
+  async function fillAlignedRoute(ads, articles) {
+    const brand = ad => {
+      try { return new URL(ad.linkUrl).hostname.replace(/^www\./, ''); }
+      catch { return ad.linkUrl; }
+    };
+    const candidates = await Promise.all(ads.slice(0,24).map(ad => new Promise(resolve => {
+      const img = new Image();
+      img.referrerPolicy = 'no-referrer';
+      let done = false;
+      const finish = ok => {
+        if(done)return;
+        done = true;
+        clearTimeout(timer);
+        const ratio=img.naturalWidth/Math.max(1,img.naturalHeight);
+        resolve(ok && img.naturalWidth>=320 && ratio>=1.15 ? {ad,ratio} : null);
+      };
+      const timer=setTimeout(()=>finish(false),3000);
+      img.onload=()=>finish(true);
+      img.onerror=()=>finish(false);
+      img.src=ad.imageUrl;
+      if(img.complete)finish(img.naturalWidth>0);
+    })));
+    const usable=candidates.filter(Boolean)
+      .sort((a,b)=>Math.abs(Math.log(a.ratio/1.65))-Math.abs(Math.log(b.ratio/1.65)))
+      .map(x=>x.ad);
+    const inventory=[...usable,...fallbackSponsors()];
+    const distinct=[], brands=new Set();
+    for(const ad of inventory){
+      const key=brand(ad);
+      if(brands.has(key))continue;
+      brands.add(key);
+      distinct.push(ad);
+    }
+    const left=distinct[0], right=distinct[1];
+    const choicesFor=(first,other)=>first?[first,...inventory.filter(ad=>ad.imageUrl!==first.imageUrl&&brand(ad)!==brand(other||{}))]:inventory;
+    if(slots[0]&&left)fillSlot(slots[0],choicesFor(left,right),0,'eager');
+    if(slots[1]){
+      if(articles.length)fillSlot(slots[1],articles,0,'eager');
+      else if(distinct[2])fillSlot(slots[1],choicesFor(distinct[2],left),0,'eager');
+    }
+    if(slots[2]&&right)fillSlot(slots[2],choicesFor(right,left),0,'eager');
+  }
+
+  Promise.allSettled([loadAcceptedAds(), loadArticlePromos(), loadSponsorAds()]).then(async ([adResult, articleResult, sponsorResult]) => {
     const ads = [...(sponsorResult.status === 'fulfilled' ? sponsorResult.value : []), ...(adResult.status === 'fulfilled' ? adResult.value : [])];
     const articles = articleResult.status === 'fulfilled' ? articleResult.value : [];
     for (const result of [adResult, articleResult, sponsorResult]) {
       if (result.status === 'rejected') console.warn('[OpenRockets Ads]', result.reason);
+    }
+    if(alignedRoute){
+      await fillAlignedRoute(ads,articles);
+      return;
     }
     const promos = mixPromos(ads, articles);
     if(homeMain){

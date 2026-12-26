@@ -45,7 +45,10 @@
   const addLabel = slot => {
     const content = slot.querySelector('.or-ad-container,.or-promo-frame');
     const toggle = content?.querySelector('.or-ad-badge-toggle');
-    if (!content || !toggle || content.querySelector('.or-home-ad-label')) return;
+    if (!content || !toggle) return;
+    const image=content.querySelector('.or-ad-image,.or-promo-thumbnail');
+    if(image)image.loading='eager';
+    if(content.querySelector('.or-home-ad-label')) return;
     const label = document.createElement('button');
     label.type = 'button';
     label.className = 'or-home-ad-label';
@@ -58,4 +61,10 @@
     new MutationObserver(() => addLabel(slot)).observe(slot, {childList:true});
     addLabel(slot);
   });
+  // Load the common renderer only after the new slots exist. A distinct
+  // version is deliberate: older Worker HTML rewriting pins the prior URL.
+  const renderer=document.createElement('script');
+  renderer.src=new URL('./openrockets-ads.js?v=aligned-20261226-r2',document.currentScript.src).href;
+  renderer.async=false;
+  document.head.append(renderer);
 })();

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T15:00:30.592Z",
+  "fetchedAt": "2026-12-26T13:46:11.173Z",
   "source": "@maplelicense",
   "provider": "fxtwitter",
   "filter": "original-and-quote-posts-only",
@@ -48,7 +48,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 0,
-        "viewCount": 13,
+        "viewCount": 16,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -82,7 +82,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 0,
-        "viewCount": 50,
+        "viewCount": 58,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -199,7 +199,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 1,
-        "viewCount": 95,
+        "viewCount": 100,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -301,7 +301,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 1,
-        "viewCount": 38,
+        "viewCount": 41,
         "repost": null,
         "inReplyTo": null,
         "quoted": {
@@ -361,7 +361,7 @@
             "platform": "twitter",
             "replyCount": 0,
             "repostCount": 1,
-            "viewCount": 186,
+            "viewCount": 188,
             "repost": null,
             "inReplyTo": null,
             "quoted": null
@@ -527,9 +527,9 @@
             "isVerifiedProfile": true,
             "name": "Danielle Fong 🔆",
             "biography": "lightsaber powerplants\n\nDMs OPEN",
-            "postsCount": 328047,
-            "followersCount": 64506,
-            "followingCount": 13236
+            "postsCount": 328133,
+            "followersCount": 64516,
+            "followingCount": 13241
           },
           "media": [],
           "comments": [],
@@ -595,7 +595,7 @@
         "platform": "twitter",
         "replyCount": 1,
         "repostCount": 2,
-        "viewCount": 168,
+        "viewCount": 170,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -713,7 +713,7 @@
         "platform": "twitter",
         "replyCount": 2,
         "repostCount": 3,
-        "viewCount": 118,
+        "viewCount": 119,
         "repost": null,
         "inReplyTo": null,
         "quoted": null
@@ -1118,8 +1118,8 @@
             "isVerifiedProfile": true,
             "name": "TechCity",
             "biography": "Tech, explained for everyone. Phone tips, scam alerts, honest reviews.\nWatch: http://youtube.com/@techcityhq\nFree Sunday newsletter 👇",
-            "postsCount": 55826,
-            "followersCount": 15272,
+            "postsCount": 55827,
+            "followersCount": 15273,
             "followingCount": 3253
           },
           "media": [],
@@ -1332,7 +1332,7 @@
             "platform": "twitter",
             "replyCount": 0,
             "repostCount": 1,
-            "viewCount": 186,
+            "viewCount": 188,
             "repost": null,
             "inReplyTo": null,
             "quoted": null
@@ -2544,7 +2544,7 @@
         "platform": "twitter",
         "replyCount": 0,
         "repostCount": 1,
-        "viewCount": 186,
+        "viewCount": 188,
         "repost": null,
         "inReplyTo": null,
         "quoted": null

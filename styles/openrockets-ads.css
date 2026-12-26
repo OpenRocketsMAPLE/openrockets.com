@@ -413,3 +413,7 @@
     justify-self: end;
   }
 }
+
+/* Keep creatives within the available height at every viewport size. */
+.or-ad-wrapper .or-ad-image { max-height: 260px !important; object-fit: contain; }
+@media (max-width: 768px) { .or-ad-wrapper .or-ad-image { max-height: 200px !important; } }

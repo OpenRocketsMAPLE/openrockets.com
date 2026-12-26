@@ -569,4 +569,12 @@
   [data-or-home-bottom] .or-ad-badge-toggle {transition:none;}
 }
 
-#or-home-ad-placement-layer[data-reflowing="true"] > .or-ad-adaptive {visibility:hidden !important;pointer-events:none !important;}
+
+
+/* Local, compact and explicitly labelled sponsor fallback. */
+.or-ad-fallback .or-ad-link{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 8px;box-sizing:border-box;border:1px solid #ddd;border-radius:4px;background:#fff;color:#222;text-align:center;text-decoration:none;max-width:100%;}
+.or-ad-fallback .or-ad-image{max-height:54px!important;width:100%!important;object-fit:contain!important;}
+.or-ad-fallback .or-ad-image[hidden]{display:none!important;}
+.or-ad-fallback-copy{font:500 11px/1.25 Arial,sans-serif;overflow-wrap:anywhere;}
+#or-home-ad-placement-layer .or-ad-fallback .or-ad-link{display:flex!important;}
+#or-home-ad-placement-layer .or-ad-fallback .or-ad-image{max-height:min(54px,var(--or-adaptive-image-height,54px))!important;}

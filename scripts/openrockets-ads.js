@@ -6,7 +6,8 @@
   const OPENROCKETS_ADS_LOGO = 'https://openrockets.com/v/89769876987987.png';
   const SCIENTIFIC_TEENAGER_LOGO = new URL('../assets/brand/scientific-teenager-wordmark-transparent.png', document.currentScript.src).href;
   const WHY_LINK = 'https://zeroprofit.org/ads';
-  const slots = Array.from(document.querySelectorAll('[data-openrockets-ad]'));
+  let slots = Array.from(document.querySelectorAll('[data-openrockets-ad]'));
+  const homeMain = /^\/(?:index\.html)?$/.test(location.pathname) && document.querySelector('#main-content:has(#maple-live-section)');
   if (!slots.length) return;
 
   let dropdownSequence = 0;
@@ -19,6 +20,25 @@
     } catch {
       return null;
     }
+  }
+
+  // Route only homepage advertising links through our static checked exit page.
+  function adLink(destination) {
+    if (!homeMain) return destination;
+    const url = new URL('/link/', 'https://openrockets.com');
+    url.searchParams.set('url', destination);
+    return url.href;
+  }
+
+  function adLabel(badge) {
+    const label = document.createElement('button');
+    label.type = 'button';
+    label.className = 'or-home-ad-label';
+    label.textContent = 'Advertisement';
+    label.setAttribute('aria-label', 'Advertisement: why am I seeing this?');
+    const toggle = badge.querySelector('.or-ad-badge-toggle');
+    label.addEventListener('click', () => toggle?.click());
+    return label;
   }
 
   function normalizeAd(row) {
@@ -38,9 +58,9 @@
     container.className = 'or-ad-container';
 
     const link = document.createElement('a');
-    link.href = currentAd.linkUrl;
+    link.href = adLink(currentAd.linkUrl);
     link.target = '_blank';
-    link.rel = 'noopener noreferrer';
+    link.rel = 'sponsored noopener noreferrer';
     link.className = 'or-ad-link';
 
     const image = document.createElement('img');
@@ -52,7 +72,9 @@
     image.referrerPolicy = 'no-referrer';
     link.append(image);
 
-    container.append(link, createAdBadge(false, currentAd.type === 'sponsor'));
+    const badge = createAdBadge(false, currentAd.type === 'sponsor');
+    if (homeMain) container.append(adLabel(badge));
+    container.append(link, badge);
     return container;
   }
 
@@ -116,7 +138,7 @@
     explanation.append(document.createElement('br'), document.createElement('br'));
 
     const learnMore = document.createElement('a');
-    learnMore.href = WHY_LINK;
+    learnMore.href = adLink(WHY_LINK);
     learnMore.target = '_blank';
     learnMore.rel = 'noopener noreferrer';
     learnMore.textContent = 'Learn more at zeroprofit.org/ads';
@@ -263,7 +285,7 @@
   function createArticlePromo(article) {
     const card = document.createElement('a');
     card.className = 'or-promo';
-    card.href = article.linkUrl;
+    card.href = adLink(article.linkUrl);
     card.target = '_blank';
     card.rel = 'noopener noreferrer';
 
@@ -314,187 +336,294 @@
 
     const frame = document.createElement('div');
     frame.className = 'or-promo-frame';
-    frame.append(card, createAdBadge(true));
+    const badge = createAdBadge(true);
+    if (homeMain) frame.append(adLabel(badge));
+    frame.append(card, badge);
     return frame;
   }
 
-  // Homepage advertisements occupy measured free space only. Main content stays
-  // in normal flow; the ad layer neither changes the section grid nor adds height.
-  const homeMain = document.querySelector('body:has(#maple-live-section) #main-content');
-  const adaptiveSlots = homeMain ? slots.filter(slot => homeMain.contains(slot) && !slot.hasAttribute('data-or-fixed-ad')) : [];
-  const adaptiveSet = new Set(adaptiveSlots);
-  let adaptiveLayer = null, layoutTimer = 0;
+  // The homepage owns precisely one in-flow footer ad. Everything else is
+  // measured against the rendered page and positioned in an isolated layer.
+  // No content grid, section, tweet, or wave is moved or resized by an ad.
+  let adaptiveLayer = null, adaptiveSlots = [], layoutTimer = 0, layoutObserver;
   const observed = new Set();
   const sideSections = '.or-native-x-placement,#maple-live-section,#network-security-section,#openrockets-opensource-feature,#free-infrastructure-section,#impact-missions-section,#teen-nonprofit-forum,#openrockets-donates,#license-family-section,#licenseu18-petition,.partners-section,.or-section,.zp-section';
-  const centerSelector = ':scope > .section-container,:scope > .maple-live-shell,:scope > .community-forum-wrap,:scope > .partners-wrap,:scope > .or-container,:scope > .zp-container,:scope > .or-native-x-grid,:scope > .licenseu18-wrap';
-  const pressure = 6;
+  const controlSelector = 'a,button,input,textarea,select,iframe,video,canvas,img,picture,svg,h1,h2,h3,h4,h5,h6,p,li,summary,pre,table,details,[role=button],[role=dialog],.or-native-x-slot,.or-native-x-more-shell,.homepage-group-card,.partner-box,.commercial-ad,.or-section-wave,#homepage-nyt-ad,[data-or-home-bottom]';
+  const minClearance = 12;
 
   function scheduleAdaptive() {
-    if (!homeMain || !adaptiveLayer || layoutTimer) return;
-    layoutTimer = setTimeout(() => { layoutTimer=0; requestAnimationFrame(placeAdaptive); }, 100);
+    if (!adaptiveLayer || layoutTimer) return;
+    adaptiveLayer.dataset.reflowing='true';
+    layoutTimer = setTimeout(() => {
+      layoutTimer = 0;
+      requestAnimationFrame(() => {
+        try { placeAdaptive(); } finally { delete adaptiveLayer.dataset.reflowing; }
+      });
+    }, 85);
   }
-  const layoutObserver = homeMain ? new ResizeObserver(scheduleAdaptive) : null;
   function observe(el) {
-    if (layoutObserver && !observed.has(el)) { observed.add(el); layoutObserver.observe(el); }
+    if (layoutObserver && !observed.has(el)) {
+      observed.add(el);
+      layoutObserver.observe(el);
+    }
   }
+  function rect(left,top,right,bottom){
+    return {left,top,right,bottom,width:right-left,height:bottom-top};
+  }
+  function visible(el) {
+    if (!el?.isConnected || el.hidden || !el.getClientRects().length) return false;
+    const r=el.getBoundingClientRect(), style=getComputedStyle(el);
+    return r.width>0 && r.height>0 && style.visibility!=='hidden' && style.display!=='none' && style.opacity!=='0';
+  }
+  const intersects=(a,b,pad=0)=>a.left<b.right+pad&&a.right>b.left-pad&&a.top<b.bottom+pad&&a.bottom>b.top-pad;
 
-  function ensureAdaptiveLayer() {
-    if (adaptiveLayer) return adaptiveLayer;
+  function prepareHomepageSlots() {
+    if (!homeMain) return;
+    homeMain.dataset.orHomeAdMode='adaptive';
+    // The Worker may have added fixed placeholders; retain only its actual
+    // footer placement, otherwise move the existing bottom ad beyond main.
+    let bottom=document.querySelector('.or-ad-mount[data-ad-mount="footer-native"] [data-openrockets-ad]') ||
+      document.getElementById('homepage-advertisement');
+    if (!bottom) {
+      bottom=document.createElement('aside');
+      bottom.className='or-ad-wrapper';
+      bottom.setAttribute('data-openrockets-ad','');
+      bottom.setAttribute('aria-label','Advertisement');
+      bottom.hidden=true;
+    }
+    for (const slot of slots) {
+      if (slot===bottom) continue;
+      const wrapper=slot.parentElement;
+      if (wrapper?.matches('.or-ad-mount') && wrapper.childElementCount===1) wrapper.remove();
+      else slot.remove();
+    }
+    bottom.dataset.orHomeBottom='true';
+    bottom.id='homepage-advertisement';
+    bottom.removeAttribute('data-or-fixed-ad');
+    if (!bottom.isConnected || homeMain.contains(bottom)) homeMain.after(bottom);
+    // No empty in-flow wrappers may manufacture blank space.
+    for (const wrapper of document.querySelectorAll('.or-ad-mount')) {
+      if (!wrapper.querySelector('[data-openrockets-ad]')) wrapper.remove();
+    }
     adaptiveLayer=document.createElement('div');
     adaptiveLayer.id='or-home-ad-placement-layer';
-    homeMain.append(adaptiveLayer);
-    observe(homeMain);
-    for (const el of homeMain.querySelectorAll(sideSections)) observe(el);
-    const changes=new MutationObserver(records => {
-      if (records.some(r => !adaptiveLayer.contains(r.target))) scheduleAdaptive();
+    document.body.append(adaptiveLayer);
+    // Pool size is a ceiling, not a requirement to show eight ads.
+    adaptiveSlots=Array.from({length:8},(_,i)=>{
+      const slot=document.createElement('aside');
+      slot.className='or-ad-wrapper or-ad-adaptive';
+      slot.setAttribute('data-openrockets-ad','');
+      slot.setAttribute('aria-label','Advertisement');
+      slot.dataset.orAdaptivePlaced='false';
+      slot.dataset.orAdIndex=String(i);
+      slot.hidden=true;
+      adaptiveLayer.append(slot);
+      return slot;
     });
-    changes.observe(homeMain,{childList:true,subtree:true});
+    slots=[...adaptiveSlots,bottom];
+    if (typeof ResizeObserver==='function') {
+      layoutObserver=new ResizeObserver(scheduleAdaptive);
+      observe(homeMain);
+      for(const el of homeMain.querySelectorAll(sideSections+',.or-native-x-grid,.or-native-x-slot'))observe(el);
+    }
+    new MutationObserver(records=>{
+      if(records.some(r=>{
+        const target=r.target.nodeType===1?r.target:r.target.parentElement;
+        if(!target||adaptiveLayer.contains(target))return false;
+        if(r.type==='childList')return true;
+        if(r.type==='characterData')return !!target.closest(sideSections);
+        if(['hidden','src','open'].includes(r.attributeName))return true;
+        if(r.attributeName==='style')return target.matches('.or-native-x-grid,.or-native-x-slot');
+        return r.attributeName==='class'&&target.matches(sideSections+',.or-native-x-grid,.or-native-x-slot,details');
+      }))scheduleAdaptive();
+    }).observe(homeMain,{childList:true,subtree:true,attributes:true,characterData:true,attributeFilter:['class','style','hidden','src','open']});
+    homeMain.addEventListener('load',scheduleAdaptive,true);
     addEventListener('resize',scheduleAdaptive,{passive:true});
     addEventListener('load',scheduleAdaptive,{once:true});
-    if(document.fonts?.ready)document.fonts.ready.then(scheduleAdaptive);
-    return adaptiveLayer;
+    document.fonts?.ready?.then(scheduleAdaptive);
+    // Preserve the exact New York Times creative, placement, and destination.
+    const nyt=document.querySelector('#homepage-nyt-ad a[href]');
+    if(nyt){
+      const href=nyt.getAttribute('href');
+      if(href && !href.startsWith('/link/') && !href.startsWith('https://openrockets.com/link/'))nyt.href=adLink(nyt.href);
+    }
   }
 
   function updateHomeRail(slot) {
-    if (!adaptiveSet.has(slot)) return;
-    if (slot.hidden) { slot.dataset.orAdaptivePlaced='false'; scheduleAdaptive(); return; }
-    const layer=ensureAdaptiveLayer();
-    if (slot.parentElement!==layer) {
-      slot.classList.add('or-ad-adaptive');
-      slot.dataset.orAdaptivePlaced='false';
-      layer.append(slot);
+    if (!adaptiveSlots.includes(slot)) return;
+    slot.dataset.orAdaptivePlaced='false';
+    const image=slot.querySelector('.or-ad-image,.or-promo-thumbnail');
+    if(image){
+      image.loading='eager';
+      image.addEventListener('load',scheduleAdaptive,{once:true});
+      image.decode?.().then(scheduleAdaptive).catch(()=>{});
     }
-    const image=slot.querySelector('.or-ad-image, .or-promo-thumbnail');
-    if(image){image.loading='eager';image.addEventListener('load',scheduleAdaptive,{once:true});}
     scheduleAdaptive();
+  }
+
+  function collectBlockers() {
+    const result=[];
+    const add=el=>{
+      if(adaptiveLayer.contains(el)||!visible(el))return;
+      const r=el.getBoundingClientRect();
+      if(r.width>1&&r.height>1)result.push(r);
+    };
+    for(const el of homeMain.querySelectorAll(controlSelector))add(el);
+    // Also account for unwrapped text (including div/span captions), rather
+    // than assuming whitespace based solely on a few element class names.
+    const walker=document.createTreeWalker(homeMain,NodeFilter.SHOW_TEXT);
+    const range=document.createRange();
+    let node;
+    while((node=walker.nextNode())){
+      const el=node.parentElement;
+      if(!node.nodeValue.trim()||!el||el.closest('script,style,noscript,template')||el.closest(controlSelector)||!visible(el))continue;
+      range.selectNodeContents(node);
+      for(const r of range.getClientRects())if(r.width>1&&r.height>1)result.push(r);
+    }
+    return result;
+  }
+
+  // Split a measured rail/column into true vertical gaps. Only blockers that
+  // intersect that lane matter; the ad will be rechecked against all of them.
+  function laneGaps(lane, blockers, minHeight) {
+    const hits=blockers.filter(b=>b.left<lane.right+minClearance && b.right>lane.left-minClearance &&
+      b.bottom>lane.top && b.top<lane.bottom).sort((a,b)=>a.top-b.top);
+    const gaps=[];let cursor=lane.top;
+    for(const hit of hits){
+      const end=Math.min(lane.bottom,hit.top-minClearance);
+      if(end-cursor>=minHeight)gaps.push(rect(lane.left,cursor,lane.right,end));
+      cursor=Math.max(cursor,hit.bottom+minClearance);
+      if(cursor>=lane.bottom)break;
+    }
+    if(lane.bottom-cursor>=minHeight)gaps.push(rect(lane.left,cursor,lane.right,lane.bottom));
+    return gaps;
   }
 
   function placeAdaptive() {
     if (!adaptiveLayer?.isConnected) return;
-    const active=adaptiveSlots.filter(slot=>slot.parentElement===adaptiveLayer&&!slot.hidden);
-    if (!active.length) return;
-    const root=homeMain.getBoundingClientRect();
-    const layer=adaptiveLayer.getBoundingClientRect();
-    const viewportWidth=document.documentElement.clientWidth;
-    const mobile=viewportWidth<=760;
-    const minWidth=mobile?112:145;
-    const minHeight=100;
-    const candidates=[], blockers=[], used=[];
-    const visible=el=>{
-      const r=el.getBoundingClientRect();
-      return r.width>0&&r.height>0&&!el.hidden&&getComputedStyle(el).visibility!=='hidden'&&getComputedStyle(el).display!=='none';
-    };
-    const rect=(left,top,right,bottom)=>({left,top,right,bottom,width:right-left,height:bottom-top});
-    const intersects=(a,b,pad=0)=>a.left<b.right+pad&&a.right>b.left-pad&&a.top<b.bottom+pad&&a.bottom>b.top-pad;
-    const add=(left,top,right,bottom,kind,priority)=>{
-      const r=rect(Math.max(4,root.left+4,left),Math.max(root.top+2,top),Math.min(viewportWidth-4,root.right-4,right),Math.min(root.bottom-2,bottom));
-      if(r.width>=minWidth&&r.height>=minHeight)candidates.push({...r,kind,priority});
-    };
-
-    // Find unused intervals between and below the measured, independently
-    // packed tweet cards. An empty column is a candidate too.
-    for(const grid of homeMain.querySelectorAll('.or-native-x-grid')) {
-      observe(grid);
-      const g=grid.getBoundingClientRect();
-      if(g.height<minHeight||g.width<minWidth)continue;
-      const cards=Array.from(grid.querySelectorAll(':scope > .or-native-x-slot')).filter(visible).map(el=>el.getBoundingClientRect());
-      if(!cards.length)continue;
-      const sample=cards[0],columns=mobile?2:3,gap=mobile?10:22;
-      const colWidth=sample.width>0?sample.width:(g.width-gap*(columns-1))/columns;
-      for(let col=0;col<columns;col++){
-        const left=g.left+col*(colWidth+gap),right=Math.min(g.right,left+colWidth);
-        if(right-left<minWidth)continue;
-        const hits=cards.filter(r=>r.left<right-2&&r.right>left+2).sort((a,b)=>a.top-b.top);
-        let cursor=g.top;
-        for(const hit of hits){
-          add(left+3,cursor+pressure,right-3,hit.top-pressure,'tweet-gap',3);
-          cursor=Math.max(cursor,hit.bottom);
+    const active=adaptiveSlots.filter(slot=>!slot.hidden && slot.firstElementChild);
+    if(!active.length)return;
+    const main=homeMain.getBoundingClientRect(),layer=adaptiveLayer.getBoundingClientRect();
+    const vw=document.documentElement.clientWidth,mobile=vw<=760;
+    const minWidth=132,minHeight=102,maxWidth=mobile?200:255,maxImage=vw<=768?200:260;
+    const candidates=[],blockers=collectBlockers(),used=[];
+    const viewportBounds=rect(0,main.top,vw,main.bottom);
+    function addLane(l,t,r,b,kind,section,priority){
+      const lane=rect(Math.max(viewportBounds.left+8,l),Math.max(main.top+8,t),Math.min(vw-8,r),Math.min(main.bottom-8,b));
+      if(lane.width<minWidth||lane.height<minHeight)return;
+      for(const gap of laneGaps(lane,blockers,minHeight)){
+        // Keep independent choices within long rails, without allowing a dense
+        // continuous column of advertising.
+        for(let y=gap.top;y+minHeight<=gap.bottom;y+=320){
+          candidates.push({...rect(gap.left,y,gap.right,Math.min(gap.bottom,y+290)),kind,section,priority});
+          if(kind==='tweet-gap')break;
         }
-        add(left+3,cursor+pressure,right-3,g.bottom-3,'tweet-gap',3);
       }
     }
-
-    // Probe the free space outside the central content bounds, not fixed
-    // breakpoints. Split tall rails into several valid alternatives.
-    for(const section of homeMain.querySelectorAll(sideSections)) {
+    const grids=[...homeMain.querySelectorAll('.or-native-x-grid')];
+    for(const [i,grid] of grids.entries()){
+      observe(grid);
+      if(!visible(grid))continue;
+      const g=grid.getBoundingClientRect();
+      const cardEls=[...grid.querySelectorAll(':scope > .or-native-x-slot')].filter(visible);
+      for(const el of cardEls)observe(el);
+      if(!cardEls.length)continue;
+      const cards=cardEls.map(el=>el.getBoundingClientRect());
+      // Use actual measured widths and positions, and infer empty masonry
+      // lanes only if the measured card fits the expected grid packing.
+      const width=cards[0].width;
+      const nominalGap=mobile?10:22;
+      const count=Math.max(1,Math.min(6,Math.round((g.width+nominalGap)/(width+nominalGap))));
+      const stride=count>1?(g.width-width)/(count-1):width;
+      const lanes=[];
+      for(let col=0;col<count;col++){
+        const x=g.left+col*stride;
+        lanes.push([x,x+width]);
+      }
+      // Also honor a measured lane if layout differs from nominal masonry.
+      for(const card of cards)if(!lanes.some(([x])=>Math.abs(card.left-x)<4))lanes.push([card.left,card.right]);
+      for(const [left,right] of lanes){
+        addLane(left+5,g.top+4,Math.min(right-5,g.right),g.bottom-5,'tweet-gap','x-'+i,5);
+      }
+    }
+    // Look for the actual center-content rectangle, not fixed sidebars. A
+    // fluid full-width section with no central bounds is safely skipped.
+    const sections=[...homeMain.querySelectorAll(sideSections)];
+    for(const [i,section] of sections.entries()){
       observe(section);
-      if(!visible(section))continue;
+      if(!visible(section)||getComputedStyle(section).backgroundImage!=='none')continue;
       const b=section.getBoundingClientRect();
-      const inner=Array.from(section.querySelectorAll(centerSelector)).filter(visible);
-      if(!inner.length)continue;
-      const boxes=inner.map(el=>el.getBoundingClientRect());
-      const left=Math.min(...boxes.map(r=>r.left)),right=Math.max(...boxes.map(r=>r.right));
-      for(let y=b.top+12;y+minHeight<=b.bottom-12;y+=210){
-        const bottom=Math.min(b.bottom-12,y+340);
-        add(b.left+8,y,left-12,bottom,'left-rail',2);
-        add(right+12,y,b.right-8,bottom,'right-rail',2);
+      let inner=[...section.querySelectorAll(':scope > .section-container,:scope > .maple-live-shell,:scope > .community-forum-wrap,:scope > .partners-wrap,:scope > .or-container,:scope > .zp-container,:scope > .or-native-x-grid,:scope > .licenseu18-wrap')].filter(visible);
+      if(inner.length===1 && inner[0].matches('.section-container')){
+        const container=inner[0];const c=container.getBoundingClientRect();
+        const children=[...container.children].filter(x=>!x.matches('style,script,aside[data-openrockets-ad]')&&visible(x));
+        if(children.length && c.width>b.width-2*minWidth){
+          const narrowed=children.filter(el=>el.getBoundingClientRect().width<c.width-30);
+          if(narrowed.length===children.length)inner=children;
+        }
       }
+      if(!inner.length)continue;
+      const content=inner.map(el=>el.getBoundingClientRect());
+      const left=Math.min(...content.map(r=>r.left)),right=Math.max(...content.map(r=>r.right));
+      addLane(Math.max(8,b.left+10),b.top+10,left-minClearance,b.bottom-10,'left-rail','s-'+i,3);
+      addLane(right+minClearance,b.top+10,Math.min(vw-8,b.right-10),b.bottom-10,'right-rail','s-'+i,3);
     }
-
-    // Conservative occupied rectangles: no ad may cover readable text,
-    // controls, images, a tweet card, media, an existing advertisement, etc.
-    const blockedSelector='a,button,input,textarea,select,iframe,video,canvas,img,h1,h2,h3,h4,p,li,summary,.or-native-x-slot,.homepage-group-card,.partner-box,.commercial-ad,[data-openrockets-ad]';
-    for(const el of homeMain.querySelectorAll(blockedSelector)){
-      if(adaptiveLayer.contains(el)||!visible(el))continue;
-      const r=el.getBoundingClientRect();
-      if(r.width>1&&r.height>1)blockers.push(r);
-    }
-
-    const fits=(r)=>!blockers.some(b=>intersects(r,b,2))&&!used.some(b=>intersects(r,b,8));
-    active.forEach((slot,index)=>{
+    const fits=r=>!blockers.some(b=>intersects(r,b,4))&&!used.some(b=>intersects(r,b,18));
+    const usedSections=new Map();
+    const sorted=candidates.sort((a,b)=>b.priority-a.priority||b.width*b.height-a.width*a.height||a.top-b.top);
+    for(const slot of active){
+      // A hidden layout slot is measurable but remains invisible until the
+      // exact dimensions have passed collision checks.
       slot.dataset.orAdaptivePlaced='false';
       const photo=slot.querySelector('.or-ad-image');
-      const editorial=slot.querySelector('.or-promo-frame');
-      const options=[];
-      const heightCache=new Map();
-      for(const c of candidates){
-        let width,height,imageHeight=0;
+      const promo=slot.querySelector('.or-promo-frame');
+      if(photo && (!photo.complete||!photo.naturalWidth))continue;
+      if(!photo&&!promo)continue;
+      let best=null;
+      for(const c of sorted){
+        // At most one ad per measured rail/section or tweet section; other
+        // available space remains empty rather than crowding real content.
+        const key=c.section+':'+c.kind;
+        if((usedSections.get(key)||0)>=1)continue;
+        let width=Math.floor(Math.min(c.width,maxWidth));
         if(photo){
-          const ratio=photo.naturalWidth>0&&photo.naturalHeight>0?photo.naturalWidth/photo.naturalHeight:1.2;
-          const badge=30;
-          const maxImage=Math.min(260,c.height-badge);
-          width=Math.min(c.width,mobile?190:245,maxImage*ratio);
-          imageHeight=width/ratio;
-          if(width<minWidth||imageHeight<65)continue;
-          height=imageHeight+badge;
-        }else if(editorial){
-          width=Math.min(c.width,mobile?190:245);
-          if(width<150||c.height<140)continue;
-          const rounded=Math.floor(width);
-          if(!heightCache.has(rounded)){
-            slot.style.setProperty('--or-adaptive-width',rounded+'px');
-            slot.style.setProperty('--or-adaptive-height','auto');
-            heightCache.set(rounded,Math.ceil(editorial.getBoundingClientRect().height));
-          }
-          height=heightCache.get(rounded)+2;
-          if(height>c.height||height<100)continue;
-        }else continue;
-        const left=c.left+(c.width-width)/2,top=c.top;
+          const ratio=photo.naturalWidth/photo.naturalHeight;
+          width=Math.floor(Math.min(width,Math.min(maxImage,c.height-37)*ratio));
+          if(width<minWidth || width/ratio<52)continue;
+        }
+        if(width<minWidth)continue;
+        slot.style.setProperty('--or-adaptive-width',width+'px');
+        slot.style.setProperty('--or-adaptive-image-height',Math.floor(Math.min(maxImage,c.height-37))+'px');
+        const height=Math.ceil(slot.getBoundingClientRect().height);
+        if(height<50||height>c.height)continue;
+        const left=Math.round(c.left+(c.width-width)/2),top=Math.ceil(c.top);
         const box=rect(left,top,left+width,top+height);
         if(!fits(box))continue;
-        const score=(width*height)/1000+c.priority*4-(top-root.top)/1800;
-        options.push({box,imageHeight,score,kind:c.kind});
+        const score=c.priority*1e6+width*height-(top-main.top)*.15;
+        if(!best||score>best.score)best={box,c,width,height,score,key};
       }
-      options.sort((a,b)=>b.score-a.score);
-      const best=options[0];
-      if(!best){
-        slot.dataset.orAdaptivePlaced='false';
-        slot.style.removeProperty('--or-adaptive-width');
-        slot.style.removeProperty('--or-adaptive-height');
-        return;
+      if(!best){slot.dataset.orAdaptivePlaced='false';continue;}
+      const {box,c,width,key}=best;
+      slot.style.setProperty('--or-adaptive-width',width+'px');
+      slot.style.setProperty('--or-adaptive-image-height',Math.floor(Math.min(maxImage,c.height-37))+'px');
+      slot.style.left=Math.round(box.left-layer.left)+'px';
+      slot.style.top=Math.round(box.top-layer.top)+'px';
+      const actual=slot.getBoundingClientRect();
+      // Final exact check using the rendered card, including its label/badge.
+      if(actual.width>width+1||actual.height>c.height+1||!fits(actual)||
+         actual.left<c.left-1||actual.right>c.right+1||actual.top<c.top-1||actual.bottom>c.bottom+1){
+        slot.dataset.orAdaptivePlaced='false';continue;
       }
-      used.push(best.box);
-      slot.style.setProperty('--or-adaptive-width',Math.floor(best.box.width)+'px');
-      slot.style.setProperty('--or-adaptive-height',Math.floor(best.box.height)+'px');
-      if(photo)slot.style.setProperty('--or-adaptive-image-height',Math.floor(best.imageHeight)+'px');
-      slot.style.left=Math.round(best.box.left-layer.left)+'px';
-      slot.style.top=Math.round(best.box.top-layer.top)+'px';
-      slot.dataset.orAdaptiveKind=best.kind;
+      used.push(actual);usedSections.set(key,(usedSections.get(key)||0)+1);
+      slot.dataset.orAdaptiveKind=c.kind;
+      slot.dataset.orAdaptiveSection=c.section;
       slot.dataset.orAdaptivePlaced='true';
-    });
+    }
     adaptiveLayer.dataset.candidateCount=String(candidates.length);
     adaptiveLayer.dataset.placedCount=String(used.length);
   }
+
+  prepareHomepageSlots();
 
   function fillSlot(slot, ads, startIndex, loading = 'lazy') {
     let attempts = 0;
@@ -635,6 +764,6 @@
     }
     const promos = mixPromos(ads, articles);
     if (promos.length) slots.forEach((slot, index) => fillSlot(slot, promos, index));
-    if (ads.length && document.getElementById('homepage-advertisement')) setupVignette(ads);
+    if (!homeMain && ads.length && document.getElementById('homepage-advertisement')) setupVignette(ads);
   });
 })();

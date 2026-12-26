@@ -422,7 +422,7 @@
 #main-content[data-or-home-ad-mode="adaptive"] .or-ad-wrapper[data-openrockets-ad] {
   display:none !important;
 }
-#or-home-ad-placement-layer {
+#or-home-ad-layout-v3 {
   position:absolute;
   top:0;
   left:0;
@@ -432,7 +432,7 @@
   pointer-events:none;
   overflow:visible;
 }
-#or-home-ad-placement-layer > .or-ad-adaptive {
+#or-home-ad-layout-v3 > .or-ad-adaptive {
   position:absolute !important;
   display:block !important;
   box-sizing:border-box;
@@ -448,44 +448,44 @@
   visibility:hidden;
   pointer-events:none;
 }
-#or-home-ad-placement-layer > .or-ad-adaptive[hidden] {display:none !important;}
-#or-home-ad-placement-layer > .or-ad-adaptive[data-or-adaptive-placed="true"] {
+#or-home-ad-layout-v3 > .or-ad-adaptive[hidden] {display:none !important;}
+#or-home-ad-layout-v3 > .or-ad-adaptive[data-or-adaptive-placed="true"] {
   visibility:visible;
   pointer-events:auto;
 }
-#or-home-ad-placement-layer .or-ad-container,
-#or-home-ad-placement-layer .or-ad-link,
-#or-home-ad-placement-layer .or-promo-frame {
+#or-home-ad-layout-v3 .or-ad-container,
+#or-home-ad-layout-v3 .or-ad-link,
+#or-home-ad-layout-v3 .or-promo-frame {
   display:block;
   width:100% !important;
   max-width:none !important;
   min-width:0;
   margin:0;
 }
-#or-home-ad-placement-layer .or-ad-image {
+#or-home-ad-layout-v3 .or-ad-image {
   display:block;
   width:100% !important;
   height:auto !important;
   max-height:min(260px,var(--or-adaptive-image-height,260px)) !important;
   object-fit:contain !important;
 }
-#or-home-ad-placement-layer .or-promo {
+#or-home-ad-layout-v3 .or-promo {
   max-height:260px;
 }
-#or-home-ad-placement-layer .or-promo-copy {
+#or-home-ad-layout-v3 .or-promo-copy {
   gap:8px;
   padding:10px;
   grid-template-columns:1fr;
   grid-template-areas:"brand" "article" "action";
 }
-#or-home-ad-placement-layer .or-promo-title {
+#or-home-ad-layout-v3 .or-promo-title {
   font-size:clamp(16px,9cqi,22px);
   -webkit-line-clamp:2;
 }
-#or-home-ad-placement-layer .or-promo-logo {width:min(105px,100%);}
-#or-home-ad-placement-layer .or-promo-label {font-size:11px;}
-#or-home-ad-placement-layer .or-promo-byline {font-size:11px;}
-#or-home-ad-placement-layer .or-promo-more {font-size:11px;padding:6px 9px;}
+#or-home-ad-layout-v3 .or-promo-logo {width:min(105px,100%);}
+#or-home-ad-layout-v3 .or-promo-label {font-size:11px;}
+#or-home-ad-layout-v3 .or-promo-byline {font-size:11px;}
+#or-home-ad-layout-v3 .or-promo-more {font-size:11px;padding:6px 9px;}
 
 /* The disclosure always reserves its small label and hover/focus area.
    The Why? badge itself is hidden until hover, keyboard focus or a tap on
@@ -502,7 +502,7 @@
   text-align:center;
   cursor:pointer;
 }
-#or-home-ad-placement-layer .or-ad-badge-container,
+#or-home-ad-layout-v3 .or-ad-badge-container,
 [data-or-home-bottom] .or-ad-badge-container {
   position:static;
   margin:3px auto 0;
@@ -512,24 +512,24 @@
   justify-content:center;
   align-items:center;
 }
-#or-home-ad-placement-layer .or-ad-badge-toggle,
+#or-home-ad-layout-v3 .or-ad-badge-toggle,
 [data-or-home-bottom] .or-ad-badge-toggle {
   opacity:0;
   transition:opacity .12s ease;
   padding:1px 0;
   font-size:11px;
 }
-#or-home-ad-placement-layer .or-ad-adaptive:hover .or-ad-badge-toggle,
-#or-home-ad-placement-layer .or-ad-adaptive:focus-within .or-ad-badge-toggle,
+#or-home-ad-layout-v3 .or-ad-adaptive:hover .or-ad-badge-toggle,
+#or-home-ad-layout-v3 .or-ad-adaptive:focus-within .or-ad-badge-toggle,
 [data-or-home-bottom]:hover .or-ad-badge-toggle,
 [data-or-home-bottom]:focus-within .or-ad-badge-toggle,
-#or-home-ad-placement-layer .or-ad-badge-toggle[aria-expanded="true"],
+#or-home-ad-layout-v3 .or-ad-badge-toggle[aria-expanded="true"],
 [data-or-home-bottom] .or-ad-badge-toggle[aria-expanded="true"] {opacity:1;}
-#or-home-ad-placement-layer .or-ad-badge-logo,
+#or-home-ad-layout-v3 .or-ad-badge-logo,
 [data-or-home-bottom] .or-ad-badge-logo {width:80px;max-width:80px;}
-#or-home-ad-placement-layer .or-ad-badge-chevron,
+#or-home-ad-layout-v3 .or-ad-badge-chevron,
 [data-or-home-bottom] .or-ad-badge-chevron {width:13px;height:13px;}
-#or-home-ad-placement-layer .or-ad-dropdown,
+#or-home-ad-layout-v3 .or-ad-dropdown,
 [data-or-home-bottom] .or-ad-dropdown {
   position:absolute;
   z-index:3;
@@ -547,7 +547,7 @@
   border:1px solid #cfd9de;
   box-shadow:0 2px 6px #0002;
 }
-#or-home-ad-placement-layer .or-ad-dropdown p,
+#or-home-ad-layout-v3 .or-ad-dropdown p,
 [data-or-home-bottom] .or-ad-dropdown p {font:400 12px/1.35 Arial,sans-serif;}
 [data-or-home-bottom] .or-ad-container,
 [data-or-home-bottom] .or-promo-frame {position:relative;}
@@ -557,15 +557,15 @@
   text-align:center;
 }
 @media(max-width:768px){
-  #or-home-ad-placement-layer .or-ad-image {
+  #or-home-ad-layout-v3 .or-ad-image {
     max-height:min(200px,var(--or-adaptive-image-height,200px)) !important;
   }
-  #or-home-ad-placement-layer .or-promo {max-height:200px;}
-  #or-home-ad-placement-layer .or-promo-copy {gap:5px;padding:8px;}
-  #or-home-ad-placement-layer .or-promo-title {font-size:clamp(15px,8.5cqi,19px);}
+  #or-home-ad-layout-v3 .or-promo {max-height:200px;}
+  #or-home-ad-layout-v3 .or-promo-copy {gap:5px;padding:8px;}
+  #or-home-ad-layout-v3 .or-promo-title {font-size:clamp(15px,8.5cqi,19px);}
 }
 @media(prefers-reduced-motion:reduce){
-  #or-home-ad-placement-layer .or-ad-badge-toggle,
+  #or-home-ad-layout-v3 .or-ad-badge-toggle,
   [data-or-home-bottom] .or-ad-badge-toggle {transition:none;}
 }
 
@@ -576,5 +576,5 @@
 .or-ad-fallback .or-ad-image{max-height:54px!important;width:100%!important;object-fit:contain!important;}
 .or-ad-fallback .or-ad-image[hidden]{display:none!important;}
 .or-ad-fallback-copy{font:500 11px/1.25 Arial,sans-serif;overflow-wrap:anywhere;}
-#or-home-ad-placement-layer .or-ad-fallback .or-ad-link{display:flex!important;}
-#or-home-ad-placement-layer .or-ad-fallback .or-ad-image{max-height:min(54px,var(--or-adaptive-image-height,54px))!important;}
+#or-home-ad-layout-v3 .or-ad-fallback .or-ad-link{display:flex!important;}
+#or-home-ad-layout-v3 .or-ad-fallback .or-ad-image{max-height:min(54px,var(--or-adaptive-image-height,54px))!important;}

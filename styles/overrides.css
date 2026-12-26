@@ -1090,23 +1090,8 @@ body:has(#maple-live-section) #main-content > .or-section-wave{display:block!imp
 body:has(#maple-live-section) #main-content > .or-wave-before{margin-top:0!important;}
 body:has(#maple-live-section) #main-content > .or-wave-after{margin-bottom:0!important;}
 
-/* The homepage ad layer leaves article, tweet, and section layout unchanged. */
+/* Measured homepage placements are owned exclusively by openrockets-ads.css. */
 body:has(#maple-live-section) #main-content{position:relative;}
-#or-home-ad-placement-layer{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none;overflow:hidden;z-index:2;}
-body:has(#maple-live-section) #or-home-ad-placement-layer > .or-ad-adaptive[data-openrockets-ad]{position:absolute!important;display:flex!important;flex:none!important;align-items:flex-start!important;justify-content:center!important;box-sizing:border-box!important;margin:0!important;padding:0!important;width:var(--or-adaptive-width,0px)!important;height:var(--or-adaptive-height,0px)!important;max-width:none!important;min-width:0!important;max-height:none!important;overflow:hidden!important;visibility:hidden;pointer-events:none;background:transparent!important;}
-body:has(#maple-live-section) #or-home-ad-placement-layer > .or-ad-adaptive[data-or-adaptive-placed="true"]{visibility:visible;pointer-events:auto;}
-#or-home-ad-placement-layer > .or-ad-adaptive[hidden]{display:none!important;}
-body:has(#maple-live-section) #or-home-ad-placement-layer .or-ad-adaptive .or-ad-container{position:static;width:100%!important;max-width:none!important;margin:0!important;gap:0;}
-body:has(#maple-live-section) #or-home-ad-placement-layer .or-ad-adaptive .or-ad-link{display:flex!important;justify-content:center;align-items:center;width:100%!important;height:var(--or-adaptive-image-height,auto)!important;min-height:0!important;}
-body:has(#maple-live-section) #or-home-ad-placement-layer .or-ad-adaptive .or-ad-image{display:block!important;width:100%!important;height:var(--or-adaptive-image-height,auto)!important;max-height:none!important;max-width:none!important;object-fit:contain!important;}
-body:has(#maple-live-section) #or-home-ad-placement-layer .or-ad-adaptive .or-promo-frame{width:100%!important;max-width:none!important;min-width:0!important;}
-#or-home-ad-placement-layer .or-ad-adaptive .or-ad-badge-container{position:static!important;margin-top:3px!important;}
-#or-home-ad-placement-layer .or-ad-adaptive .or-ad-badge-toggle{padding:2px 0!important;font-size:11px!important;gap:2px;line-height:1.1;}
-#or-home-ad-placement-layer .or-ad-adaptive .or-ad-badge-logo{width:76px!important;max-width:76px!important;}
-#or-home-ad-placement-layer .or-ad-adaptive .or-ad-badge-chevron{height:13px;width:13px;}
-#or-home-ad-placement-layer .or-ad-adaptive .or-ad-dropdown{position:absolute!important;inset:auto 0 24px!important;width:100%!important;max-width:none!important;max-height:calc(100% - 28px)!important;overflow:auto!important;background:#fff!important;box-sizing:border-box;padding:8px;border-radius:6px;z-index:2;box-shadow:0 2px 6px #0002;}
-#or-home-ad-placement-layer .or-ad-adaptive .or-ad-dropdown[hidden]{display:none!important;}
-#or-home-ad-placement-layer .or-ad-adaptive .or-ad-dropdown p{font-size:11px!important;line-height:1.4!important;}
 
 /* Sponsor acknowledgment above its logos at every width. */
 body:has(#maple-live-section) #homepage-sponsor-ribbon{flex-direction:column!important;gap:5px!important;padding:7px 12px!important;min-height:0!important;}

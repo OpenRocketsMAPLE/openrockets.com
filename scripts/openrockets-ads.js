@@ -375,10 +375,12 @@
     // Do not hide all existing ads during every carousel/text/resize event.
     // The original blanket hide caused repeated invisible intervals on the
     // animated homepage. Recompute atomically before the next paint.
-    layoutTimer = requestAnimationFrame(() => {
-      layoutTimer = 0;
-      placeAdaptive();
-    });
+    layoutTimer = setTimeout(() => {
+      requestAnimationFrame(() => {
+        layoutTimer=0;
+        placeAdaptive();
+      });
+    }, 160);
   }
   function observe(el) {
     if (layoutObserver && !observed.has(el)) {
@@ -425,7 +427,7 @@
       if (!wrapper.querySelector('[data-openrockets-ad]')) wrapper.remove();
     }
     adaptiveLayer=document.createElement('div');
-    adaptiveLayer.id='or-home-ad-placement-layer';
+    adaptiveLayer.id='or-home-ad-layout-v3';
     document.body.append(adaptiveLayer);
     // Pool size is a ceiling, not a requirement to show eight ads.
     adaptiveSlots=Array.from({length:14},(_,i)=>{
@@ -449,8 +451,13 @@
       if(records.some(r=>{
         const target=r.target.nodeType===1?r.target:r.target.parentElement;
         if(!target||adaptiveLayer.contains(target))return false;
-        if(r.type==='childList')return true;
-        if(r.type==='characterData')return !!target.closest(sideSections);
+        if(r.type==='childList'){
+          // Ignore the typewriter/carousel's decorative text churn; size
+          // changes are already covered by ResizeObserver.
+          if(target.closest('.tw-wrapper,.home-banner,.hero-marquee'))return false;
+          return true;
+        }
+        if(r.type==='characterData')return !!target.closest('.or-native-x-slot');
         if(['hidden','src','open'].includes(r.attributeName))return true;
         if(r.attributeName==='style')return target.matches('.or-native-x-grid,.or-native-x-slot');
         return r.attributeName==='class'&&target.matches(sideSections+',.or-native-x-grid,.or-native-x-slot,details');
@@ -615,6 +622,7 @@
       if(photo && (!photo.complete||!photo.naturalWidth) && !fallback)continue;
       if(!photo&&!promo)continue;
       let best=null;
+      const measured=new Map();
       for(const c of sorted){
         // At most one ad per measured rail/section or tweet section; other
         // available space remains empty rather than crowding real content.
@@ -627,9 +635,15 @@
           if(width<minWidth || width/ratio<26)continue;
         }
         if(width<minWidth)continue;
-        slot.style.setProperty('--or-adaptive-width',width+'px');
-        slot.style.setProperty('--or-adaptive-image-height',Math.floor(Math.min(maxImage,c.height-37))+'px');
-        const height=Math.ceil(slot.getBoundingClientRect().height);
+        const imageCap=Math.floor(Math.min(maxImage,c.height-37));
+        const sizeKey=width+':'+imageCap;
+        let height=measured.get(sizeKey);
+        if(height===undefined){
+          slot.style.setProperty('--or-adaptive-width',width+'px');
+          slot.style.setProperty('--or-adaptive-image-height',imageCap+'px');
+          height=Math.ceil(slot.getBoundingClientRect().height);
+          measured.set(sizeKey,height);
+        }
         if(height<50||height>c.height)continue;
         const left=Math.round(c.left+(c.width-width)/2),top=Math.ceil(c.top);
         const box=rect(left,top,left+width,top+height);

@@ -538,7 +538,7 @@
     if(!active.length)return;
     const main=homeMain.getBoundingClientRect(),layer=adaptiveLayer.getBoundingClientRect();
     const vw=document.documentElement.clientWidth,mobile=vw<=760;
-    const minWidth=104,minHeight=70,maxWidth=mobile?200:255,maxImage=vw<=768?200:260;
+    const minWidth=96,minHeight=70,maxWidth=mobile?200:255,maxImage=vw<=768?200:260;
     const candidates=[],blockers=collectBlockers(),used=[];
     const viewportBounds=rect(0,main.top,vw,main.bottom);
     function addLane(l,t,r,b,kind,section,priority){
@@ -584,7 +584,13 @@
     const sections=[...homeMain.querySelectorAll(sideSections)];
     for(const [i,section] of sections.entries()){
       observe(section);
-      if(!visible(section)||getComputedStyle(section).backgroundImage!=='none')continue;
+      if(!visible(section))continue;
+      const background=getComputedStyle(section).backgroundImage;
+      // These specific homepage sections use decorative, embedded geometric
+      // SVG backgrounds. They are not photographs or content; their empty
+      // margins are valid ad space. Other image-backed sections remain excluded.
+      const decorative=section.matches('.or-native-x-placement,#maple-live-section')&&background.startsWith('url("data:image/svg+xml,');
+      if(background!=='none'&&!decorative)continue;
       const b=section.getBoundingClientRect();
       let inner=[...section.querySelectorAll(':scope > .section-container,:scope > .maple-live-shell,:scope > .community-forum-wrap,:scope > .partners-wrap,:scope > .or-container,:scope > .zp-container,:scope > .or-native-x-grid,:scope > .licenseu18-wrap')].filter(visible);
       if(inner.length===1 && inner[0].matches('.section-container')){
@@ -634,7 +640,7 @@
           width=Math.floor(Math.min(width,Math.min(maxImage,c.height-37)*ratio));
           if(width<minWidth || width/ratio<26)continue;
         }
-        if(width<minWidth)continue;
+        if(width<minWidth||(promo&&width<150))continue;
         const imageCap=Math.floor(Math.min(maxImage,c.height-37));
         const sizeKey=width+':'+imageCap;
         let height=measured.get(sizeKey);

@@ -2,7 +2,7 @@
   'use strict';
   const SUPABASE_URL='https://ahkfuaaryzmcmoarxraq.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY='sb_publishable_u5nnlGCzUOpDdCtBrbmRtw_doE4Osgl';
-  const status=document.getElementById('status'),destination=document.getElementById('destination'),link=document.getElementById('continue');
+  const status=document.getElementById('status'),link=document.getElementById('continue');
   const approved=new Set(['https://k12print.com/','https://leaf.cloud/','https://www.fastmail.com/','https://fastmail.com/','https://zeroprofit.org/ads','https://nytimes.onelink.me/IM32/ga7ncumi']);
   function normalize(value){
     if(typeof value!=='string'||!value||value.length>2048)return null;
@@ -44,13 +44,14 @@
     const values=new URLSearchParams(location.search).getAll('url');
     const href=values.length===1?normalize(values[0]):null;
     if(!href){status.textContent='This advertising link is invalid.';return;}
-    destination.textContent=href;
+    const host=new URL(href).hostname.replace(/^www\./i,'');
+    document.title='Continuing to '+host;
+    status.textContent='Continuing to '+host+'…';
     if(!await allowed(href)){
       status.textContent='This destination could not be verified as an approved OpenRockets advertising link.';
       return;
     }
-    status.textContent='You are being redirected to the advertiser’s website.';
-    link.href=href;link.hidden=false;
+    link.href=href;link.textContent='Continue to '+host;link.hidden=false;
     location.replace(href);
   }
   run().catch(()=>{status.textContent='This advertising link could not be verified. Please return to OpenRockets.';});

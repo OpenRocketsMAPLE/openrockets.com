@@ -52,11 +52,11 @@
     image.referrerPolicy = 'no-referrer';
     link.append(image);
 
-    container.append(link, createAdBadge());
+    container.append(link, createAdBadge(false, currentAd.type === 'sponsor'));
     return container;
   }
 
-  function createAdBadge(isEditorial = false) {
+  function createAdBadge(isEditorial = false, isSponsor = false) {
     const badge = document.createElement('div');
     badge.className = 'or-ad-badge-container';
 
@@ -103,7 +103,9 @@
 
     const explanation = document.createElement('p');
     explanation.append(document.createTextNode(
-      isEditorial
+      isSponsor
+        ? 'This advertisement features an OpenRockets sponsor.'
+        : isEditorial
         ? 'This placement features an article from The Scientific Teenager, a publication by OpenRockets.'
         : 'OpenRockets ads is an advertisement network for nonprofits and communities started by people under the age of 20. We provide them the ability to post ads for 100% free with a rigorous moderation process, abuse protection, and analytics for the best visibility.'
     ));
@@ -130,6 +132,24 @@
 
     badge.append(toggle, dropdown);
     return badge;
+  }
+
+  async function loadSponsorAds() {
+    const endpoint = new URL('/rest/v1/openrockets_sponsor_creatives', SUPABASE_URL);
+    endpoint.search = new URLSearchParams({select:'id,sponsor,destination_url,alt_text',enabled:'eq.true',limit:'100'}).toString();
+    const response = await fetch(endpoint, {headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Accept:'application/json'},credentials:'omit',signal:AbortSignal.timeout(6500),referrerPolicy:'no-referrer'});
+    if (!response.ok) throw new Error('Sponsor feed request failed: '+response.status);
+    const rows = await response.json();
+    if (!Array.isArray(rows)) return [];
+    const ads=rows.flatMap(row => {
+      if (!/^\d{6}$/.test(String(row.id))) return [];
+      const linkUrl=safeWebUrl(row.destination_url);
+      if (!linkUrl) return [];
+      const imageUrl=new URL('/functions/v1/sponsor-creative-image?id='+encodeURIComponent(row.id), SUPABASE_URL).href;
+      return [{type:'sponsor',imageUrl,linkUrl,altText:String(row.alt_text||'Sponsor advertisement')}];
+    });
+    for(let i=ads.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ads[i],ads[j]]=[ads[j],ads[i]];}
+    return ads;
   }
 
   async function loadAcceptedAds() {
@@ -607,10 +627,10 @@
     }, { capture: true });
   }
 
-  Promise.allSettled([loadAcceptedAds(), loadArticlePromos()]).then(([adResult, articleResult]) => {
-    const ads = adResult.status === 'fulfilled' ? adResult.value : [];
+  Promise.allSettled([loadAcceptedAds(), loadArticlePromos(), loadSponsorAds()]).then(([adResult, articleResult, sponsorResult]) => {
+    const ads = [...(sponsorResult.status === 'fulfilled' ? sponsorResult.value : []), ...(adResult.status === 'fulfilled' ? adResult.value : [])];
     const articles = articleResult.status === 'fulfilled' ? articleResult.value : [];
-    for (const result of [adResult, articleResult]) {
+    for (const result of [adResult, articleResult, sponsorResult]) {
       if (result.status === 'rejected') console.warn('[OpenRockets Ads]', result.reason);
     }
     const promos = mixPromos(ads, articles);
